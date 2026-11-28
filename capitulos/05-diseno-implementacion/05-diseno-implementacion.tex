@@ -476,7 +476,7 @@ Se elige la candidata de mayor nota. Sin embargo, si otras candidatas están a m
   \item XGBoost: menor profundidad, después menos árboles y después mayor \texttt{min\_child\_weight}.
 \end{itemize}
 
-Se ha comprobado que se ha utilizado el criterio de desempate en algunos casos. Concretamente, en 81 de los 204 ajustes (17 particiones, 3 conjuntos de variables y 4 modelos), la candidata elegida no es la de mayor nota.
+Se ha comprobado que se ha utilizado el criterio de desempate en algunos casos. Concretamente, en 237 de los 612 ajustes (17 particiones, 9 conjuntos de variables y 4 modelos), la candidata elegida no es la de mayor nota.
 \\
 
 Se ha realizado el ajuste para cada partición y cada conjunto de variables, con el perfil global como referencia, y los valores elegidos se reutilizan en los 4 perfiles.
@@ -494,10 +494,10 @@ Hay que tener en cuenta que la nota de la validación interna es la mejor de ent
 \subsection{Resultados del ajuste}
 \label{subsec:dis-resultados-ajuste}
 
-En total se han evaluado \textbf{5406 candidatas}, 816 de la regresión logística y 1530 de cada modelo de árboles. Como cada partición y cada conjunto de variables se ajustan de manera independiente, los valores elegidos \textbf{varían} de un ajuste a otro.
+En total se han evaluado \textbf{16218 candidatas}, 2448 de la regresión logística y 4590 de cada modelo de árboles (con el umbral del 50\,\% son 5406, 816 y 1530). Como cada partición y cada conjunto de variables se ajustan de manera independiente, los valores elegidos \textbf{varían} de un ajuste a otro.
 \\
 
-Por ejemplo, la regresión logística elige \texttt{l1} con \texttt{saga} en 31 de los 51 ajustes y \texttt{l2} con \texttt{lbfgs} en los otros 20, con un \texttt{C} que va de 10 a 10\,000. Aun así, algunos valores se repiten bastante: con el conjunto completo, en las particiones de Albacete el \textit{random forest} elige siempre árboles de profundidad 6 o 7, mientras que en las de Algeciras y en las mezcladas suele elegir profundidad 15.
+Por ejemplo, la regresión logística elige \texttt{l1} con \texttt{saga} en 83 de los 153 ajustes y \texttt{l2} con \texttt{lbfgs} en los otros 70, con un \texttt{C} que va de 0,01 a 10\,000. Aun así, algunos valores se repiten bastante: con el conjunto completo, en las particiones de Albacete el \textit{random forest} elige siempre árboles de profundidad 6 o 7, mientras que en las de Algeciras y en las mezcladas suele elegir profundidad 15.
 \\
 
 Para comprobar si el ajuste modifica los resultados, se ha repetido la matriz de experimentos con los hiperparámetros obtenidos y se ha comparado con la de los valores por defecto (tabla~\ref{tab:defecto-ajustado}). Se compara la \textbf{F1 macro en test}, y cada valor de la tabla es la media de todos los conjuntos de variables, perfiles y pliegues de esa estrategia y modelo.
@@ -582,6 +582,9 @@ En los modelos de árboles el ajuste no ha mejorado los valores por defecto, y s
   \item \textbf{La validación interna es ruidosa:} la clase A tiene muy pocos tramos (24 en Albacete y 28 en Algeciras), así que cada pliegue interno tiene muy pocos y la F1 macro varía mucho de un pliegue a otro. La candidata ganadora puede ser la que mejor ha salido por casualidad.
 \end{itemize}
 
+Las dos explicaciones llevan a conclusiones distintas. Si la búsqueda se queda corta, probar más candidatas ayudaría, pero si la validación es ruidosa, no.
+\\
+
 Para comprobarlo se ha repetido el ajuste de hiperparámetros de los árboles de dos maneras, y se ha comparado con el ajuste principal (\textbf{A}):
 \begin{itemize}
   \item \textbf{B:} cambia el \textit{seed}, y con él los pliegues internos y las candidatas. En caso de que el resultado cambie mucho, apuntaría a la validación ruidosa.
@@ -624,6 +627,9 @@ También se ha comparado la F1 macro interna de la candidata elegida con la del 
 \\
 
 Esto es coherente con que la validación interna sea ruidosa, aunque no lo demuestra. En esta variante, buscar más ha dado candidatas que puntúan mejor en la validación interna, pero no en el test.
+\\
+
+También se ha repetido la sensibilidad al umbral (subsección~\ref{subsec:dis-sensibilidad}) con las variantes B y C. Con respecto a A, el reparto de los 12 casos (combinaciones de estrategia y perfil) de H1, H2 y H5 en cada umbral entre los tres grupos cambia como mucho en uno, y siempre en modelos de árboles (\textit{notebook} 0.13).
 \\
 
 Se ha decidido \textbf{no utilizar \gls{optuna}}, un optimizador de hiperparámetros. Haría una búsqueda guiada \parencite{radecic_2026} hacia las candidatas con mejor F1 macro interna, pero si esta es ruidosa, como se sospecha, podría no ser útil. No se ha probado que no ayude, pero con los datos obtenidos, no hay motivo para esperar una mejora significativa.
@@ -689,7 +695,9 @@ Las órdenes principales se lanzan con \texttt{make}:
 
 \begin{itemize}
   \item \texttt{make data}: construye el conjunto unificado.
+  \item \texttt{make unified}: construye el mismo conjunto, pero ejecutando los \textit{notebooks} 0.01 a 0.06 en orden, sobre copias temporales para no modificar los del repositorio.
   \item \texttt{make tune}: ajusta los hiperparámetros en las 17 particiones y los conjuntos de variables, y también los de la sensibilidad.
+  \item \texttt{make tune-variants}: repite el ajuste de los tres modelos de árboles con otra \textit{seed} y con 100 candidatas, y ejecuta con cada variante la matriz y la sensibilidad (tarda varias horas).
   \item \texttt{make experiments}: ejecuta la matriz de experimentos con los hiperparámetros por defecto y con los ajustados.
   \item \texttt{make sensitivity}: ejecuta la matriz con los conjuntos de cada umbral de viabilidad.
   \item \texttt{make test}: ejecuta las pruebas.
