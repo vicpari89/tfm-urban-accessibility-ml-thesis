@@ -370,7 +370,7 @@ Como el umbral del 50\,\% es subjetivo (subsección~\ref{subsec:dis-conjuntos-va
 Varios umbrales tienen las mismas dimensiones en algún conjunto (por ejemplo, el cartográfico y aéreo es igual con el 50 y el 60\,\%), por lo que cada conjunto distinto se calcula una sola vez. En total hay 8 conjuntos de variables distintos, además del completo.
 \\
 
-Cada conjunto utiliza su propio ajuste de hiperparámetros (sección~\ref{sec:dis-hiperparametrizacion}) si lo tiene, es decir, si sus dimensiones coinciden con las de un conjunto ajustado antes. Si no, utiliza el del conjunto completo. Los resultados se presentan en el capítulo de resultados.
+Cada conjunto distinto utiliza su propio ajuste de hiperparámetros (sección~\ref{sec:dis-hiperparametrizacion}). Los resultados se presentan en el capítulo de resultados.
 \\
 
 \section{Hiperparametrización}
@@ -482,7 +482,10 @@ Se ha comprobado que se ha utilizado el criterio de desempate en algunos casos. 
 Se ha realizado el ajuste para cada partición y cada conjunto de variables, con el perfil global como referencia, y los valores elegidos se reutilizan en los 4 perfiles.
 \\
 
-Los conjuntos de calle y combinado tienen las mismas dimensiones (subsección~\ref{subsec:dis-conjuntos-variables}), así que comparten el ajuste y salen 3 ajustes distintos por partición y modelo (17 particiones $\times$ 3 conjuntos $\times$ 4 modelos, 204 en total).
+Los conjuntos de calle y combinado tienen las mismas dimensiones (subsección~\ref{subsec:dis-conjuntos-variables}), así que comparten el ajuste y salen 3 ajustes distintos por partición y modelo con el umbral del 50\,\% (17 particiones $\times$ 3 conjuntos $\times$ 4 modelos, 204 en total).
+\\
+
+También se ajustan los 6 conjuntos distintos de la sensibilidad (umbrales 40, 60, 75 y 90\,\%). En total son 9 ajustes distintos por partición y modelo (17 particiones $\times$ 9 conjuntos $\times$ 4 modelos, 612 en total).
 \\
 
 Hay que tener en cuenta que la nota de la validación interna es la mejor de entre muchas candidatas, por lo que es algo optimista. Por esa razón solo sirve para comparar candidatas de un mismo modelo y partición, y no para comparar unos modelos con otros, que se hace con el conjunto de test en la matriz de experimentos.
@@ -686,7 +689,7 @@ Las órdenes principales se lanzan con \texttt{make}:
 
 \begin{itemize}
   \item \texttt{make data}: construye el conjunto unificado.
-  \item \texttt{make tune}: ajusta los hiperparámetros en las 17 particiones y los conjuntos de variables.
+  \item \texttt{make tune}: ajusta los hiperparámetros en las 17 particiones y los conjuntos de variables, y también los de la sensibilidad.
   \item \texttt{make experiments}: ejecuta la matriz de experimentos con los hiperparámetros por defecto y con los ajustados.
   \item \texttt{make sensitivity}: ejecuta la matriz con los conjuntos de cada umbral de viabilidad.
   \item \texttt{make test}: ejecuta las pruebas.
