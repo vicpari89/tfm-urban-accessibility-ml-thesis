@@ -560,6 +560,7 @@
 % \begin{fichasintesis}{1}{¿Pregunta?}{sec:etiqueta}{OP1, H1}
 %   \sintesisliteratura{\item ... \item ...}
 %   \sintesisdecision{\item \sintesisclave{Modelos} ... \item ...}
+%   \sintesisresultado{\item \sintesisclave{H1} ... \item ...}  (igual que \sintesisdecision, con el título «Resumen del contraste»; para los capítulos de resultados)
 % \end{fichasintesis}
 \newtcolorbox{fichasintesis}[4]{enhanced, breakable, sharp corners,
   colback=papel, colframe=uoc-azul, boxrule=0pt, toprule=1.2pt, bottomrule=0.4pt,
@@ -579,10 +580,15 @@
   \fill[uoc-azul] (0.1mm,-1.15mm) -- (1.45mm,0) -- (0.1mm,1.15mm) -- cycle;}}
 % Término clave al inicio de una viñeta (sin negrita, con dos puntos): \sintesisclave{Modelos}
 \newcommand{\sintesisclave}[1]{{\sffamily\small\color{uoc-azul}#1:}}
-% Uso: \sintesisliteratura{\item ... \item ...}   \sintesisdecision{\item ... \item ...}
+% Uso: \sintesisliteratura{\item ... \item ...}   \sintesisdecision{\item ... \item ...}   \sintesisresultado{\item ... \item ...}
 \newcommand{\sintesisliteratura}[1]{\par\noindent{\sffamily\footnotesize\bfseries\color{uoc-azul}Qué aporta la literatura}\par\nopagebreak
   \begin{itemize}[label=\tfm@icolupa, leftmargin=6mm, labelsep=2mm, topsep=3pt, itemsep=2pt]#1\end{itemize}}
-\newcommand{\sintesisdecision}[1]{\par\smallskip\noindent{\sffamily\footnotesize\bfseries\color{uoc-azul}Decisión para este trabajo}\par\nopagebreak
+\newcommand{\sintesisdecision}[1]{\par\smallskip\noindent{\sffamily\small\bfseries\color{uoc-azul}Decisión para este trabajo}\par\nopagebreak
+  \begin{tcolorbox}[enhanced, breakable, sharp corners, colback=uoc-cian-suave, boxrule=0pt, frame hidden,
+    borderline west={2pt}{0pt}{uoc-azul},
+    left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=2pt, after skip=2pt, fontupper=\small]
+  \begin{itemize}[label=\tfm@icocheck, leftmargin=6mm, labelsep=2mm, topsep=0pt, itemsep=2pt]#1\end{itemize}\end{tcolorbox}}
+\newcommand{\sintesisresultado}[1]{\par\smallskip\noindent{\sffamily\small\bfseries\color{uoc-azul}Resumen del contraste}\par\nopagebreak
   \begin{tcolorbox}[enhanced, breakable, sharp corners, colback=uoc-cian-suave, boxrule=0pt, frame hidden,
     borderline west={2pt}{0pt}{uoc-azul},
     left=6pt, right=6pt, top=3pt, bottom=3pt, before skip=2pt, after skip=2pt, fontupper=\small]

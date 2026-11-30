@@ -1,0 +1,184 @@
+\label{cap:resultados-evaluacion}
+
+En este capítulo se presentan los resultados de la matriz de experimentos (subsección~\ref{subsec:dis-matriz-experimentos}) y el contraste de las hipótesis (tabla~\ref{tab:hipotesis}).
+\\
+
+\section{Conjuntos de variables y contraste de H1, H2 y H5}
+\label{sec:res-conjuntos-hipotesis}
+
+Se muestran para comenzar los resultados de la matriz de experimentos (subsección~\ref{subsec:dis-matriz-experimentos}) y se contrastan las hipótesis H1, H2 y H5 (tabla~\ref{tab:hipotesis}), que se recuerdan a continuación.
+\\
+
+\begin{recuadro}[hipotesis]{H1, H2 y H5}
+\begin{itemize}
+    \item \textbf{H1}: utilizando únicamente variables que se puedan obtener potencialmente a partir de fuentes cartográficas públicas o de imágenes aéreas, se clasifica la accesibilidad con un rendimiento suficiente, similar a cuando se evalúa con todos los parámetros.
+    \item \textbf{H2}: lo mismo, utilizando únicamente variables que se puedan obtener potencialmente a partir de imágenes a pie de calle.
+    \item \textbf{H5}: las dimensiones que exigen recogida y traslado \textit{in situ} no son necesarias para obtener un modelo de calidad suficiente.
+\end{itemize}
+Se refutan si el rendimiento es claramente inferior al del modelo con todas las variables.
+\end{recuadro}
+
+\subsection{Cómo se leen los resultados}
+\label{subsec:res-lectura}
+
+Se sigue el criterio descrito en la subsección~\ref{subsec:dis-matriz-experimentos}. Una hipótesis se refuta en un caso cuando la F1 macro del conjunto de variables que se evalúa es inferior al \textbf{80\,\%} de la del conjunto completo, con el mismo modelo, la misma estrategia y el mismo perfil. Cada hipótesis tiene 12 casos (3 estrategias por 4 perfiles) y se evalúa con los cuatro modelos.
+\\
+
+La matriz con los hiperparámetros \textbf{ajustados} es la principal, y la de los valores por defecto se utiliza como comprobación (sección~\ref{sec:dis-hiperparametrizacion}). No se elige ningún modelo según el resultado en el test.
+\\
+
+\begin{recuadro}[definicion]{Estados de un caso}
+Para cada caso, el resultado puede ser de tres tipos:
+\begin{itemize}
+    \item \textbf{no refutada}, si ningún modelo queda por debajo del 80\,\%.
+    \item \textbf{refutada}, si quedan por debajo del 80\,\% los cuatro modelos.
+    \item  \textbf{depende del modelo} en el resto de casos (algunas refutadas, otras no refutadas).
+\end{itemize}
+Solo los dos primeros son conclusiones robustas, debido a que se cumplen de la misma manera en todos los modelos.
+\end{recuadro}
+
+Todos los resultados de esta sección son con el umbral de viabilidad del 50\,\%, que es subjetivo. Si se mantienen con otros umbrales se trata en la sección~6.X, junto con la hipótesis H3. Con este umbral, el conjunto combinado tiene las mismas dimensiones que el de calle (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que sus resultados son idénticos.
+% TODO: sustituir «6.X» por \ref{...} cuando exista la sección de umbrales.
+\\
+
+\subsection{Rendimiento por conjunto de variables}
+\label{subsec:res-rendimiento-conjunto}
+
+La tabla~\ref{tab:res-f1-conjunto} muestra la F1 macro media en test de cada conjunto de variables y modelo, con los hiperparámetros ajustados y por defecto, que es la media de todas las estrategias, perfiles y pliegues.
+\\
+
+\begin{table}[htbp]
+  \centering
+  \caption{F1 macro media en test por conjunto de variables y modelo, con los hiperparámetros ajustados y por defecto, y el umbral del 50\,\%.}
+  \label{tab:res-f1-conjunto}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \cabeceratabla Conjunto de variables & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
+    \midrule
+    \filagrupo{5}{Hiperparámetros ajustados}
+    \quad Completo & 0,946 & 0,929 & 0,900 & 0,929 \\
+    \quad Cartográfico y aéreo & 0,704 & 0,806 & 0,764 & 0,797 \\
+    \quad Calle & 0,796 & 0,838 & 0,812 & 0,831 \\
+    \quad Combinado & 0,796 & 0,838 & 0,812 & 0,831 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    \filagrupo{5}{Hiperparámetros por defecto}
+    \quad Completo & 0,831 & 0,940 & 0,903 & 0,932 \\
+    \quad Cartográfico y aéreo & 0,685 & 0,808 & 0,791 & 0,800 \\
+    \quad Calle & 0,734 & 0,845 & 0,816 & 0,833 \\
+    \quad Combinado & 0,734 & 0,845 & 0,816 & 0,833 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+Como cabría esperar, el conjunto completo tiene la F1 macro más alta en los cuatro modelos, y los tres subconjuntos quedan por debajo. El cartográfico y aéreo es el de menor F1 macro en todos los modelos, y calle y combinado quedan en un punto intermedio.
+\\
+
+La regresión logística es la que más baja al quitar dimensiones (con el ajuste, de 0,946 a 0,704 con el cartográfico y aéreo, y a 0,796 con calle y combinado). Los modelos de árboles bajan menos, por ejemplo el \textit{random forest} pasa de 0,929 a 0,806 y a 0,838.
+\\
+
+
+Las medias pueden ocultar diferencias entre estrategias y perfiles, por lo que el contraste de las hipótesis se hace caso a caso. La F1 macro de cada modelo por estrategia y perfil se muestra en las figuras~C.2 a C.5 del anexo~C del documento de anexos.
+\\
+
+\subsection{Casos por debajo del \texorpdfstring{80\,\%}{80 \%} del conjunto completo}
+\label{subsec:res-casos-por-debajo}
+
+La tabla~\ref{tab:res-casos-debajo} muestra, para cada hipótesis y modelo, en cuántos de los 12 casos la F1 macro del conjunto que se evalúa queda por debajo del 80\,\% de la del completo.
+\\
+
+\begin{table}[htbp]
+  \centering
+  \caption{Casos de 12 por debajo del 80\,\% del conjunto completo, por hipótesis, modelo y matriz de hiperparámetros.}
+  \label{tab:res-casos-debajo}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \cabeceratabla Hipótesis y matriz & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
+    \midrule
+    \filagrupo{5}{H1 (cartográfico y aéreo)}
+    \quad Ajustada & 9 & 1 & 3 & 2 \\
+    \quad Por defecto & 4 & 2 & 1 & 2 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    \filagrupo{5}{H2 y H5 (calle y combinado)}
+    \quad Ajustada & 3 & 0 & 0 & 1 \\
+    \quad Por defecto & 0 & 0 & 0 & 1 \\
+    \bottomrule
+  \end{tabularx}
+  \notatabla{H2 y H5 coinciden con el umbral del 50\,\%.}
+  \fuente{Elaboración propia.}
+\end{table}
+
+Los modelos de árboles tienen pocos casos que estén por debajo del 80\,\%, como máximo 3 de 12 en cualquiera de los modelos y matrices (ajustada o por defecto), sobre todo en las hipótesis H2 y H5. Los resultados son similares en ajustada y por defecto (subsección~\ref{subsec:dis-robustez-ajuste}).
+
+Sin embargo, en la regresión logística el ajuste cambia de forma notable los casos por debajo. En H1 pasa de 4 casos con los valores por defecto a 9 con el ajuste, y en H2 y H5 de ninguno a 3.
+\\
+
+La figura~\ref{fig:res-porcentaje-completo} muestra la F1 macro media de cada subconjunto como porcentaje respecto a la del conjunto completo, con una barra para cada matriz de hiperparámetros y un gráfico por modelo. La línea discontinua marca el 80\,\% respecto del completo, que es solo orientativa porque el criterio de refutación se aplica caso por caso.
+\\
+
+En los tres modelos de árboles todas las barras quedan por encima del 80\,\% (entre el 84,9\,\% y el 90,3\,\%).
+\\
+
+La regresión logística, sin embargo, tiene un caso por debajo del 80\,\%, que es el cartográfico y aéreo en la matriz ajustada, con un 74,5\,\% respecto al completo, cuando en la de por defecto tenía un 82,4\,\%. Calle y combinado quedan en el 84,2\,\% en ajustada, y 88,4\,\% en por defecto.
+\\
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/f1_porcentaje_del_completo.png}
+  \caption{F1 macro media de cada conjunto de variables como porcentaje de la del conjunto completo, por modelo y matriz de hiperparámetros, con el umbral del 50\,\%.}
+  \label{fig:res-porcentaje-completo}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+La figura~\ref{fig:res-casos-80} muestra qué casos quedan por debajo del 80\,\% en cada hipótesis. Con los valores por defecto, véase la figura~C.1 del anexo~C del documento de anexos.
+\\
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{capitulos/06-resultados-evaluacion/figuras/mapa_casos_h1_h2_h5_umbral_50.png}
+  \caption{Número de modelos (de 4) por debajo del 80\,\% del conjunto completo, por estrategia y perfil, con el umbral del 50\,\% y los hiperparámetros ajustados.}
+  \label{fig:res-casos-80}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\aclaracion[Lectura]{La regresión logística tiene más casos por debajo del 80\,\% con el ajuste, y el motivo es que el conjunto completo mejora mucho más que los subconjuntos. Pasa de 0,831 a 0,946 (+0,115), mientras que el cartográfico y aéreo pasa de 0,685 a 0,704 (+0,019) (tabla~\ref{tab:res-f1-conjunto}). Los subconjuntos no empeoran, pero se comparan con una referencia más alta.}
+
+\subsection{Contraste de H1}
+\label{subsec:res-contraste-h1}
+
+Con la matriz ajustada, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitivo, y dentro de la ciudad con el cognitivo). Mientras que en 1 se refuta en los cuatro (mezclada con el perfil cognitivo). Los otros 8 casos dependen del modelo.
+\\
+
+En 5 de esos 8 casos solo un modelo queda por debajo del 80\,\%, y en los otros 3 son dos (figura~\ref{fig:res-casos-80}). La regresión logística acumula 9 de los 12 casos por debajo (tabla~\ref{tab:res-casos-debajo}).
+\\
+
+Con los valores por defecto ningún caso se refuta en los cuatro modelos, 6 no se refutan en ninguno y 6 dependen del modelo. El caso con más modelos por debajo es el de la estrategia mezclada con el perfil cognitivo, con 3 de los 4.
+\\
+
+Estos resultados son coherentes con que las variables cartográficas y aéreas den un rendimiento suficiente en una parte de los casos, aunque menor que las de calle.
+\\
+
+\subsection{Contraste de H2 y H5}
+\label{subsec:res-contraste-h2-h5}
+
+Con la matriz ajustada, 4 de los 12 casos dependen del modelo y los otros 8 no se refutan en ninguno, por lo que ningún caso se refuta en los cuatro modelos. En 3 de los 4 casos que dependen del modelo (entre ciudades con los perfiles cognitivo y sensorial, y mezclada con el perfil funcional) solo queda por debajo la regresión logística, y en el cuarto (entre ciudades con el perfil global) solo LightGBM.
+\\
+
+Con los valores por defecto, 11 de los 12 casos no se refutan en ningún modelo. Solo hay un caso en el que depende del modelo: entre ciudades con el perfil global (LightGBM). Los 3 casos de la regresión logística aparecen, por tanto, solo con el ajuste pero no en el de por defecto.
+\\
+
+Estos resultados son coherentes con que las variables a pie de calle tienen un rendimiento suficiente en la mayor parte de los casos.
+\\
+
+\textbf{H5} (combinado). Como el conjunto combinado coincide con el de calle, el reparto y los casos son los mismos que en H2.
+\\
+
+\Needspace{14\baselineskip}
+\sintesisresultado{
+  \item \sintesisclave{Pérdida de F1} el conjunto completo tiene la F1 macro más alta en los cuatro modelos (tabla~\ref{tab:res-f1-conjunto}). Con calle y combinado baja entre un 9,8 y un 10,6\,\% en los modelos de árboles y un 15,8\,\% en la regresión logística, y con el cartográfico y aéreo, entre un 13,2 y un 15,1\,\% y un 25,5\,\%, respectivamente (figura~\ref{fig:res-porcentaje-completo}).
+  \item \sintesisclave{H1} no queda refutada de forma robusta. De los 12 casos, 3 no se refutan en ningún modelo, 8 dependen del modelo y 1 se refuta en los cuatro (figura~\ref{fig:res-casos-80}). La regresión logística es el modelo con más casos por debajo del 80\,\%, 9 de 12 (tabla~\ref{tab:res-casos-debajo}).
+  \item \sintesisclave{H2 y H5} ningún caso se refuta en los cuatro modelos. 8 no se refutan en ninguno y 4 dependen del modelo, 3 por la regresión logística y 1 por LightGBM (tabla~\ref{tab:res-casos-debajo}). H2 y H5 coinciden porque los casos son los mismos.
+  \item \sintesisclave{Valores por defecto} ningún caso se refuta en los cuatro modelos. En H1, 6 casos no se refutan y 6 dependen del modelo, y en H2 y H5, 11 no se refutan y 1 depende del modelo (figura~C.1 del anexo~C).
+}
