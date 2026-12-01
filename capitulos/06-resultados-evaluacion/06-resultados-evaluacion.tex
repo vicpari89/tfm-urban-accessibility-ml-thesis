@@ -18,7 +18,7 @@ En esta sección se contrastan las hipótesis H1, H2 y H5 (tabla~\ref{tab:hipote
 Se refutan si el rendimiento es claramente inferior al del modelo con todas las variables.
 \end{recuadro}
 
-\subsection{Cómo se leen los resultados}
+\subsection{Cómo se contrasta}
 \label{subsec:res-lectura}
 
 Se sigue el criterio descrito en la subsección~\ref{subsec:dis-matriz-experimentos}. Una hipótesis se refuta en un caso cuando la F1 macro del conjunto de variables que se evalúa es inferior al \textbf{80\,\%} de la del conjunto completo, con el mismo modelo, la misma estrategia y el mismo perfil. Cada hipótesis tiene 12 casos (3 estrategias por 4 perfiles) y se evalúa con los 4 modelos.
@@ -180,4 +180,97 @@ Estos resultados son coherentes con que las variables a pie de calle tienen un r
   \item \sintesisclave{H1} No queda refutada de forma robusta. De los 12 casos, 3 no se refutan en ningún modelo, 8 dependen del modelo y 1 se refuta en los 4 (figura~\ref{fig:res-casos-80}). La regresión logística es el modelo con más casos por debajo del 80\,\%, 9 de 12 (tabla~\ref{tab:res-casos-debajo}).
   \item \sintesisclave{H2 y H5} Ningún caso se refuta en los 4 modelos. 8 no se refutan en ninguno y 4 dependen del modelo, 3 por la regresión logística y 1 por LightGBM (tabla~\ref{tab:res-casos-debajo}). Como los casos son los mismos, H2 y H5 no son dos comprobaciones independientes.
   \item \sintesisclave{Hiperparámetros por defecto} Ningún caso se refuta en los 4 modelos. En H1, 6 casos no se refutan y 6 dependen del modelo, y en H2 y H5, 11 no se refutan y 1 depende del modelo (figura~C.1 del anexo~C).
+}
+
+\section{Transferencia entre ciudades (H4)}
+\label{sec:res-transferencia-h4}
+
+En esta sección se contrasta la hipótesis H4 con los modelos entrenados con los datos de una ciudad y evaluados en la otra. El criterio y los 3 estados de un caso son los mismos que en la subsección~\ref{subsec:res-lectura}.
+\\
+
+\begin{recuadro}[hipotesis]{H4}
+\textbf{H4}: el entrenamiento del modelo con los datos de una ciudad es transferible a otra ciudad (es decir, tiene un rendimiento similar).
+
+Se refuta si el rendimiento en la otra ciudad es claramente inferior.
+\end{recuadro}
+
+\subsection{Cómo se contrasta}
+\label{subsec:res-h4-contraste}
+
+En primer lugar, se define un caso como una dirección de transferencia (Albacete $\rightarrow$ Algeciras o Algeciras $\rightarrow$ Albacete) en un perfil determinado, y en el conjunto completo. Es decir, un total de 8 casos que se evalúan con los 4 modelos.
+\\
+
+En cada caso, el modelo se entrena con los datos de una ciudad y se evalúa en la otra. De esta evaluación se obtiene la F1 macro entre ciudades. Esta F1 se compara con una referencia, que es la media de la F1 macro de las particiones dentro de la ciudad de destino, con el mismo modelo y perfil.
+\\
+
+El cociente es la F1 macro entre ciudades dividida entre la referencia. Se establece que un caso queda por debajo cuando el cociente es menor que 0,8.
+\\
+
+\subsection{Resultados}
+\label{subsec:res-h4-resultados}
+
+La figura~\ref{fig:res-h4-cociente} muestra el cociente de cada caso y modelo con los hiperparámetros ajustados, incluyendo una la línea discontinua que marca el cociente al 0,8. En la tabla~\ref{tab:res-h4-cocientes} se presentan sus valores.
+\\
+
+Para consultar la misma información con los hiperparámetros por defecto, véase la figura~C.6 del anexo~C del documento de anexos.
+\\
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/h4_cociente_entre_ciudades.png}
+  \caption{Cociente de F1 macro entre ciudades y dentro de la ciudad de destino, por dirección, perfil y modelo, con los hiperparámetros ajustados.}
+  \label{fig:res-h4-cociente}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Cociente de F1 macro entre ciudades y dentro de la ciudad de destino, por dirección, perfil y modelo, con los hiperparámetros ajustados.}
+  \label{tab:res-h4-cocientes}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \cabeceratabla Dirección y perfil & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
+    \midrule
+    \filagrupo{5}{Albacete $\rightarrow$ Algeciras}
+    \quad Global & 0,719 & 0,579 & 0,603 & 0,761 \\
+    \quad Funcional & 0,841 & 0,579 & 0,601 & 0,565 \\
+    \quad Sensorial & 0,830 & 0,653 & 0,648 & 0,669 \\
+    \quad Cognitivo & 0,594 & 0,529 & 0,320 & 0,462 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    \filagrupo{5}{Algeciras $\rightarrow$ Albacete}
+    \quad Global & 0,829 & 0,910 & 0,324 & 0,874 \\
+    \quad Funcional & 0,962 & 0,817 & 0,404 & 0,646 \\
+    \quad Sensorial & 0,940 & 0,611 & 0,397 & 0,584 \\
+    \quad Cognitivo & 0,950 & 0,897 & 0,399 & 0,567 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    Casos por debajo de 0,8 (de 8) & 2 & 5 & 8 & 7 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+\subsection{Contraste de H4}
+\label{subsec:res-contraste-h4}
+
+Con los hiperparámetros ajustados, 2 de los casos se refutan (los 4 modelos quedan por debajo de 0,8), mientras que los otros 6 dependen del modelo. Los casos refutados son Albacete $\rightarrow$ Algeciras con los perfiles global y cognitivo. Con los hiperparámetros por defecto, todos los casos dependen del modelo, exceptuando 1 refutado, que es Albacete $\rightarrow$ Algeciras con el perfil cognitivo.
+\\
+
+Observando la información por modelo, la regresión logística es la que cuenta con menos casos por debajo de 0,8 en el cociente, con 2. En los modelos de árboles, sin embargo, la mayoría de casos quedan por debajo, con 5 en el \textit{random forest}, 7 en LightGBM y 8 en XGBoost (tabla~\ref{tab:res-h4-cocientes}).
+\\
+
+Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y el cognitivo (de 8 en cada uno). Por dirección, hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.
+\\
+
+Especialmente destaca el perfil cognitivo de Albacete $\rightarrow$ Algeciras, con valores por debajo de 0,6 en los 4 modelos, incluso llegando a 0,320 en XGBoost.
+\\
+
+Estos resultados son coherentes con que el entrenamiento con los datos de una ciudad no sea transferible a la otra, pues ninguno de los 8 casos es no refutado.
+\\
+
+\Needspace{12\baselineskip}
+\sintesisresultado{
+  \item \sintesisclave{Reparto} Con los hiperparámetros ajustados, 6 casos dependen del modelo y 2 se refutan (Albacete $\rightarrow$ Algeciras con los perfiles global y cognitivo). Con los hiperparámetros por defecto, 7 dependen del modelo y 1 se refuta.
+  \item \sintesisclave{Modelos} La regresión logística tiene 2 casos por debajo de 0,8, el \textit{random forest} 5, LightGBM 7 y XGBoost los 8.
+  \item \sintesisclave{H4} H4 se refuta en 2 de los 8 casos y en los otros 6 depende del modelo. En ninguno de los 8 casos se mantiene en los 4 modelos.
 }
