@@ -203,13 +203,13 @@ En primer lugar, se define un caso como una dirección de transferencia (Albacet
 En cada caso, el modelo se entrena con los datos de una ciudad y se evalúa en la otra. De esta evaluación se obtiene la F1 macro entre ciudades. Esta F1 se compara con una referencia, que es la media de la F1 macro de las particiones dentro de la ciudad de destino, con el mismo modelo y perfil.
 \\
 
-El cociente es la F1 macro entre ciudades dividida entre la referencia. Se establece que un caso queda por debajo cuando el cociente es menor que 0,8.
+El cociente es la F1 macro entre ciudades dividida entre la referencia. Se establece que un modelo queda por debajo en un caso cuando su cociente es menor que 0,8.
 \\
 
 \subsection{Resultados}
 \label{subsec:res-h4-resultados}
 
-La figura~\ref{fig:res-h4-cociente} muestra el cociente de cada caso y modelo con los hiperparámetros ajustados, incluyendo una la línea discontinua que marca el cociente al 0,8. En la tabla~\ref{tab:res-h4-cocientes} se presentan sus valores.
+La figura~\ref{fig:res-h4-cociente} muestra el cociente de cada caso y modelo con los hiperparámetros ajustados, incluyendo una línea discontinua que marca el cociente al 0,8. En la tabla~\ref{tab:res-h4-cocientes} se presentan sus valores.
 \\
 
 Para consultar la misma información con los hiperparámetros por defecto, véase la figura~C.6 del anexo~C del documento de anexos.
@@ -265,7 +265,7 @@ Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el glo
 Especialmente destaca el perfil cognitivo de Albacete $\rightarrow$ Algeciras, con valores por debajo de 0,6 en los 4 modelos, incluso llegando a 0,320 en XGBoost.
 \\
 
-Estos resultados son coherentes con que el entrenamiento con los datos de una ciudad no sea transferible a la otra, pues ninguno de los 8 casos es no refutado.
+En ninguno de los 8 casos se mantiene el cociente por encima de 0,8 en los 4 modelos. La regresión logística lo supera en 6 de los 8 casos, mientras que XGBoost no lo supera en ninguno.
 \\
 
 \Needspace{12\baselineskip}
