@@ -37,7 +37,7 @@ Para cada caso, el resultado puede ser de 3 tipos:
 Solo los dos primeros son conclusiones robustas, debido a que se cumplen de la misma manera en todos los modelos.
 \end{recuadro}
 
-Todos los resultados de esta sección son con el umbral de viabilidad del 50\,\%, que es subjetivo. Si se mantienen con otros umbrales se trata en la sección~6.X, junto con la hipótesis H3. Con este umbral, el conjunto combinado tiene las mismas dimensiones que el de calle (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que sus resultados son idénticos.
+Todos los resultados de esta sección son con el umbral de viabilidad del 50\,\%, que es subjetivo. Si se mantienen con otros umbrales se trata en la sección~\ref{sec:res-sensibilidad-umbral}, junto con la hipótesis H3. Con este umbral, el conjunto combinado tiene las mismas dimensiones que el de calle (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que sus resultados son idénticos.
 \\
 
 \subsection{Rendimiento por conjunto de variables}
@@ -174,11 +174,15 @@ Estos resultados son coherentes con que las variables a pie de calle tienen un r
 \textbf{H5} (combinado). Como el conjunto combinado coincide con el de calle, el reparto y los casos son los mismos que en H2.
 \\
 
+\textbf{H3} no se puede contrastar con el umbral del 50\,\%, porque el conjunto combinado tiene las mismas dimensiones que el de calle (subsección~\ref{subsec:res-lectura}). Con otros umbrales se trata en la sección~\ref{sec:res-sensibilidad-umbral}.
+\\
+
 \Needspace{14\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Pérdida de F1} El conjunto completo tiene la F1 macro más alta en los 4 modelos (tabla~\ref{tab:res-f1-conjunto}). Con calle y combinado baja entre un 9,8 y un 10,6\,\% en los modelos de árboles y un 15,8\,\% en la regresión logística, y con el cartográfico y aéreo, entre un 13,2 y un 15,1\,\% y un 25,5\,\%, respectivamente (figura~\ref{fig:res-porcentaje-completo}).
   \item \sintesisclave{H1} No queda refutada de forma robusta. De los 12 casos, 3 no se refutan en ningún modelo, 8 dependen del modelo y 1 se refuta en los 4 (figura~\ref{fig:res-casos-80}). La regresión logística es el modelo con más casos por debajo del 80\,\%, 9 de 12 (tabla~\ref{tab:res-casos-debajo}).
   \item \sintesisclave{H2 y H5} Ningún caso se refuta en los 4 modelos. 8 no se refutan en ninguno y 4 dependen del modelo, 3 por la regresión logística y 1 por LightGBM (tabla~\ref{tab:res-casos-debajo}). Como los casos son los mismos, H2 y H5 no son dos comprobaciones independientes.
+  \item \sintesisclave{H3} No contrastable con el umbral del 50\,\% (sección~\ref{sec:res-sensibilidad-umbral}).
   \item \sintesisclave{Hiperparámetros por defecto} Ningún caso se refuta en los 4 modelos. En H1, 6 casos no se refutan y 6 dependen del modelo, y en H2 y H5, 11 no se refutan y 1 depende del modelo (figura~C.1 del anexo~C).
 }
 
@@ -471,3 +475,58 @@ La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revis
   \item \sintesisclave{Estabilidad} Los 10 pares de pliegues de cada perfil y medida comparten 2 o más dimensiones entre las 3 primeras (tabla~\ref{tab:res-h6-estabilidad}).
   \item \sintesisclave{Importancia esperada} Las 3 dimensiones con peso esperado alto quedan fuera de las 3 primeras con las 3 medidas (tabla~\ref{tab:res-h6-esperada}).
 }
+
+
+\section{Sensibilidad al umbral de viabilidad y contraste de H3}
+\label{sec:res-sensibilidad-umbral}
+
+El umbral de viabilidad del 50\,\% que se ha definido para el contraste de hipótesis es subjetivo (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que para realizar un análisis de sensibilidad se ha repetido la matriz de experimentos con el 40, el 60, el 75 y el 90\,\% (subsección~\ref{subsec:dis-sensibilidad}). En esta sección se resume cómo cambian H1, H2 y H5 con cada umbral y se contrasta H3 (que no se pudo con el umbral indicado del 50\,\%).
+\\
+
+\subsection{Conjuntos de variables por umbral}
+\label{subsec:res-conjuntos-umbral}
+
+La tabla~\ref{tab:res-dimensiones-umbral} muestra las dimensiones de cada conjunto de variables para cada umbral.
+\\
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dimensiones de cada conjunto de variables por umbral de viabilidad.}
+  \label{tab:res-dimensiones-umbral}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.10\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    \cabeceratabla Umbral & Cartográfico y aéreo & Calle & Combinado \\
+    \midrule
+    40\,\% & Anchura, pavimento, cruces, mobiliario & Pendiente, anchura, cruces, señalización, mobiliario & Pendiente, anchura, pavimento, cruces, señalización, mobiliario \\
+    50\,\% & Cruces, mobiliario & Anchura, cruces, señalización, mobiliario & Anchura, cruces, señalización, mobiliario \\
+    60\,\% & Cruces, mobiliario & Anchura, mobiliario & Anchura, cruces, mobiliario \\
+    75\,\% & (vacío) & Anchura, mobiliario & Anchura, mobiliario \\
+    90\,\% & (vacío) & Anchura & Anchura \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+El conjunto cartográfico y aéreo queda vacío desde el 75\,\%. Con el 50 y el 60\,\% es idéntico, y el de calle también lo es con el 60 y el 75\,\%. Es decir, hay umbrales que repiten el conjunto de otro, como el 60\,\% en el cartográfico y aéreo y el 75\,\% en calle.
+\\
+
+El combinado coincide con el de calle con el 50, el 75 y el 90\,\%.
+\\
+
+\subsection{Robustez de H1, H2 y H5 frente al umbral}
+\label{subsec:res-robustez-umbral}
+
+Se sigue el mismo criterio del 80\,\% y los mismos 3 estados de la subsección~\ref{subsec:res-lectura}, con la matriz de hiperparámetros ajustados. Para cada conjunto y umbral se evalúan los 12 casos (3 estrategias por 4 perfiles). La figura~\ref{fig:res-reparto-umbral} muestra el reparto de los 12 casos entre los 3 estados.
+\\
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/reparto_casos_por_umbral.png}
+  \caption{Reparto de los 12 casos de H1, H2 y H5 entre los 3 estados, por umbral de viabilidad y con los hiperparámetros ajustados.}
+  \label{fig:res-reparto-umbral}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+
+PENDIENTE
