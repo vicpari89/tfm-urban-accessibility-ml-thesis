@@ -274,3 +274,199 @@ En ninguno de los 8 casos se mantiene el cociente por encima de 0,8 en los 4 mod
   \item \sintesisclave{Modelos} La regresión logística tiene 2 casos por debajo de 0,8, el \textit{random forest} 5, LightGBM 7 y XGBoost los 8.
   \item \sintesisclave{H4} H4 se refuta en 2 de los 8 casos y en los otros 6 depende del modelo. En ninguno de los 8 casos se mantiene en los 4 modelos.
 }
+
+
+\section{Importancia de las variables por perfil (H6)}
+\label{sec:res-importancia}
+
+En esta sección se contrasta la hipótesis H6 (tabla~\ref{tab:hipotesis}), que se recuerda a continuación.
+\\
+
+\begin{recuadro}[hipotesis]{H6}
+\textbf{H6}: la importancia de las variables para clasificar la accesibilidad es distinta según el perfil de diversidad funcional.
+
+Se refuta si las variables más importantes coinciden en todos los perfiles.
+\end{recuadro}
+
+\subsection{Cómo se contrasta}
+\label{subsec:res-h6-contraste}
+
+Se ha decidido utilizar el modelo \textit{random forest} para el contraste de esta hipótesis porque con él se pueden calcular las 3 medidas de importancia de la subsección~\ref{subsec:ml-importancia}, incluido el índice de Gini. El modelo se ha fijado antes de ver los resultados y no se ha elegido por su rendimiento en el test.
+\\
+
+Se han utilizado los hiperparámetros ajustados (sección~\ref{sec:dis-hiperparametrizacion}), el conjunto completo (subsección~\ref{subsec:dis-conjuntos-variables}) y la partición mezclada de 5 pliegues (subsección~\ref{subsec:dis-division}).
+\\
+
+Se utiliza la partición mezclada porque H6 compara perfiles y no ciudades, y esta partición usa los tramos de las dos ciudades juntas.
+\\
+
+La importancia se mide con 3 medidas, y cada una se promedia en los 5 pliegues:
+\begin{itemize}
+    \item Índice de Gini.
+    \item Permutación, sobre el test de cada pliegue.
+    \item SHAP, con la media del valor absoluto.
+\end{itemize}
+\bigskip
+
+Se comparan los perfiles funcional, sensorial y cognitivo. El perfil global solo es de referencia.
+\\
+
+En cada perfil, el modelo usa 7 variables de entrada, que son las puntuaciones de las 7 dimensiones (subsección~\ref{subsec:dis-variables}). La importancia de cada variable da un ranking de las 7 dimensiones, y esos rankings son los que se comparan entre perfiles.
+\\
+
+Las 3 dimensiones más importantes de un perfil (o \textit{top}) son las 3 primeras de su ranking. Se comparan los perfiles por pares, y en cada par se cuentan las dimensiones que están entre las 3 primeras de ambos perfiles.
+\\
+
+Además, se calcula la correlación de Spearman (subsección~\ref{subsec:dis-correlaciones}) entre los rankings completos de cada par de perfiles, como apoyo descriptivo.
+\\
+
+También como apoyo descriptivo, se mide la estabilidad entre pliegues. En cada perfil y medida se toman las 3 primeras dimensiones de cada pliegue y se cuentan las que tienen en común cada 2 pliegues. Con 5 pliegues hay 10 pares (1-2, 1-3, 1-4, 1-5, 2-3, 2-4, 2-5, 3-4, 3-5 y 4-5).
+\\
+
+\begin{recuadro}[definicion]{Estados de H6}
+El resultado puede ser de 3 tipos:
+\begin{itemize}
+    \item \textbf{Refutada}, si en los 3 pares de perfiles comparten 2 o más dimensiones.
+    \item \textbf{No refutada}, si en los 3 pares de perfiles comparten 1 o menos.
+    \item \textbf{Depende} en el resto de casos.
+\end{itemize}
+\end{recuadro}
+
+El número de dimensiones comparadas (3) y los umbrales (2 y 1) se fijaron antes de ver los resultados, puesto que no se ha encontrado una referencia que los establezca. Con 3 de 7 dimensiones, por azar, el 37\,\% de los pares de perfiles compartiría 2 o más (13/35).
+\\
+
+\subsection{Resultados}
+\label{subsec:res-h6-resultados}
+
+La figura~\ref{fig:res-h6-ranking} muestra la posición de cada dimensión en el ranking de cada perfil, con las 3 medidas. La posición 1 es la de la dimensión más importante.\\
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/h6_ranking_por_perfil.png}
+  \caption{Posición de cada dimensión en el ranking de importancia, por perfil y medida.}
+  \label{fig:res-h6-ranking}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+La tabla~\ref{tab:res-h6-comparacion} compara los perfiles por pares. Para cada medida indica cuántas dimensiones tienen en común entre las 3 primeras, cuáles son y la correlación de Spearman entre los rankings completos.
+\\
+
+\begin{table}[H]
+  \centering
+  \caption{Dimensiones en común entre las 3 primeras de cada perfil y correlación de Spearman, por medida.}
+  \label{tab:res-h6-comparacion}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \cabeceratabla Par de perfiles & En común & Dimensiones en común & Spearman \\
+    \midrule
+    \filagrupo{4}{Permutación}
+    \quad Funcional y sensorial & 2 & Anchura, cruces & 0,679 \\
+    \quad Funcional y cognitivo & 2 & Anchura, pavimento & 0,679 \\
+    \quad Sensorial y cognitivo & 2 & Anchura, mobiliario & 0,500 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{Gini}
+    \quad Funcional y sensorial & 2 & Anchura, cruces & 0,500 \\
+    \quad Funcional y cognitivo & 2 & Cruces, pavimento & 0,643 \\
+    \quad Sensorial y cognitivo & 2 & Cruces, mobiliario & 0,464 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{SHAP}
+    \quad Funcional y sensorial & 2 & Anchura, cruces & 0,643 \\
+    \quad Funcional y cognitivo & 3 & Anchura, cruces, pavimento & 0,786 \\
+    \quad Sensorial y cognitivo & 2 & Anchura, cruces & 0,464 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+La tabla~\ref{tab:res-h6-estabilidad} contiene la estabilidad entre pliegues. Para cada medida y perfil indica el mínimo y el máximo de dimensiones en común entre las 3 primeras de los 10 pares de pliegues.
+\\
+
+\begin{table}[H]
+  \centering
+  \caption{Dimensiones en común entre las 3 primeras de pares de pliegues, por medida y perfil.}
+  \label{tab:res-h6-estabilidad}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth}}
+    \toprule
+    \cabeceratabla Medida & Funcional & Sensorial & Cognitivo \\
+    \midrule
+    Permutación & 2 a 3 & 2 a 3 & 2 a 3 \\
+    Gini & 3 & 3 & 3 \\
+    SHAP & 3 & 2 a 3 & 2 a 3 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+\subsection{Contraste de H6}
+\label{subsec:res-contraste-h6}
+
+La hipótesis H6 se refuta con las 3 medidas. Con la permutación y con Gini, los 3 pares de perfiles comparten justo 2 dimensiones, que es el mínimo de la regla. Con SHAP, 2 pares de perfiles comparten 2 y el par de funcional y cognitivo comparte 3.
+\\
+
+Las dimensiones que están entre las 3 primeras de los 3 perfiles son: la anchura con la permutación, los cruces con Gini, y la anchura y los cruces con SHAP.
+\\
+
+Solo hay 4 dimensiones que aparecen entre las 3 primeras, con las tres medidas, estas son: anchura, cruces, mobiliario y pavimento. Las dimensiones restantes (la pendiente, la señalización y la iluminación) no aparecen nunca entre las 3 primeras.
+\\
+
+La correlación de Spearman varía de 0,464 a 0,786. El par de perfiles más distinto es el de sensorial y cognitivo, que tiene la correlación más baja con las 3 medidas (0,500 con la permutación y 0,464 con Gini y con SHAP).
+\\
+
+Sobre la estabilidad, en los 10 pares de pliegues de cada perfil y medida coinciden 2 o más de las 3 primeras dimensiones (tabla~\ref{tab:res-h6-estabilidad}). Con Gini coinciden las 3 en todos los pares, y también con SHAP en el perfil funcional.
+\\
+
+Estos resultados son coherentes con que las dimensiones más importantes coincidan entre los perfiles, con el \textit{random forest} y la partición mezclada. Con la permutación y con Gini, los pares comparten justo el mínimo que pide la regla. Por azar, ese mínimo lo alcanzaría el 37\,\% de los pares de perfiles (subsección~\ref{subsec:res-h6-contraste}).
+\\
+
+\subsection{Comparación con la importancia esperada}
+\label{subsec:res-h6-esperada}
+
+Como se vio en el capítulo 2, cada dimensión se compone de requisitos, que son sus características concretas (por ejemplo, en la iluminación, los niveles de iluminación y la uniformidad luminosa). La tabla~\ref{tab:peso-requisitos} muestra la importancia esperada de cada requisito en cada perfil de diversidad funcional.
+\\
+
+Para compararla con los perfiles de H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, y el sensorial agrupa las de visual e hipoacusia. Por último, el perfil cognitivo usa su propia columna.
+\\
+
+Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas las columnas originales que agrupa (por ejemplo, funcional sería «sí» solo si silla de ruedas y movilidad reducida tuvieran un «sí»). Este es el criterio principal y se ha fijado de antemano.
+\\
+
+Por otro lado, se define que una dimensión tiene un peso esperado alto si más de la mitad de sus requisitos son «sí».
+\\
+
+Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitivo. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el cognitivo (tabla~\ref{tab:res-h6-esperada}).
+\\
+
+\begin{table}[htbp]
+  \centering
+  \caption{Posición de las dimensiones con peso esperado alto, por medida.}
+  \label{tab:res-h6-esperada}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth}}
+    \toprule
+    \cabeceratabla Perfil y dimensión & Permutación & Gini & SHAP \\
+    \midrule
+    Funcional, pendiente & 6 & 5 & 4 \\
+    Sensorial, iluminación & 7 & 7 & 7 \\
+    Cognitivo, iluminación & 4 & 5 & 5 \\
+    \bottomrule
+  \end{tabularx}
+  \notatabla{Una dimensión está entre las 3 primeras si ocupa la posición 1, 2 o 3.}
+  \fuente{Elaboración propia.}
+\end{table}
+
+A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el cognitivo. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el cognitivo.
+\\
+
+La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revisado una persona especialista en accesibilidad (subsección~2.4.2).
+\\
+
+\Needspace{12\baselineskip}
+\sintesisresultado{
+  \item \sintesisclave{Estado} Se refuta con las 3 medidas (tabla~\ref{tab:res-h6-comparacion}).
+  \item \sintesisclave{Límite} Con la permutación y con Gini se da el mínimo de la regla, que por azar cumpliría el 37\,\% de los pares de perfiles. El resultado es solo con el \textit{random forest} y la partición mezclada.
+  \item \sintesisclave{Dimensiones en común} Con las 3 medidas los pares de perfiles comparten 2 dimensiones entre las 3 primeras, salvo funcional y cognitivo con SHAP, que comparten 3. La pendiente, la señalización y la iluminación no aparecen nunca entre las 3 primeras.
+  \item \sintesisclave{Estabilidad} Los 10 pares de pliegues de cada perfil y medida comparten 2 o más dimensiones entre las 3 primeras (tabla~\ref{tab:res-h6-estabilidad}).
+  \item \sintesisclave{Importancia esperada} Las 3 dimensiones con peso esperado alto quedan fuera de las 3 primeras con las 3 medidas (tabla~\ref{tab:res-h6-esperada}).
+}
