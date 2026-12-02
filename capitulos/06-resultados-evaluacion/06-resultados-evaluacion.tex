@@ -225,7 +225,7 @@ Para consultar la misma información con los hiperparámetros por defecto, véas
 
 \begin{table}[htbp]
   \centering
-  \caption{Cociente de F1 macro entre ciudades y dentro de la ciudad de destino, por dirección, perfil y modelo, con los hiperparámetros ajustados.}
+  \caption{Valores del cociente de F1 macro, por dirección, perfil y modelo, con los hiperparámetros ajustados.}
   \label{tab:res-h4-cocientes}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
@@ -311,7 +311,7 @@ La importancia se mide con 3 medidas, y cada una se promedia en los 5 pliegues:
 Se comparan los perfiles funcional, sensorial y cognitivo. El perfil global solo es de referencia.
 \\
 
-En cada perfil, el modelo usa 7 variables de entrada, que son las puntuaciones de las 7 dimensiones (subsección~\ref{subsec:dis-variables}). La importancia de cada variable da un ranking de las 7 dimensiones, y esos rankings son los que se comparan entre perfiles.
+En cada perfil, el modelo usa 7 variables de entrada, que son las puntuaciones de las 7 dimensiones (subsección~\ref{subsec:dis-variables}). La importancia de cada variable da un \textit{ranking} de las 7 dimensiones, y esos rankings son los que se comparan entre perfiles.
 \\
 
 Las 3 dimensiones más importantes de un perfil (o \textit{top}) son las 3 primeras de su ranking. Se comparan los perfiles por pares, y en cada par se cuentan las dimensiones que están entre las 3 primeras de ambos perfiles.
@@ -338,7 +338,8 @@ El número de dimensiones comparadas (3) y los umbrales (2 y 1) se fijaron antes
 \subsection{Resultados}
 \label{subsec:res-h6-resultados}
 
-La figura~\ref{fig:res-h6-ranking} muestra la posición de cada dimensión en el ranking de cada perfil, con las 3 medidas. La posición 1 es la de la dimensión más importante.\\
+La figura~\ref{fig:res-h6-ranking} muestra la posición de cada dimensión en el ranking de cada perfil, con las 3 medidas. La posición 1 es la de la dimensión más importante.
+\\
 
 \begin{figure}[H]
   \centering
@@ -405,10 +406,10 @@ La tabla~\ref{tab:res-h6-estabilidad} contiene la estabilidad entre pliegues. Pa
 La hipótesis H6 se refuta con las 3 medidas. Con la permutación y con Gini, los 3 pares de perfiles comparten justo 2 dimensiones, que es el mínimo de la regla. Con SHAP, 2 pares de perfiles comparten 2 y el par de funcional y cognitivo comparte 3.
 \\
 
-Las dimensiones que están entre las 3 primeras de los 3 perfiles son: la anchura con la permutación, los cruces con Gini, y la anchura y los cruces con SHAP.
+Las dimensiones que están entre las 3 primeras de los 3 perfiles son la anchura con la permutación, los cruces con Gini, y la anchura y los cruces con SHAP.
 \\
 
-Solo hay 4 dimensiones que aparecen entre las 3 primeras, con las tres medidas, estas son: anchura, cruces, mobiliario y pavimento. Las dimensiones restantes (la pendiente, la señalización y la iluminación) no aparecen nunca entre las 3 primeras.
+Con las 3 medidas, solo 4 dimensiones aparecen entre las 3 primeras: anchura, cruces, mobiliario y pavimento. Las dimensiones restantes (la pendiente, la señalización y la iluminación) no aparecen nunca entre las 3 primeras.
 \\
 
 La correlación de Spearman varía de 0,464 a 0,786. El par de perfiles más distinto es el de sensorial y cognitivo, que tiene la correlación más baja con las 3 medidas (0,500 con la permutación y 0,464 con Gini y con SHAP).
@@ -423,7 +424,7 @@ Estos resultados son coherentes con que las dimensiones más importantes coincid
 \subsection{Comparación con la importancia esperada}
 \label{subsec:res-h6-esperada}
 
-Como se vio en el capítulo 2, cada dimensión se compone de requisitos, que son sus características concretas (por ejemplo, en la iluminación, los niveles de iluminación y la uniformidad luminosa). La tabla~\ref{tab:peso-requisitos} muestra la importancia esperada de cada requisito en cada perfil de diversidad funcional.
+Como se vio en el capítulo~\ref{cap:normativa}, cada dimensión se compone de requisitos, que son sus características concretas (por ejemplo, en la iluminación, los niveles de iluminación y la uniformidad luminosa). La tabla~\ref{tab:peso-requisitos} muestra la importancia esperada de cada requisito en cada perfil de diversidad funcional.
 \\
 
 Para compararla con los perfiles de H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, y el sensorial agrupa las de visual e hipoacusia. Por último, el perfil cognitivo usa su propia columna.
@@ -459,7 +460,7 @@ Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y 
 A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el cognitivo. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el cognitivo.
 \\
 
-La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revisado una persona especialista en accesibilidad (subsección~2.4.2).
+La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revisado una persona especialista en accesibilidad (subsección~\ref{subsec:peso-esperado}).
 \\
 
 \Needspace{12\baselineskip}
