@@ -147,7 +147,7 @@ La figura~\ref{fig:res-casos-80} muestra qué casos quedan por debajo del 80\,\%
 \subsection{Contraste de H1}
 \label{subsec:res-contraste-h1}
 
-Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitiva, y dentro de cada ciudad con el cognitivo), 1 se refuta en los 4 modelos (mezclada con el perfil cognitiva) y los otros 8 dependen del modelo.
+Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitiva, y dentro de cada ciudad con el perfil cognitiva), 1 se refuta en los 4 modelos (mezclada con el perfil cognitiva) y los otros 8 dependen del modelo.
 \\
 
 En 5 de esos 8 casos solo un modelo queda por debajo del 80\,\%, y en los otros 3 son 2 (figura~\ref{fig:res-casos-80}). La regresión logística acumula 9 de los 12 casos por debajo (tabla~\ref{tab:res-casos-debajo}).
@@ -263,7 +263,7 @@ Con los hiperparámetros ajustados, 2 de los casos se refutan (los 4 modelos que
 Observando la información por modelo, la regresión logística es la que cuenta con menos casos por debajo de 0,8 en el cociente, con 2. En los modelos de árboles, sin embargo, la mayoría de casos quedan por debajo, con 5 en el \textit{random forest}, 7 en LightGBM y 8 en XGBoost (tabla~\ref{tab:res-h4-cocientes}).
 \\
 
-Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y el cognitivo (de 8 en cada uno). Por dirección, hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.
+Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y en el perfil cognitiva (de 8 en cada uno). Por dirección, hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.
 \\
 
 Especialmente destaca el perfil cognitiva de Albacete $\rightarrow$ Algeciras, con valores por debajo de 0,6 en los 4 modelos, incluso llegando a 0,320 en XGBoost.
@@ -440,7 +440,7 @@ Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas las col
 Por otro lado, se define que una dimensión tiene un peso esperado alto si más de la mitad de sus requisitos son «sí».
 \\
 
-Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitiva. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el cognitivo (tabla~\ref{tab:res-h6-esperada}).
+Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitiva. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el perfil cognitiva (tabla~\ref{tab:res-h6-esperada}).
 \\
 
 \begin{table}[htbp]
@@ -461,7 +461,7 @@ Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y 
   \fuente{Elaboración propia.}
 \end{table}
 
-A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el cognitivo. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el cognitivo.
+A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el perfil cognitiva. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el perfil cognitiva.
 \\
 
 La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revisado una persona especialista en accesibilidad (subsección~\ref{subsec:peso-esperado}).
@@ -717,7 +717,7 @@ Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdid
   \fuente{Elaboración propia a partir de \texttt{ruido-perdida.csv}.}
 \end{table}
 
-\textbf{XGBoost.} Como se ha comprobado que XGBoost pierde bastante más que los otros modelos y entre ciudades su F1 macro sube, se decidió repetir el análisis con un nivel mucho más pequeño de 0,001 desviaciones típicas.
+\textbf{XGBoost.} Como se ha comprobado que XGBoost es el que más pierde con el nivel 0,1 dentro de la ciudad y con la mezclada, y que entre ciudades su F1 macro sube, se decidió repetir el análisis con un nivel mucho más pequeño de 0,001 desviaciones típicas.
 \\
 
 Con ese nivel, XGBoost ya pierde F1 macro dentro de la ciudad y con la mezclada. La tabla~\ref{tab:res-ruido-xgboost} muestra su pérdida con el nivel 0,001 y con el 0,1, con el valor menor y el mayor según el perfil y el conjunto.
@@ -750,7 +750,7 @@ Entre ciudades, con el nivel 0,001 la pérdida de XGBoost fluctúa entre el $-$0
 
 \subsection{Casos que cambian de estado}
 
-El criterio del 80\,\% indica que una hipótesis se refuta en un caso cuando la F1 macro del conjunto con ruido es inferior al 80\,\% de la del conjunto completo sin ruido. En base a cuántos de los 4 modelos queden por debajo, el caso puede ser no refutado (ninguno por debajo), refutado (los 4) o depende del modelo (el resto de casos).
+El criterio del 80\,\% indica que una hipótesis se refuta en un caso cuando la F1 macro del conjunto con ruido es inferior al 80\,\% de la del conjunto completo sin ruido. En función de cuántos de los 4 modelos queden por debajo, el caso puede ser no refutado (ninguno por debajo), refutado (los 4) o depende del modelo (el resto de casos).
 \\
 
 La tabla~\ref{tab:res-ruido-estados} muestra, con cada nivel de ruido, cuántos de los 12 casos se refutan, cuántos no y cuántos dependen del modelo; y cuántos cambian de estado en comparación con el caso sin ruido.
@@ -793,5 +793,5 @@ Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos co
 \sintesisresultado{
   \item \sintesisclave{Pérdida} Con ruido en el test, la pérdida de F1 macro sube con el nivel en las estrategias mezclada y dentro de la ciudad, y la regresión logística es la que menos pierde. Entre ciudades, XGBoost es el único modelo cuya F1 macro sube con el ruido (figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdida-calle}, y tabla~\ref{tab:res-ruido-perdida}).
   \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~\ref{tab:res-ruido-estados}). En los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\%.
-  \item \sintesisclave{Límite} Los niveles de ruido (0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
+  \item \sintesisclave{Límite} Los niveles de ruido (0,001, 0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
 }
