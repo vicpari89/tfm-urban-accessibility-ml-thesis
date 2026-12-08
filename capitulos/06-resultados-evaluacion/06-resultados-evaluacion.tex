@@ -147,13 +147,13 @@ La figura~\ref{fig:res-casos-80} muestra qué casos quedan por debajo del 80\,\%
 \subsection{Contraste de H1}
 \label{subsec:res-contraste-h1}
 
-Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitivo, y dentro de cada ciudad con el cognitivo), 1 se refuta en los 4 modelos (mezclada con el perfil cognitivo) y los otros 8 dependen del modelo.
+Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitiva, y dentro de cada ciudad con el perfil cognitiva), 1 se refuta en los 4 modelos (mezclada con el perfil cognitiva) y los otros 8 dependen del modelo.
 \\
 
 En 5 de esos 8 casos solo un modelo queda por debajo del 80\,\%, y en los otros 3 son 2 (figura~\ref{fig:res-casos-80}). La regresión logística acumula 9 de los 12 casos por debajo (tabla~\ref{tab:res-casos-debajo}).
 \\
 
-Con los hiperparámetros por defecto ningún caso se refuta en los 4 modelos, 6 no se refutan en ninguno y 6 dependen del modelo. El caso con más modelos por debajo es el de la estrategia mezclada con el perfil cognitivo, con 3 de los 4.
+Con los hiperparámetros por defecto ningún caso se refuta en los 4 modelos, 6 no se refutan en ninguno y 6 dependen del modelo. El caso con más modelos por debajo es el de la estrategia mezclada con el perfil cognitiva, con 3 de los 4.
 \\
 
 Estos resultados son coherentes con que las variables cartográficas y aéreas tienen un rendimiento suficiente en una parte de los casos, aunque menor que las de calle.
@@ -162,7 +162,7 @@ Estos resultados son coherentes con que las variables cartográficas y aéreas t
 \subsection{Contraste de H2 y H5}
 \label{subsec:res-contraste-h2-h5}
 
-Con los hiperparámetros ajustados, 4 de los 12 casos dependen del modelo y los otros 8 no se refutan en ninguno, por lo que ningún caso se refuta en los 4 modelos. En 3 de los 4 casos que dependen del modelo (entre ciudades con los perfiles cognitivo y sensorial, y mezclada con el perfil funcional) solo queda por debajo la regresión logística, y en el cuarto (entre ciudades con el perfil global) solo LightGBM.
+Con los hiperparámetros ajustados, 4 de los 12 casos dependen del modelo y los otros 8 no se refutan en ninguno, por lo que ningún caso se refuta en los 4 modelos. En 3 de los 4 casos que dependen del modelo (entre ciudades con los perfiles cognitiva y sensorial, y mezclada con el perfil funcional) solo queda por debajo la regresión logística, y en el cuarto (entre ciudades con el perfil global) solo LightGBM.
 \\
 
 Con los hiperparámetros por defecto, 11 de los 12 casos no se refutan en ningún modelo. Solo hay 1 caso en el que depende del modelo: entre ciudades con el perfil global (LightGBM). Los 3 casos de la regresión logística aparecen, por tanto, solo con el ajuste.
@@ -257,16 +257,16 @@ Para consultar la misma información con los hiperparámetros por defecto, véas
 \subsection{Contraste de H4}
 \label{subsec:res-contraste-h4}
 
-Con los hiperparámetros ajustados, 2 de los casos se refutan (los 4 modelos quedan por debajo de 0,8), mientras que los otros 6 dependen del modelo. Los casos refutados son Albacete $\rightarrow$ Algeciras con los perfiles global y cognitivo. Con los hiperparámetros por defecto, todos los casos dependen del modelo, exceptuando 1 refutado, que es Albacete $\rightarrow$ Algeciras con el perfil cognitivo.
+Con los hiperparámetros ajustados, 2 de los casos se refutan (los 4 modelos quedan por debajo de 0,8), mientras que los otros 6 dependen del modelo. Los casos refutados son Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva. Con los hiperparámetros por defecto, todos los casos dependen del modelo, exceptuando 1 refutado, que es Albacete $\rightarrow$ Algeciras con el perfil cognitiva.
 \\
 
 Observando la información por modelo, la regresión logística es la que cuenta con menos casos por debajo de 0,8 en el cociente, con 2. En los modelos de árboles, sin embargo, la mayoría de casos quedan por debajo, con 5 en el \textit{random forest}, 7 en LightGBM y 8 en XGBoost (tabla~\ref{tab:res-h4-cocientes}).
 \\
 
-Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y el cognitivo (de 8 en cada uno). Por dirección, hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.
+Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y en el perfil cognitiva (de 8 en cada uno). Por dirección, hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.
 \\
 
-Especialmente destaca el perfil cognitivo de Albacete $\rightarrow$ Algeciras, con valores por debajo de 0,6 en los 4 modelos, incluso llegando a 0,320 en XGBoost.
+Especialmente destaca el perfil cognitiva de Albacete $\rightarrow$ Algeciras, con valores por debajo de 0,6 en los 4 modelos, incluso llegando a 0,320 en XGBoost.
 \\
 
 En ninguno de los 8 casos se mantiene el cociente por encima de 0,8 en los 4 modelos. La regresión logística lo supera en 6 de los 8 casos, mientras que XGBoost no lo supera en ninguno.
@@ -274,7 +274,7 @@ En ninguno de los 8 casos se mantiene el cociente por encima de 0,8 en los 4 mod
 
 \Needspace{12\baselineskip}
 \sintesisresultado{
-  \item \sintesisclave{Reparto} Con los hiperparámetros ajustados, 6 casos dependen del modelo y 2 se refutan (Albacete $\rightarrow$ Algeciras con los perfiles global y cognitivo). Con los hiperparámetros por defecto, 7 dependen del modelo y 1 se refuta.
+  \item \sintesisclave{Reparto} Con los hiperparámetros ajustados, 6 casos dependen del modelo y 2 se refutan (Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva). Con los hiperparámetros por defecto, 7 dependen del modelo y 1 se refuta.
   \item \sintesisclave{Modelos} La regresión logística tiene 2 casos por debajo de 0,8, el \textit{random forest} 5, LightGBM 7 y XGBoost los 8.
   \item \sintesisclave{H4} H4 se refuta en 2 de los 8 casos y en los otros 6 depende del modelo. En ninguno de los 8 casos se mantiene en los 4 modelos.
 }
@@ -312,7 +312,7 @@ La importancia se mide con 3 medidas, y cada una se promedia en los 5 pliegues:
 \end{itemize}
 \bigskip
 
-Se comparan los perfiles funcional, sensorial y cognitivo. El perfil global solo es de referencia.
+Se comparan los perfiles funcional, sensorial y cognitiva. El perfil global solo es de referencia.
 \\
 
 En cada perfil, el modelo usa 7 variables de entrada, que son las puntuaciones de las 7 dimensiones (subsección~\ref{subsec:dis-variables}). La importancia de cada variable da un \textit{ranking} de las 7 dimensiones, y esos rankings son los que se comparan entre perfiles.
@@ -356,7 +356,7 @@ La figura~\ref{fig:res-h6-ranking} muestra la posición de cada dimensión en el
 La tabla~\ref{tab:res-h6-comparacion} compara los perfiles por pares. Para cada medida indica cuántas dimensiones tienen en común entre las 3 primeras, cuáles son y la correlación de Spearman entre los rankings completos.
 \\
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
   \caption{Dimensiones en común entre las 3 primeras de cada perfil y correlación de Spearman, por medida.}
   \label{tab:res-h6-comparacion}
@@ -367,18 +367,18 @@ La tabla~\ref{tab:res-h6-comparacion} compara los perfiles por pares. Para cada 
     \midrule
     \filagrupo{4}{Permutación}
     \quad Funcional y sensorial & 2 & Anchura, cruces & 0,679 \\
-    \quad Funcional y cognitivo & 2 & Anchura, pavimento & 0,679 \\
-    \quad Sensorial y cognitivo & 2 & Anchura, mobiliario & 0,500 \\
+    \quad Funcional y cognitiva & 2 & Anchura, pavimento & 0,679 \\
+    \quad Sensorial y cognitiva & 2 & Anchura, mobiliario & 0,500 \\
     \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
     \filagrupo{4}{Gini}
     \quad Funcional y sensorial & 2 & Anchura, cruces & 0,500 \\
-    \quad Funcional y cognitivo & 2 & Cruces, pavimento & 0,643 \\
-    \quad Sensorial y cognitivo & 2 & Cruces, mobiliario & 0,464 \\
+    \quad Funcional y cognitiva & 2 & Cruces, pavimento & 0,643 \\
+    \quad Sensorial y cognitiva & 2 & Cruces, mobiliario & 0,464 \\
     \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
     \filagrupo{4}{SHAP}
     \quad Funcional y sensorial & 2 & Anchura, cruces & 0,643 \\
-    \quad Funcional y cognitivo & 3 & Anchura, cruces, pavimento & 0,786 \\
-    \quad Sensorial y cognitivo & 2 & Anchura, cruces & 0,464 \\
+    \quad Funcional y cognitiva & 3 & Anchura, cruces, pavimento & 0,786 \\
+    \quad Sensorial y cognitiva & 2 & Anchura, cruces & 0,464 \\
     \bottomrule
   \end{tabularx}
   \fuente{Elaboración propia.}
@@ -387,7 +387,7 @@ La tabla~\ref{tab:res-h6-comparacion} compara los perfiles por pares. Para cada 
 La tabla~\ref{tab:res-h6-estabilidad} contiene la estabilidad entre pliegues. Para cada medida y perfil indica el mínimo y el máximo de dimensiones en común entre las 3 primeras de los 10 pares de pliegues.
 \\
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
   \caption{Dimensiones en común entre las 3 primeras de pares de pliegues, por medida y perfil.}
   \label{tab:res-h6-estabilidad}
@@ -407,7 +407,7 @@ La tabla~\ref{tab:res-h6-estabilidad} contiene la estabilidad entre pliegues. Pa
 \subsection{Contraste de H6}
 \label{subsec:res-contraste-h6}
 
-La hipótesis H6 se refuta con las 3 medidas. Con la permutación y con Gini, los 3 pares de perfiles comparten justo 2 dimensiones, que es el mínimo de la regla. Con SHAP, 2 pares de perfiles comparten 2 y el par de funcional y cognitivo comparte 3.
+La hipótesis H6 se refuta con las 3 medidas. Con la permutación y con Gini, los 3 pares de perfiles comparten justo 2 dimensiones, que es el mínimo de la regla. Con SHAP, 2 pares de perfiles comparten 2 y el par de funcional y cognitiva comparte 3.
 \\
 
 Las dimensiones que están entre las 3 primeras de los 3 perfiles son la anchura con la permutación, los cruces con Gini, y la anchura y los cruces con SHAP.
@@ -416,7 +416,7 @@ Las dimensiones que están entre las 3 primeras de los 3 perfiles son la anchura
 Con las 3 medidas, solo 4 dimensiones aparecen entre las 3 primeras: anchura, cruces, mobiliario y pavimento. Las dimensiones restantes (la pendiente, la señalización y la iluminación) no aparecen nunca entre las 3 primeras.
 \\
 
-La correlación de Spearman varía de 0,464 a 0,786. El par de perfiles más distinto es el de sensorial y cognitivo, que tiene la correlación más baja con las 3 medidas (0,500 con la permutación y 0,464 con Gini y con SHAP).
+La correlación de Spearman varía de 0,464 a 0,786. El par de perfiles más distinto es el de sensorial y cognitiva, que tiene la correlación más baja con las 3 medidas (0,500 con la permutación y 0,464 con Gini y con SHAP).
 \\
 
 Sobre la estabilidad, en los 10 pares de pliegues de cada perfil y medida coinciden 2 o más de las 3 primeras dimensiones (tabla~\ref{tab:res-h6-estabilidad}). Con Gini coinciden las 3 en todos los pares, y también con SHAP en el perfil funcional.
@@ -431,7 +431,7 @@ Estos resultados son coherentes con que las dimensiones más importantes coincid
 Como se vio en el capítulo~\ref{cap:normativa}, cada dimensión se compone de requisitos, que son sus características concretas (por ejemplo, en la iluminación, los niveles de iluminación y la uniformidad luminosa). La tabla~\ref{tab:peso-requisitos} muestra la importancia esperada de cada requisito en cada perfil de diversidad funcional.
 \\
 
-Para compararla con los perfiles de H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, y el sensorial agrupa las de visual e hipoacusia. Por último, el perfil cognitivo usa su propia columna.
+Para compararla con los perfiles de H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, y el sensorial agrupa las de visual e hipoacusia. Por último, el perfil cognitiva usa su propia columna.
 \\
 
 Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas las columnas originales que agrupa (por ejemplo, funcional sería «sí» solo si silla de ruedas y movilidad reducida tuvieran un «sí»). Este es el criterio principal y se ha fijado de antemano.
@@ -440,7 +440,7 @@ Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas las col
 Por otro lado, se define que una dimensión tiene un peso esperado alto si más de la mitad de sus requisitos son «sí».
 \\
 
-Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitivo. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el cognitivo (tabla~\ref{tab:res-h6-esperada}).
+Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitiva. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el perfil cognitiva (tabla~\ref{tab:res-h6-esperada}).
 \\
 
 \begin{table}[htbp]
@@ -461,7 +461,7 @@ Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y 
   \fuente{Elaboración propia.}
 \end{table}
 
-A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el cognitivo. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el cognitivo.
+A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el perfil cognitiva. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el perfil cognitiva.
 \\
 
 La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revisado una persona especialista en accesibilidad (subsección~\ref{subsec:peso-esperado}).
@@ -471,7 +471,7 @@ La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revis
 \sintesisresultado{
   \item \sintesisclave{Estado} Se refuta con las 3 medidas (tabla~\ref{tab:res-h6-comparacion}).
   \item \sintesisclave{Límite} Con la permutación y con Gini se da el mínimo de la regla, que por azar cumpliría el 37\,\% de los pares de perfiles. El resultado es solo con el \textit{random forest} y la partición mezclada.
-  \item \sintesisclave{Dimensiones en común} Con las 3 medidas los pares de perfiles comparten 2 dimensiones entre las 3 primeras, salvo funcional y cognitivo con SHAP, que comparten 3. La pendiente, la señalización y la iluminación no aparecen nunca entre las 3 primeras.
+  \item \sintesisclave{Dimensiones en común} Con las 3 medidas los pares de perfiles comparten 2 dimensiones entre las 3 primeras, salvo funcional y cognitiva con SHAP, que comparten 3. La pendiente, la señalización y la iluminación no aparecen nunca entre las 3 primeras.
   \item \sintesisclave{Estabilidad} Los 10 pares de pliegues de cada perfil y medida comparten 2 o más dimensiones entre las 3 primeras (tabla~\ref{tab:res-h6-estabilidad}).
   \item \sintesisclave{Importancia esperada} Las 3 dimensiones con peso esperado alto quedan fuera de las 3 primeras con las 3 medidas (tabla~\ref{tab:res-h6-esperada}).
 }
@@ -633,8 +633,6 @@ En la columna de H3 se indica cuántos casos mejoran.
   \fuente{Elaboración propia.}
 \end{table}
 
-% 6.4.5 Sensibilidad a errores de extracción (ruido). Pendiente: todavía no hay resultados.
-
 \Needspace{12\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Umbrales} El cartográfico y aéreo queda vacío desde el 75\,\%, y el combinado coincide con calle con el 50, el 75 y el 90\,\% (tabla~\ref{tab:res-dimensiones-umbral}).
@@ -642,4 +640,158 @@ En la columna de H3 se indica cuántos casos mejoran.
   \item \sintesisclave{H3} No se puede contrastar con el 50\,\%. Con el 40\,\% mejoran 8 casos, 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}).
   \item \sintesisclave{Otros umbrales} Con el 40\,\% no se refuta ningún caso de H1, H2 y H5. Con el 60\,\% H2 ya tiene casos refutados, y con el 90\,\% H2 y H5 se refutan en la mayoría de los casos (tabla~\ref{tab:res-conclusiones-umbral}).
   \item \sintesisclave{Límite} La regla de H3 solo mira si la diferencia es positiva o negativa, y con el 60\,\% solo la regresión logística sale positiva (tabla~\ref{tab:res-h3-umbral}). Los resultados de H3 con el 40 y el 60\,\% son exploratorios y dependen del umbral.
+}
+
+\section{Sensibilidad a errores de extracción (ruido)}
+\label{sec:res-ruido}
+
+En esta sección se añade ruido al test con los 4 modelos y los hiperparámetros ajustados, como se describe en la sección~\ref{sec:dis-ruido}. Como se ha indicado, las magnitudes aplicadas del ruido son una decisión del autor.
+\\
+
+Primero se mide la pérdida relativa de la F1 macro frente al mismo conjunto sin ruido, que es positiva cuando la F1 macro baja, y negativa cuando sube. Después se aplica el criterio de refutación, que compara la F1 macro del conjunto con el 80\,\% de la del conjunto completo. Para ello, se usa el umbral de viabilidad del 50\,\% y se evalúan los 12 casos de cada conjunto.
+\\
+
+\subsection{Pérdida de la F1 macro}
+
+Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdida-calle} muestran la pérdida de F1 macro de cada modelo con el cartográfico y aéreo y con calle, como media de los 4 perfiles, y la tabla~\ref{tab:res-ruido-perdida} recoge sus valores. Con las estrategias mezclada y dentro de la ciudad, los 4 modelos pierden más F1 macro a medida que aumenta el nivel de ruido, tanto con el cartográfico y aéreo como con calle.
+\\
+
+\textbf{Mezclada y dentro de la ciudad.} La regresión logística es la que menos pierde (entre el 0,8 y el 1,2\,\% con el nivel 0,1; y entre el 9,3 y el 10,8\,\% con el nivel 0,5). Le sigue \textit{random forest} (pierde entre el 5,2 y el 8,0\,\% con el nivel 0,1; y entre el 16,5 y el 20,8\,\% con el nivel 0,5), mientras que XGBoost y LightGBM son los que más pierden.
+\\
+
+\textbf{Dentro de la ciudad.} XGBoost es el que más pierde (entre el 20,5 y el 20,7\,\% con el nivel 0,1; y entre el 27,8 y el 28,6\,\% con el nivel 0,5).
+\\
+
+\textbf{Mezclada.} En cambio, el que más pierde depende del conjunto. Con calle es XGBoost en los 3 niveles, y con el cartográfico y aéreo es XGBoost con el nivel 0,1 y LightGBM con los niveles 0,25 y 0,5.
+\\
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_cartografico_aereo.png}
+  \caption{Pérdida relativa de la F1 macro con ruido en el test con el conjunto cartográfico y aéreo, por nivel de ruido, estrategia y modelo.}
+  \label{fig:res-ruido-perdida-cartografico}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\textbf{Entre ciudades.} La pérdida de la regresión logística, de \textit{random forest} y de LightGBM sube con el nivel de ruido, y su valor más alto es el 13,9\,\%, con el nivel 0,5. Con XGBoost, en cambio, la F1 macro sube con el ruido, así que la pérdida es negativa. Con los niveles de 0,1 a 0,5, pasa de $-$12,9 a $-$28,4\,\% con el cartográfico y aéreo, y de $-$2,1 a $-$18,4\,\% con calle.
+\\
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_calle.png}
+  \caption{Pérdida relativa de la F1 macro con ruido en el test con el conjunto de calle, por nivel de ruido, estrategia y modelo.}
+  \label{fig:res-ruido-perdida-calle}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Pérdida relativa media de la F1 macro, en porcentaje, con ruido en el test, por estrategia, modelo, conjunto y nivel de ruido.}
+  \label{tab:res-ruido-perdida}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.27\textwidth} *{6}{>{\centering\arraybackslash}X}}
+    \toprule
+    \cabeceratabla & \multicolumn{3}{c}{Cartográfico y aéreo} & \multicolumn{3}{c}{Calle} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \cabeceratabla Modelo & 0,1 & 0,25 & 0,5 & 0,1 & 0,25 & 0,5 \\
+    \midrule
+    \filagrupo{7}{Dentro de la ciudad}
+    \quad Regresión logística & 0,8 & 3,9 & 10,8 & 1,2 & 5,1 & 10,7 \\
+    \quad \textit{Random forest} & 8,0 & 13,7 & 20,8 & 5,2 & 9,9 & 16,5 \\
+    \quad XGBoost & 20,5 & 23,7 & 28,6 & 20,7 & 24,5 & 27,8 \\
+    \quad LightGBM & 12,2 & 16,4 & 22,4 & 7,8 & 12,7 & 19,6 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-7}\arrayrulecolor{black}
+    \filagrupo{7}{Mezclada}
+    \quad Regresión logística & 0,9 & 3,2 & 9,3 & 0,9 & 3,7 & 9,5 \\
+    \quad \textit{Random forest} & 6,6 & 12,8 & 20,4 & 6,6 & 13,0 & 20,6 \\
+    \quad XGBoost & 11,4 & 16,4 & 22,7 & 14,1 & 18,0 & 22,2 \\
+    \quad LightGBM & 10,2 & 16,6 & 23,3 & 8,3 & 15,7 & 22,1 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-7}\arrayrulecolor{black}
+    \filagrupo{7}{Entre ciudades}
+    \quad Regresión logística & 0,4 & 5,6 & 13,1 & 4,6 & 5,2 & 8,6 \\
+    \quad \textit{Random forest} & 1,0 & 4,0 & 13,6 & 1,3 & 8,8 & 13,9 \\
+    \quad XGBoost & $-$12,9 & $-$22,7 & $-$28,4 & $-$2,1 & $-$10,7 & $-$18,4 \\
+    \quad LightGBM & 0,0 & 1,5 & 7,8 & 0,2 & 4,0 & 4,5 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{ruido-perdida.csv}.}
+\end{table}
+
+\textbf{XGBoost.} Como se ha comprobado que XGBoost es el que más pierde con el nivel 0,1 dentro de la ciudad y con la mezclada, y que entre ciudades su F1 macro sube, se decidió repetir el análisis con un nivel mucho más pequeño de 0,001 desviaciones típicas.
+\\
+
+Con ese nivel, XGBoost ya pierde F1 macro dentro de la ciudad y con la mezclada. La tabla~\ref{tab:res-ruido-xgboost} muestra su pérdida con el nivel 0,001 y con el 0,1, con el valor menor y el mayor según el perfil y el conjunto.
+\\
+
+\begin{table}[H]
+  \centering
+  \caption{Pérdida relativa de la F1 macro de XGBoost, en porcentaje, con ruido en el test: valor menor y mayor según el perfil y el conjunto.}
+  \label{tab:res-ruido-xgboost}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.30\textwidth} *{2}{>{\centering\arraybackslash}X}}
+    \toprule
+    \cabeceratabla Estrategia & 0,001 & 0,1 \\
+    \midrule
+    Dentro de la ciudad & 11,8 a 20,9 & 16,5 a 25,1 \\
+    Mezclada & 3,7 a 17,9 & 6,9 a 18,6 \\
+    Entre ciudades & $-$0,5 a 3,3 & $-$39,3 a 1,8 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{ruido-nivel-minimo.csv}. Los valores con el nivel 0,001 por perfil están en la tabla~C.1 del anexo~C.}
+\end{table}
+
+Con el nivel 0,001, XGBoost pierde más que los otros tres modelos en todos los perfiles y conjuntos. Los otros tres pierden como mucho el 7,7\,\% dentro de la ciudad y el 0,6\,\% con la mezclada. Los valores de cada modelo, perfil y conjunto están en la tabla~C.1 del anexo~C del documento de anexos.
+\\
+
+Esto es coherente con que las reglas de XGBoost usen umbrales que coinciden o son muy similares a los valores de las puntuaciones, que son pocos y discretos. Aun así, no se ha demostrado que esa sea la causa.
+\\
+
+Entre ciudades, con el nivel 0,001 la pérdida de XGBoost fluctúa entre el $-$0,5 y el 3,3\,\%, según el perfil y el conjunto. Es negativa en unos y positiva en otros, a diferencia de dentro de la ciudad y de la mezclada, donde es positiva en todos.
+
+\subsection{Casos que cambian de estado}
+
+El criterio del 80\,\% indica que una hipótesis se refuta en un caso cuando la F1 macro del conjunto con ruido es inferior al 80\,\% de la del conjunto completo sin ruido. En función de cuántos de los 4 modelos queden por debajo, el caso puede ser no refutado (ninguno por debajo), refutado (los 4) o depende del modelo (el resto de casos).
+\\
+
+La tabla~\ref{tab:res-ruido-estados} muestra, con cada nivel de ruido, cuántos de los 12 casos se refutan, cuántos no y cuántos dependen del modelo; y cuántos cambian de estado en comparación con el caso sin ruido.
+\\
+
+Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos conjuntos, y hay 8 casos refutados con el cartográfico y aéreo y 7 con calle. Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia a mejor. Con calle, los casos no refutados pasan de 8 a 1 ya con el nivel 0,1. De los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\% en los 7, y LightGBM solo en 1.
+\\
+
+\begin{table}[H]
+  \centering
+  \caption{Reparto de los 12 casos por estado y cambios de estado, por nivel de ruido (umbral del 50\,\%).}
+  \label{tab:res-ruido-estados}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth} *{3}{>{\centering\arraybackslash}X} *{3}{>{\centering\arraybackslash}X}}
+    \toprule
+    \cabeceratabla & \multicolumn{3}{c}{Casos por estado} & \multicolumn{3}{c}{Casos que cambian} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \cabeceratabla Nivel & No refutada & Depende del modelo & Refutada & De no refutada a depende & De no refutada a refutada & De depende a refutada \\
+    \midrule
+    \filagrupo{7}{Cartográfico y aéreo}
+    \quad 0 (sin ruido) & 3 & 8 & 1 & --- & --- & --- \\
+    \quad 0,001 & 2 & 9 & 1 & 1 & 0 & 0 \\
+    \quad 0,1 & 2 & 5 & 5 & 1 & 0 & 4 \\
+    \quad 0,25 & 1 & 4 & 7 & 2 & 0 & 6 \\
+    \quad 0,5 & 0 & 4 & 8 & 2 & 1 & 6 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-7}\arrayrulecolor{black}
+    \filagrupo{7}{Calle}
+    \quad 0 (sin ruido) & 8 & 4 & 0 & --- & --- & --- \\
+    \quad 0,001 & 3 & 9 & 0 & 5 & 0 & 0 \\
+    \quad 0,1 & 1 & 11 & 0 & 7 & 0 & 0 \\
+    \quad 0,25 & 1 & 7 & 4 & 4 & 3 & 1 \\
+    \quad 0,5 & 0 & 5 & 7 & 2 & 6 & 1 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{ruido-reparto-casos.csv} y \texttt{ruido-cambios.csv}. Los valores con el nivel 0,001 y el detalle por modelo salen de los ficheros de la carpeta \texttt{nivel-minimo}.}
+\end{table}
+
+\Needspace{10\baselineskip}
+\sintesisresultado{
+  \item \sintesisclave{Pérdida} Con ruido en el test, la pérdida de F1 macro sube con el nivel en las estrategias mezclada y dentro de la ciudad, y la regresión logística es la que menos pierde. Entre ciudades, XGBoost es el único modelo cuya F1 macro sube con el ruido (figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdida-calle}, y tabla~\ref{tab:res-ruido-perdida}).
+  \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~\ref{tab:res-ruido-estados}). En los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\%.
+  \item \sintesisclave{Límite} Los niveles de ruido (0,001, 0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
 }

@@ -18,10 +18,10 @@ En este bloque se describen los datos de partida: la variable objetivo, las vari
 La \textbf{\gls{variable-objetivo}} del modelo es la \textbf{clase de accesibilidad}, una variable ordinal que puede tomar como valores A, B y C, de mayor a menor accesibilidad.
 \\
 
-Existen cuatro variables objetivo, una por cada perfil de diversidad (funcional, sensorial y cognitivo) y una global, en el conjunto unificado de datos (tabla~\ref{tab:columnas-unificadas}): \texttt{clase\_total}, \texttt{clase\_funcional}, \texttt{clase\_sensorial} y \texttt{clase\_cognitiva}.
+Existen cuatro variables objetivo, una por cada perfil de diversidad (funcional, sensorial y cognitiva) y una global, en el conjunto unificado de datos (tabla~\ref{tab:columnas-unificadas}): \texttt{clase\_total}, \texttt{clase\_funcional}, \texttt{clase\_sensorial} y \texttt{clase\_cognitiva}.
 \\
 
-En cuanto a las variables de entrada, se van a utilizar las \textbf{28 puntuaciones por dimensión}, \texttt{puntuacion\_*\_*}, una por cada combinación de las 7 dimensiones (pendiente, anchura, pavimento, cruces, señalización, iluminación y mobiliario) y las 4 puntuaciones: la global y las de los 3 perfiles de diversidad (funcional, sensorial y cognitivo). Por ejemplo, \texttt{puntuacion\_pendiente\_global} o \texttt{puntuacion\_cruces\_sensorial}.
+En cuanto a las variables de entrada, se van a utilizar las \textbf{28 puntuaciones por dimensión}, \texttt{puntuacion\_*\_*}, una por cada combinación de las 7 dimensiones (pendiente, anchura, pavimento, cruces, señalización, iluminación y mobiliario) y las 4 puntuaciones: la global y las de los 3 perfiles de diversidad (funcional, sensorial y cognitiva). Por ejemplo, \texttt{puntuacion\_pendiente\_global} o \texttt{puntuacion\_cruces\_sensorial}.
 \\
 
 Quedan fuera las cuatro puntuaciones totales (\texttt{puntuacion\_\allowbreak total}, \texttt{puntuacion\_\allowbreak total\_\allowbreak funcional}, \texttt{puntuacion\_\allowbreak total\_\allowbreak sensorial} y \texttt{puntuacion\_\allowbreak total\_\allowbreak cognitiva}), por provocar \textbf{\gls{fuga-informacion}}: la clase se calcula directamente a partir de ellas.
@@ -65,7 +65,7 @@ La correlación es muy elevada en casi todos los casos. En Algeciras es 1 en tod
 
 Destacan los cruces, la anchura y el pavimento, con valores de entre 0,55 y 0,75 según el perfil (entre 0,60 y 0,67 en el global), mientras que la pendiente y la señalización son más bajas. Se observan diferencias entre ciudades:
 \begin{itemize}
-  \item En el perfil cognitivo, en Algeciras el orden es cruces (0,75), pavimento (0,62) y anchura (0,59), y las más bajas son la pendiente (0,25) y la señalización (0,44). En Albacete la más alta es el pavimento (0,74), seguido de la anchura y los cruces (0,70), y las más bajas son la iluminación (0,37) y la pendiente (0,45).
+  \item En el perfil cognitiva, en Algeciras el orden es cruces (0,75), pavimento (0,62) y anchura (0,59), y las más bajas son la pendiente (0,25) y la señalización (0,44). En Albacete la más alta es el pavimento (0,74), seguido de la anchura y los cruces (0,70), y las más bajas son la iluminación (0,37) y la pendiente (0,45).
   \item En el sensorial los datos son bastante similares entre ciudades; solo es algo más baja la pendiente en Algeciras (0,38 frente a 0,45).
   \item En el funcional, Albacete tiene más elevadas las correlaciones de señalización (0,55 frente a 0,40 en Algeciras), iluminación (0,54 frente a 0,42) y mobiliario (0,63 frente a 0,49).
 \end{itemize}
@@ -294,7 +294,7 @@ Una vez se terminan todos los experimentos con todas las combinaciones posibles,
     \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
     Conjuntos de variables & Cartográfico y aéreo, calle, combinado y completo. & 4 \\
     \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
-    Perfiles & Global, funcional, sensorial y cognitivo. & 4 \\
+    Perfiles & Global, funcional, sensorial y cognitiva. & 4 \\
     \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
     Modelos & \textit{Dummy}, regresión logística, \textit{random forest}, XGBoost y LightGBM. & 5 \\
     \midrule
@@ -334,7 +334,7 @@ Con el conjunto completo y el ajuste de hiperparámetros (subsección~\ref{subse
 Las hipótesis H6 y H7 no se contrastan con la matriz de experimentos, por lo que no aparecen en la tabla~\ref{tab:comparaciones-hipotesis}.
 \\
 
-La regla de H6 se fija antes de calcular la importancia. Se comparan por pares los perfiles funcional, sensorial y cognitivo (3 pares), contando las dimensiones que tienen en común entre las 3 más importantes de cada uno. H6 se refuta si en los 3 pares comparten 2 o más dimensiones, no se refuta si comparten 1 o menos y depende en el resto (subsección~\ref{subsec:res-h6-contraste}).
+La regla de H6 se fija antes de calcular la importancia. Se comparan por pares los perfiles funcional, sensorial y cognitiva (3 pares), contando las dimensiones que tienen en común entre las 3 más importantes de cada uno. H6 se refuta si en los 3 pares comparten 2 o más dimensiones, no se refuta si comparten 1 o menos y depende en el resto (subsección~\ref{subsec:res-h6-contraste}).
 \\
 
 \begin{table}[htbp]
@@ -642,6 +642,27 @@ Se ha decidido \textbf{no utilizar \gls{optuna}}, un optimizador de hiperparáme
   \item \sintesisclave{Hiperparametrización} \gls{busqueda-rejilla} (\texttt{GridSearchCV}) para la regresión logística y \gls{busqueda-aleatoria} de 30 candidatas para los modelos de árboles, con validación cruzada interna de 3 pliegues agrupados por calle, para cada partición y conjunto de variables y solo con los datos de entrenamiento. En caso de empate (diferencia menor de 0,005 de F1 macro) se elige la candidata más simple.
   \item \sintesisclave{Efecto} el ajuste mejora la regresión logística, sobre todo con el conjunto completo, pero apenas modifica el resultado de los modelos de árboles.
   \item \sintesisclave{Árboles} se mantienen ajustados con el procedimiento principal (A) y no se usa un optimizador adicional, como se justifica en la subsección~\ref{subsec:dis-robustez-ajuste}.}
+
+\section{Sensibilidad a errores de extracción}
+\label{sec:dis-ruido}
+
+En este apartado se mide cuánto afectaría un error al extraer las puntuaciones de las dimensiones que se obtendrían a partir de imágenes o de cartografía (subsección~\ref{subsec:ml-fiabilidad}). Se utilizan los 4 modelos con los hiperparámetros ajustados, y no se elige ninguno según el resultado en el test (\textit{notebook} 0.18).
+\\
+
+Para ello, se añade ruido únicamente al conjunto de test, en todas las dimensiones a la vez, tanto en el conjunto cartográfico y aéreo como en el de calle. En cambio, el modelo se entrena una vez por pliegue, sin incluir ruido alguno.
+\\
+
+El ruido que se añade es gaussiano y aditivo~\parencite{mathworld_awgn}, y su tamaño se calcula en desviaciones típicas de cada dimensión en el entrenamiento. Una vez añadido el ruido, los valores que quedan por debajo de 0 se limitan a 0 y los que superan 1 se limitan a 1, para que las puntuaciones sigan entre 0 y 1. Ambos pasos se hacen con NumPy~\parencite{numpy_clip, numpy_normal}.
+\\
+
+En concreto, se usan 3 niveles, de 0,1, 0,25 y 0,5 desviaciones típicas, y cada uno se repite 10 veces con \textit{seeds} fijas. Como no se ha encontrado ninguna referencia que establezca la magnitud del ruido, esta es una decisión del autor. En \textcite{knights2026} se aplican perturbaciones pequeñas, variable a variable, para calcular la sensibilidad y no para simular errores de medida.
+\\
+
+Con cada nivel se calcula la pérdida relativa de la F1 macro frente al mismo conjunto sin ruido. Además, se aplica el mismo criterio del 80\,\% de las hipótesis H1, H2 y H5, que compara la F1 macro con ruido con la F1 macro del conjunto completo sin ruido, para comprobar cuántos casos cambian de estado.
+\\
+
+Este análisis se hace con el umbral de viabilidad del 50\,\%. Con ese umbral el conjunto combinado coincide con el de calle. Los resultados se presentan en la sección~\ref{sec:res-ruido}.
+\\
 
 \section{Implementación y reproducibilidad}
 \label{sec:dis-implementacion}
