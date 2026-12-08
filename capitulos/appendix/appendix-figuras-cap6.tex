@@ -1,7 +1,7 @@
-\chapter{Figuras complementarias del capítulo 6}
+\chapter{Figuras y tablas complementarias del capítulo 6}
 \label{anx:figuras-cap6}
 
-Este anexo recoge las figuras que complementan las secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-sensibilidad-umbral} de la memoria.
+Este anexo recoge las figuras que complementan las secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-sensibilidad-umbral} de la memoria, y la tabla que complementa la sección~\ref{sec:res-ruido}.
 \\
 
 \begin{figure}[htbp]
@@ -75,3 +75,35 @@ Este anexo recoge las figuras que complementan las secciones~\ref{sec:res-conjun
   \label{fig:anexo-robustez-umbral-h5}
   \fuente{Elaboración propia.}
 \end{figure}
+
+\begin{table}[H]
+  \centering
+  \caption{Pérdida relativa de la F1 macro, en porcentaje, con ruido en el test con el nivel 0,001, por estrategia, modelo, conjunto y perfil.}
+  \label{tab:anexo-ruido-nivel-minimo}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.21\textwidth} *{8}{>{\centering\arraybackslash}X}}
+    \toprule
+    \cabeceratabla & \multicolumn{4}{c}{Cartográfico y aéreo} & \multicolumn{4}{c}{Calle} \\
+    \cmidrule(lr){2-5}\cmidrule(lr){6-9}
+    \cabeceratabla Modelo & Global & Funcional & Sensorial & Cognitiva & Global & Funcional & Sensorial & Cognitiva \\
+    \midrule
+    \filagrupo{9}{Dentro de la ciudad}
+    \quad Regresión logística & 0,0 & 0,2 & 0,0 & 0,0 & $-$0,1 & $-$0,1 & 0,0 & 0,0 \\
+    \quad \textit{Random forest} & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 \\
+    \quad XGBoost & 20,9 & 19,2 & 11,8 & 15,3 & 18,1 & 19,7 & 19,1 & 19,7 \\
+    \quad LightGBM & 0,0 & 5,5 & 0,0 & 5,4 & 0,0 & 4,6 & 0,0 & 7,7 \\
+    \filagrupo{9}{Mezclada}
+    \quad Regresión logística & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & $-$0,1 & 0,0 \\
+    \quad \textit{Random forest} & 0,2 & 0,0 & 0,0 & $-$0,1 & 0,2 & 0,0 & 0,0 & 0,0 \\
+    \quad XGBoost & 7,5 & 11,5 & 3,7 & 4,1 & 9,4 & 6,7 & 9,0 & 17,9 \\
+    \quad LightGBM & 0,2 & 0,1 & 0,0 & 0,1 & 0,0 & 0,0 & $-$0,3 & 0,6 \\
+    \filagrupo{9}{Entre ciudades}
+    \quad Regresión logística & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 & 0,0 \\
+    \quad \textit{Random forest} & 0,0 & 2,3 & 0,0 & $-$1,3 & 0,0 & 0,0 & 1,2 & $-$0,5 \\
+    \quad XGBoost & 0,0 & $-$0,5 & 3,3 & 0,8 & 0,0 & 0,0 & 0,2 & 0,7 \\
+    \quad LightGBM & 0,0 & 1,3 & 0,0 & 0,0 & 0,0 & 0,0 & 1,1 & 0,0 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{ruido-nivel-minimo.csv}.}
+\end{table}

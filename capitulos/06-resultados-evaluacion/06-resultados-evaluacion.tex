@@ -665,12 +665,7 @@ Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdid
 \textbf{Mezclada.} En cambio, el que más pierde depende del conjunto. Con calle es XGBoost en los 3 niveles, y con el cartográfico y aéreo es XGBoost con el nivel 0,1 y LightGBM con los niveles 0,25 y 0,5.
 \\
 
-\textbf{Entre ciudades.} La pérdida de la regresión logística, de \textit{random forest} y de LightGBM sube con el nivel de ruido, y su valor más alto es el 13,9\,\%, con el nivel 0,5. Con XGBoost, en cambio, la F1 macro sube con el ruido, así que la pérdida es negativa. Con los niveles de 0,1 a 0,5, pasa de $-$12,9 a $-$28,4\,\% con el cartográfico y aéreo, y de $-$2,1 a $-$18,4\,\% con calle.
-\\
-
-% XGBoost: pendiente de añadir la comprobación de los umbrales
-
-\begin{figure}[!htbp]
+\begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_cartografico_aereo.png}
   \caption{Pérdida relativa de la F1 macro con ruido en el test con el conjunto cartográfico y aéreo, por nivel de ruido, estrategia y modelo.}
@@ -678,7 +673,10 @@ Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdid
   \fuente{Elaboración propia.}
 \end{figure}
 
-\begin{figure}[!htbp]
+\textbf{Entre ciudades.} La pérdida de la regresión logística, de \textit{random forest} y de LightGBM sube con el nivel de ruido, y su valor más alto es el 13,9\,\%, con el nivel 0,5. Con XGBoost, en cambio, la F1 macro sube con el ruido, así que la pérdida es negativa. Con los niveles de 0,1 a 0,5, pasa de $-$12,9 a $-$28,4\,\% con el cartográfico y aéreo, y de $-$2,1 a $-$18,4\,\% con calle.
+\\
+
+\begin{figure}[H]
   \centering
   \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_calle.png}
   \caption{Pérdida relativa de la F1 macro con ruido en el test con el conjunto de calle, por nivel de ruido, estrategia y modelo.}
@@ -686,7 +684,7 @@ Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdid
   \fuente{Elaboración propia.}
 \end{figure}
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
   \caption{Pérdida relativa media de la F1 macro, en porcentaje, con ruido en el test, por estrategia, modelo, conjunto y nivel de ruido.}
   \label{tab:res-ruido-perdida}
@@ -719,6 +717,37 @@ Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdid
   \fuente{Elaboración propia a partir de \texttt{ruido-perdida.csv}.}
 \end{table}
 
+\textbf{XGBoost.} Como se ha comprobado que XGBoost pierde bastante más que los otros modelos y entre ciudades su F1 macro sube, se decidió repetir el análisis con un nivel mucho más pequeño de 0,001 desviaciones típicas.
+\\
+
+Con ese nivel, XGBoost ya pierde F1 macro dentro de la ciudad y con la mezclada. La tabla~\ref{tab:res-ruido-xgboost} muestra su pérdida con el nivel 0,001 y con el 0,1, con el valor menor y el mayor según el perfil y el conjunto.
+\\
+
+\begin{table}[H]
+  \centering
+  \caption{Pérdida relativa de la F1 macro de XGBoost, en porcentaje, con ruido en el test: valor menor y mayor según el perfil y el conjunto.}
+  \label{tab:res-ruido-xgboost}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.30\textwidth} *{2}{>{\centering\arraybackslash}X}}
+    \toprule
+    \cabeceratabla Estrategia & 0,001 & 0,1 \\
+    \midrule
+    Dentro de la ciudad & 11,8 a 20,9 & 16,5 a 25,1 \\
+    Mezclada & 3,7 a 17,9 & 6,9 a 18,6 \\
+    Entre ciudades & $-$0,5 a 3,3 & $-$39,3 a 1,8 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{ruido-nivel-minimo.csv}. Los valores con el nivel 0,001 por perfil están en la tabla~C.1 del anexo~C.}
+\end{table}
+
+Con el nivel 0,001, XGBoost pierde más que los otros tres modelos en todos los perfiles y conjuntos. Los otros tres pierden como mucho el 7,7\,\% dentro de la ciudad y el 0,6\,\% con la mezclada. Los valores de cada modelo, perfil y conjunto están en la tabla~C.1 del anexo~C del documento de anexos.
+\\
+
+Esto es coherente con que las reglas de XGBoost usen umbrales que coinciden o son muy similares a los valores de las puntuaciones, que son pocos y discretos. Aun así, no se ha demostrado que esa sea la causa.
+\\
+
+Entre ciudades, con el nivel 0,001 la pérdida de XGBoost fluctúa entre el $-$0,5 y el 3,3\,\%, según el perfil y el conjunto. Es negativa en unos y positiva en otros, a diferencia de dentro de la ciudad y de la mezclada, donde es positiva en todos.
+
 \subsection{Casos que cambian de estado}
 
 El criterio del 80\,\% indica que una hipótesis se refuta en un caso cuando la F1 macro del conjunto con ruido es inferior al 80\,\% de la del conjunto completo sin ruido. En base a cuántos de los 4 modelos queden por debajo, el caso puede ser no refutado (ninguno por debajo), refutado (los 4) o depende del modelo (el resto de casos).
@@ -730,7 +759,7 @@ La tabla~\ref{tab:res-ruido-estados} muestra, con cada nivel de ruido, cuántos 
 Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos conjuntos, y hay 8 casos refutados con el cartográfico y aéreo y 7 con calle. Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia a mejor. Con calle, los casos no refutados pasan de 8 a 1 ya con el nivel 0,1.
 \\
 
-\begin{table}[!htbp]
+\begin{table}[H]
   \centering
   \caption{Reparto de los 12 casos por estado y cambios de estado, por nivel de ruido (umbral del 50\,\%).}
   \label{tab:res-ruido-estados}
