@@ -727,15 +727,12 @@ El criterio del 80\,\% indica que una hipótesis se refuta en un caso cuando la 
 La tabla~\ref{tab:res-ruido-estados} muestra, con cada nivel de ruido, cuántos de los 12 casos se refutan, cuántos no y cuántos dependen del modelo; y cuántos cambian de estado en comparación con el caso sin ruido.
 \\
 
-Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos conjuntos, y hay 8 casos refutados con el cartográfico y aéreo y 7 con calle.
-\\
-
-Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia a mejor.
+Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos conjuntos, y hay 8 casos refutados con el cartográfico y aéreo y 7 con calle. Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia a mejor. Con calle, los casos no refutados pasan de 8 a 1 ya con el nivel 0,1.
 \\
 
 \begin{table}[!htbp]
   \centering
-  \caption{Reparto de los 12 casos por estado con cada nivel de ruido y casos que cambian de estado, con el umbral del 50\,\%.}
+  \caption{Reparto de los 12 casos por estado y cambios de estado, por nivel de ruido (umbral del 50\,\%).}
   \label{tab:res-ruido-estados}
   \footnotesize
   \setlength{\tabcolsep}{3pt}
@@ -764,6 +761,6 @@ Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia 
 \Needspace{10\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Pérdida} Con ruido en el test, la pérdida de F1 macro sube con el nivel en las estrategias mezclada y dentro de la ciudad, y la regresión logística es la que menos pierde. Entre ciudades, XGBoost es el único modelo cuya F1 macro sube con el ruido (figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdida-calle}, y tabla~\ref{tab:res-ruido-perdida}).
-  \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con el nivel 0,5 los refutados pasan de 1 a 8 con el cartográfico y aéreo y de 0 a 7 con calle (tabla~\ref{tab:res-ruido-estados}).
+  \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~\ref{tab:res-ruido-estados}).
   \item \sintesisclave{Límite} Los niveles de ruido (0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
 }
