@@ -563,7 +563,7 @@ Para saber si hay o no mejora, se resta a la F1 macro media de los pliegues del 
 Se considera que un caso «mejora» si la diferencia es positiva en los 4 modelos, «no mejora» si es cero o negativa en los 4 y «depende del modelo» en el resto.
 \\
 
-Con el umbral del 40\,\% mejoran 8 casos (todos de las estrategias mezclada y dentro de la ciudad, pero ninguno entre ciudades), 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3 casos, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}). La tabla~\ref{tab:res-h3-umbral} recoge la diferencia media de cada modelo (\texttt{h3-por-umbral-y-modelo.csv}), que con el 40\,\% está entre $-$0,001 y 0,009. Con el 60\,\% solo es positiva en la regresión logística.
+Con el umbral del 40\,\% mejoran 8 casos (todos de las estrategias mezclada y dentro de la ciudad, pero ninguno entre ciudades), 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3 casos, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}). La tabla~\ref{tab:res-h3-umbral} recoge la diferencia media de cada modelo, que con el 40\,\% está entre $-$0,001 y 0,009. Con el 60\,\% solo es positiva en la regresión logística.
 \\
 
 \begin{figure}[H]
@@ -587,7 +587,7 @@ Con el umbral del 40\,\% mejoran 8 casos (todos de las estrategias mezclada y de
     60\,\% & 0,025 & $-$0,012 & $-$0,001 & $-$0,014 \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia.}
+  \fuente{Elaboración propia a partir de \texttt{h3-por-umbral-y-modelo.csv}.}
 \end{table}
 
 \subsection{Qué se concluiría con cada umbral}
