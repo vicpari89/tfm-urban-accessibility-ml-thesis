@@ -659,7 +659,8 @@ Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdid
 \textbf{Mezclada y dentro de la ciudad.} La regresión logística es la que menos pierde (entre el 0,8 y el 1,2\,\% con el nivel 0,1; y entre el 9,3 y el 10,8\,\% con el nivel 0,5). Le sigue \textit{random forest} (pierde entre el 5,2 y el 8,0\,\% con el nivel 0,1; y entre el 16,5 y el 20,8\,\% con el nivel 0,5), mientras que XGBoost y LightGBM son los que más pierden.
 \\
 
-\textbf{Dentro de la ciudad.} XGBoost es el que más pierde (entre el 20,5 y el 20,7\,\% con el nivel 0,1; y entre el 27,8 y el 28,6\,\% con el nivel 0,5). \\
+\textbf{Dentro de la ciudad.} XGBoost es el que más pierde (entre el 20,5 y el 20,7\,\% con el nivel 0,1; y entre el 27,8 y el 28,6\,\% con el nivel 0,5).
+\\
 
 \textbf{Mezclada.} En cambio, el que más pierde depende del conjunto. Con calle es XGBoost en los 3 niveles, y con el cartográfico y aéreo es XGBoost con el nivel 0,1 y LightGBM con los niveles 0,25 y 0,5.
 \\
@@ -757,7 +758,7 @@ Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia 
     \quad 0,5 & 0 & 5 & 7 & 2 & 6 & 1 \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia.}
+  \fuente{Elaboración propia a partir de \texttt{ruido-reparto-casos.csv} y \texttt{ruido-cambios.csv}.}
 \end{table}
 
 \Needspace{10\baselineskip}
