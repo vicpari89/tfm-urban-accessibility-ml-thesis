@@ -740,7 +740,7 @@ Con ese nivel, XGBoost ya pierde F1 macro dentro de la ciudad y con la mezclada.
   \fuente{Elaboración propia a partir de \texttt{ruido-nivel-minimo.csv}. Los valores con el nivel 0,001 por perfil están en la tabla~C.1 del anexo~C.}
 \end{table}
 
-Con el nivel 0,001, XGBoost pierde más que los otros tres modelos en todos los perfiles y conjuntos. Los otros tres pierden como mucho el 7,7\,\% dentro de la ciudad y el 0,6\,\% con la mezclada. Los valores de cada modelo, perfil y conjunto están en la tabla~C.1 del anexo~C del documento de anexos.
+Con el nivel 0,001, XGBoost pierde más que los otros tres modelos dentro de la ciudad y con la mezclada, en todos los perfiles y conjuntos. Los otros tres pierden como mucho el 7,7\,\% dentro de la ciudad y el 0,6\,\% con la mezclada. Los valores de cada modelo, perfil y conjunto están en la tabla~C.1 del anexo~C del documento de anexos.
 \\
 
 Esto es coherente con que las reglas de XGBoost usen umbrales que coinciden o son muy similares a los valores de las puntuaciones, que son pocos y discretos. Aun así, no se ha demostrado que esa sea la causa.
@@ -756,7 +756,7 @@ El criterio del 80\,\% indica que una hipótesis se refuta en un caso cuando la 
 La tabla~\ref{tab:res-ruido-estados} muestra, con cada nivel de ruido, cuántos de los 12 casos se refutan, cuántos no y cuántos dependen del modelo; y cuántos cambian de estado en comparación con el caso sin ruido.
 \\
 
-Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos conjuntos, y hay 8 casos refutados con el cartográfico y aéreo y 7 con calle. Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia a mejor. Con calle, los casos no refutados pasan de 8 a 1 ya con el nivel 0,1. De los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\% en los 7, y LightGBM solo en 1.
+Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos conjuntos, y hay 8 casos refutados con el cartográfico y aéreo y 7 con calle. Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia a mejor. Con calle, los casos no refutados pasan de 8 a 1 ya con el nivel 0,1. De los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\% en los 7, y LightGBM solo en 1. Con el nivel 0,001, los no refutados pasan de 8 a 3, y en los 5 casos que pasan a depender del modelo solo queda por debajo XGBoost.
 \\
 
 \begin{table}[H]
@@ -792,6 +792,6 @@ Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos co
 \Needspace{10\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Pérdida} Con ruido en el test, la pérdida de F1 macro sube con el nivel en las estrategias mezclada y dentro de la ciudad, y la regresión logística es la que menos pierde. Entre ciudades, XGBoost es el único modelo cuya F1 macro sube con el ruido (figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdida-calle}, y tabla~\ref{tab:res-ruido-perdida}).
-  \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~\ref{tab:res-ruido-estados}). En los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\%.
+  \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~\ref{tab:res-ruido-estados}). XGBoost queda por debajo del 80\,\% en los 7 casos que pasan a depender del modelo con el nivel 0,1 y en los 5 con el 0,001.
   \item \sintesisclave{Límite} Los niveles de ruido (0,001, 0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
 }
