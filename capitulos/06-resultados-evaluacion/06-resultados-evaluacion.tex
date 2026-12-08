@@ -147,13 +147,13 @@ La figura~\ref{fig:res-casos-80} muestra qué casos quedan por debajo del 80\,\%
 \subsection{Contraste de H1}
 \label{subsec:res-contraste-h1}
 
-Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitivo, y dentro de cada ciudad con el cognitivo), 1 se refuta en los 4 modelos (mezclada con el perfil cognitivo) y los otros 8 dependen del modelo.
+Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitiva, y dentro de cada ciudad con el cognitivo), 1 se refuta en los 4 modelos (mezclada con el perfil cognitiva) y los otros 8 dependen del modelo.
 \\
 
 En 5 de esos 8 casos solo un modelo queda por debajo del 80\,\%, y en los otros 3 son 2 (figura~\ref{fig:res-casos-80}). La regresión logística acumula 9 de los 12 casos por debajo (tabla~\ref{tab:res-casos-debajo}).
 \\
 
-Con los hiperparámetros por defecto ningún caso se refuta en los 4 modelos, 6 no se refutan en ninguno y 6 dependen del modelo. El caso con más modelos por debajo es el de la estrategia mezclada con el perfil cognitivo, con 3 de los 4.
+Con los hiperparámetros por defecto ningún caso se refuta en los 4 modelos, 6 no se refutan en ninguno y 6 dependen del modelo. El caso con más modelos por debajo es el de la estrategia mezclada con el perfil cognitiva, con 3 de los 4.
 \\
 
 Estos resultados son coherentes con que las variables cartográficas y aéreas tienen un rendimiento suficiente en una parte de los casos, aunque menor que las de calle.
@@ -162,7 +162,7 @@ Estos resultados son coherentes con que las variables cartográficas y aéreas t
 \subsection{Contraste de H2 y H5}
 \label{subsec:res-contraste-h2-h5}
 
-Con los hiperparámetros ajustados, 4 de los 12 casos dependen del modelo y los otros 8 no se refutan en ninguno, por lo que ningún caso se refuta en los 4 modelos. En 3 de los 4 casos que dependen del modelo (entre ciudades con los perfiles cognitivo y sensorial, y mezclada con el perfil funcional) solo queda por debajo la regresión logística, y en el cuarto (entre ciudades con el perfil global) solo LightGBM.
+Con los hiperparámetros ajustados, 4 de los 12 casos dependen del modelo y los otros 8 no se refutan en ninguno, por lo que ningún caso se refuta en los 4 modelos. En 3 de los 4 casos que dependen del modelo (entre ciudades con los perfiles cognitiva y sensorial, y mezclada con el perfil funcional) solo queda por debajo la regresión logística, y en el cuarto (entre ciudades con el perfil global) solo LightGBM.
 \\
 
 Con los hiperparámetros por defecto, 11 de los 12 casos no se refutan en ningún modelo. Solo hay 1 caso en el que depende del modelo: entre ciudades con el perfil global (LightGBM). Los 3 casos de la regresión logística aparecen, por tanto, solo con el ajuste.
@@ -257,7 +257,7 @@ Para consultar la misma información con los hiperparámetros por defecto, véas
 \subsection{Contraste de H4}
 \label{subsec:res-contraste-h4}
 
-Con los hiperparámetros ajustados, 2 de los casos se refutan (los 4 modelos quedan por debajo de 0,8), mientras que los otros 6 dependen del modelo. Los casos refutados son Albacete $\rightarrow$ Algeciras con los perfiles global y cognitivo. Con los hiperparámetros por defecto, todos los casos dependen del modelo, exceptuando 1 refutado, que es Albacete $\rightarrow$ Algeciras con el perfil cognitivo.
+Con los hiperparámetros ajustados, 2 de los casos se refutan (los 4 modelos quedan por debajo de 0,8), mientras que los otros 6 dependen del modelo. Los casos refutados son Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva. Con los hiperparámetros por defecto, todos los casos dependen del modelo, exceptuando 1 refutado, que es Albacete $\rightarrow$ Algeciras con el perfil cognitiva.
 \\
 
 Observando la información por modelo, la regresión logística es la que cuenta con menos casos por debajo de 0,8 en el cociente, con 2. En los modelos de árboles, sin embargo, la mayoría de casos quedan por debajo, con 5 en el \textit{random forest}, 7 en LightGBM y 8 en XGBoost (tabla~\ref{tab:res-h4-cocientes}).
@@ -266,7 +266,7 @@ Observando la información por modelo, la regresión logística es la que cuenta
 Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y el cognitivo (de 8 en cada uno). Por dirección, hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.
 \\
 
-Especialmente destaca el perfil cognitivo de Albacete $\rightarrow$ Algeciras, con valores por debajo de 0,6 en los 4 modelos, incluso llegando a 0,320 en XGBoost.
+Especialmente destaca el perfil cognitiva de Albacete $\rightarrow$ Algeciras, con valores por debajo de 0,6 en los 4 modelos, incluso llegando a 0,320 en XGBoost.
 \\
 
 En ninguno de los 8 casos se mantiene el cociente por encima de 0,8 en los 4 modelos. La regresión logística lo supera en 6 de los 8 casos, mientras que XGBoost no lo supera en ninguno.
@@ -274,7 +274,7 @@ En ninguno de los 8 casos se mantiene el cociente por encima de 0,8 en los 4 mod
 
 \Needspace{12\baselineskip}
 \sintesisresultado{
-  \item \sintesisclave{Reparto} Con los hiperparámetros ajustados, 6 casos dependen del modelo y 2 se refutan (Albacete $\rightarrow$ Algeciras con los perfiles global y cognitivo). Con los hiperparámetros por defecto, 7 dependen del modelo y 1 se refuta.
+  \item \sintesisclave{Reparto} Con los hiperparámetros ajustados, 6 casos dependen del modelo y 2 se refutan (Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva). Con los hiperparámetros por defecto, 7 dependen del modelo y 1 se refuta.
   \item \sintesisclave{Modelos} La regresión logística tiene 2 casos por debajo de 0,8, el \textit{random forest} 5, LightGBM 7 y XGBoost los 8.
   \item \sintesisclave{H4} H4 se refuta en 2 de los 8 casos y en los otros 6 depende del modelo. En ninguno de los 8 casos se mantiene en los 4 modelos.
 }
@@ -312,7 +312,7 @@ La importancia se mide con 3 medidas, y cada una se promedia en los 5 pliegues:
 \end{itemize}
 \bigskip
 
-Se comparan los perfiles funcional, sensorial y cognitivo. El perfil global solo es de referencia.
+Se comparan los perfiles funcional, sensorial y cognitiva. El perfil global solo es de referencia.
 \\
 
 En cada perfil, el modelo usa 7 variables de entrada, que son las puntuaciones de las 7 dimensiones (subsección~\ref{subsec:dis-variables}). La importancia de cada variable da un \textit{ranking} de las 7 dimensiones, y esos rankings son los que se comparan entre perfiles.
@@ -367,18 +367,18 @@ La tabla~\ref{tab:res-h6-comparacion} compara los perfiles por pares. Para cada 
     \midrule
     \filagrupo{4}{Permutación}
     \quad Funcional y sensorial & 2 & Anchura, cruces & 0,679 \\
-    \quad Funcional y cognitivo & 2 & Anchura, pavimento & 0,679 \\
-    \quad Sensorial y cognitivo & 2 & Anchura, mobiliario & 0,500 \\
+    \quad Funcional y cognitiva & 2 & Anchura, pavimento & 0,679 \\
+    \quad Sensorial y cognitiva & 2 & Anchura, mobiliario & 0,500 \\
     \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
     \filagrupo{4}{Gini}
     \quad Funcional y sensorial & 2 & Anchura, cruces & 0,500 \\
-    \quad Funcional y cognitivo & 2 & Cruces, pavimento & 0,643 \\
-    \quad Sensorial y cognitivo & 2 & Cruces, mobiliario & 0,464 \\
+    \quad Funcional y cognitiva & 2 & Cruces, pavimento & 0,643 \\
+    \quad Sensorial y cognitiva & 2 & Cruces, mobiliario & 0,464 \\
     \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
     \filagrupo{4}{SHAP}
     \quad Funcional y sensorial & 2 & Anchura, cruces & 0,643 \\
-    \quad Funcional y cognitivo & 3 & Anchura, cruces, pavimento & 0,786 \\
-    \quad Sensorial y cognitivo & 2 & Anchura, cruces & 0,464 \\
+    \quad Funcional y cognitiva & 3 & Anchura, cruces, pavimento & 0,786 \\
+    \quad Sensorial y cognitiva & 2 & Anchura, cruces & 0,464 \\
     \bottomrule
   \end{tabularx}
   \fuente{Elaboración propia.}
@@ -407,7 +407,7 @@ La tabla~\ref{tab:res-h6-estabilidad} contiene la estabilidad entre pliegues. Pa
 \subsection{Contraste de H6}
 \label{subsec:res-contraste-h6}
 
-La hipótesis H6 se refuta con las 3 medidas. Con la permutación y con Gini, los 3 pares de perfiles comparten justo 2 dimensiones, que es el mínimo de la regla. Con SHAP, 2 pares de perfiles comparten 2 y el par de funcional y cognitivo comparte 3.
+La hipótesis H6 se refuta con las 3 medidas. Con la permutación y con Gini, los 3 pares de perfiles comparten justo 2 dimensiones, que es el mínimo de la regla. Con SHAP, 2 pares de perfiles comparten 2 y el par de funcional y cognitiva comparte 3.
 \\
 
 Las dimensiones que están entre las 3 primeras de los 3 perfiles son la anchura con la permutación, los cruces con Gini, y la anchura y los cruces con SHAP.
@@ -416,7 +416,7 @@ Las dimensiones que están entre las 3 primeras de los 3 perfiles son la anchura
 Con las 3 medidas, solo 4 dimensiones aparecen entre las 3 primeras: anchura, cruces, mobiliario y pavimento. Las dimensiones restantes (la pendiente, la señalización y la iluminación) no aparecen nunca entre las 3 primeras.
 \\
 
-La correlación de Spearman varía de 0,464 a 0,786. El par de perfiles más distinto es el de sensorial y cognitivo, que tiene la correlación más baja con las 3 medidas (0,500 con la permutación y 0,464 con Gini y con SHAP).
+La correlación de Spearman varía de 0,464 a 0,786. El par de perfiles más distinto es el de sensorial y cognitiva, que tiene la correlación más baja con las 3 medidas (0,500 con la permutación y 0,464 con Gini y con SHAP).
 \\
 
 Sobre la estabilidad, en los 10 pares de pliegues de cada perfil y medida coinciden 2 o más de las 3 primeras dimensiones (tabla~\ref{tab:res-h6-estabilidad}). Con Gini coinciden las 3 en todos los pares, y también con SHAP en el perfil funcional.
@@ -431,7 +431,7 @@ Estos resultados son coherentes con que las dimensiones más importantes coincid
 Como se vio en el capítulo~\ref{cap:normativa}, cada dimensión se compone de requisitos, que son sus características concretas (por ejemplo, en la iluminación, los niveles de iluminación y la uniformidad luminosa). La tabla~\ref{tab:peso-requisitos} muestra la importancia esperada de cada requisito en cada perfil de diversidad funcional.
 \\
 
-Para compararla con los perfiles de H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, y el sensorial agrupa las de visual e hipoacusia. Por último, el perfil cognitivo usa su propia columna.
+Para compararla con los perfiles de H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, y el sensorial agrupa las de visual e hipoacusia. Por último, el perfil cognitiva usa su propia columna.
 \\
 
 Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas las columnas originales que agrupa (por ejemplo, funcional sería «sí» solo si silla de ruedas y movilidad reducida tuvieran un «sí»). Este es el criterio principal y se ha fijado de antemano.
@@ -440,7 +440,7 @@ Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas las col
 Por otro lado, se define que una dimensión tiene un peso esperado alto si más de la mitad de sus requisitos son «sí».
 \\
 
-Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitivo. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el cognitivo (tabla~\ref{tab:res-h6-esperada}).
+Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitiva. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el cognitivo (tabla~\ref{tab:res-h6-esperada}).
 \\
 
 \begin{table}[htbp]
@@ -471,7 +471,7 @@ La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revis
 \sintesisresultado{
   \item \sintesisclave{Estado} Se refuta con las 3 medidas (tabla~\ref{tab:res-h6-comparacion}).
   \item \sintesisclave{Límite} Con la permutación y con Gini se da el mínimo de la regla, que por azar cumpliría el 37\,\% de los pares de perfiles. El resultado es solo con el \textit{random forest} y la partición mezclada.
-  \item \sintesisclave{Dimensiones en común} Con las 3 medidas los pares de perfiles comparten 2 dimensiones entre las 3 primeras, salvo funcional y cognitivo con SHAP, que comparten 3. La pendiente, la señalización y la iluminación no aparecen nunca entre las 3 primeras.
+  \item \sintesisclave{Dimensiones en común} Con las 3 medidas los pares de perfiles comparten 2 dimensiones entre las 3 primeras, salvo funcional y cognitiva con SHAP, que comparten 3. La pendiente, la señalización y la iluminación no aparecen nunca entre las 3 primeras.
   \item \sintesisclave{Estabilidad} Los 10 pares de pliegues de cada perfil y medida comparten 2 o más dimensiones entre las 3 primeras (tabla~\ref{tab:res-h6-estabilidad}).
   \item \sintesisclave{Importancia esperada} Las 3 dimensiones con peso esperado alto quedan fuera de las 3 primeras con las 3 medidas (tabla~\ref{tab:res-h6-esperada}).
 }

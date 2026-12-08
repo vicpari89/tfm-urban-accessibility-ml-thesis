@@ -18,10 +18,10 @@ En este bloque se describen los datos de partida: la variable objetivo, las vari
 La \textbf{\gls{variable-objetivo}} del modelo es la \textbf{clase de accesibilidad}, una variable ordinal que puede tomar como valores A, B y C, de mayor a menor accesibilidad.
 \\
 
-Existen cuatro variables objetivo, una por cada perfil de diversidad (funcional, sensorial y cognitivo) y una global, en el conjunto unificado de datos (tabla~\ref{tab:columnas-unificadas}): \texttt{clase\_total}, \texttt{clase\_funcional}, \texttt{clase\_sensorial} y \texttt{clase\_cognitiva}.
+Existen cuatro variables objetivo, una por cada perfil de diversidad (funcional, sensorial y cognitiva) y una global, en el conjunto unificado de datos (tabla~\ref{tab:columnas-unificadas}): \texttt{clase\_total}, \texttt{clase\_funcional}, \texttt{clase\_sensorial} y \texttt{clase\_cognitiva}.
 \\
 
-En cuanto a las variables de entrada, se van a utilizar las \textbf{28 puntuaciones por dimensión}, \texttt{puntuacion\_*\_*}, una por cada combinación de las 7 dimensiones (pendiente, anchura, pavimento, cruces, señalización, iluminación y mobiliario) y las 4 puntuaciones: la global y las de los 3 perfiles de diversidad (funcional, sensorial y cognitivo). Por ejemplo, \texttt{puntuacion\_pendiente\_global} o \texttt{puntuacion\_cruces\_sensorial}.
+En cuanto a las variables de entrada, se van a utilizar las \textbf{28 puntuaciones por dimensión}, \texttt{puntuacion\_*\_*}, una por cada combinación de las 7 dimensiones (pendiente, anchura, pavimento, cruces, señalización, iluminación y mobiliario) y las 4 puntuaciones: la global y las de los 3 perfiles de diversidad (funcional, sensorial y cognitiva). Por ejemplo, \texttt{puntuacion\_pendiente\_global} o \texttt{puntuacion\_cruces\_sensorial}.
 \\
 
 Quedan fuera las cuatro puntuaciones totales (\texttt{puntuacion\_\allowbreak total}, \texttt{puntuacion\_\allowbreak total\_\allowbreak funcional}, \texttt{puntuacion\_\allowbreak total\_\allowbreak sensorial} y \texttt{puntuacion\_\allowbreak total\_\allowbreak cognitiva}), por provocar \textbf{\gls{fuga-informacion}}: la clase se calcula directamente a partir de ellas.
@@ -65,7 +65,7 @@ La correlación es muy elevada en casi todos los casos. En Algeciras es 1 en tod
 
 Destacan los cruces, la anchura y el pavimento, con valores de entre 0,55 y 0,75 según el perfil (entre 0,60 y 0,67 en el global), mientras que la pendiente y la señalización son más bajas. Se observan diferencias entre ciudades:
 \begin{itemize}
-  \item En el perfil cognitivo, en Algeciras el orden es cruces (0,75), pavimento (0,62) y anchura (0,59), y las más bajas son la pendiente (0,25) y la señalización (0,44). En Albacete la más alta es el pavimento (0,74), seguido de la anchura y los cruces (0,70), y las más bajas son la iluminación (0,37) y la pendiente (0,45).
+  \item En el perfil cognitiva, en Algeciras el orden es cruces (0,75), pavimento (0,62) y anchura (0,59), y las más bajas son la pendiente (0,25) y la señalización (0,44). En Albacete la más alta es el pavimento (0,74), seguido de la anchura y los cruces (0,70), y las más bajas son la iluminación (0,37) y la pendiente (0,45).
   \item En el sensorial los datos son bastante similares entre ciudades; solo es algo más baja la pendiente en Algeciras (0,38 frente a 0,45).
   \item En el funcional, Albacete tiene más elevadas las correlaciones de señalización (0,55 frente a 0,40 en Algeciras), iluminación (0,54 frente a 0,42) y mobiliario (0,63 frente a 0,49).
 \end{itemize}
@@ -294,7 +294,7 @@ Una vez se terminan todos los experimentos con todas las combinaciones posibles,
     \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
     Conjuntos de variables & Cartográfico y aéreo, calle, combinado y completo. & 4 \\
     \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
-    Perfiles & Global, funcional, sensorial y cognitivo. & 4 \\
+    Perfiles & Global, funcional, sensorial y cognitiva. & 4 \\
     \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
     Modelos & \textit{Dummy}, regresión logística, \textit{random forest}, XGBoost y LightGBM. & 5 \\
     \midrule
@@ -334,7 +334,7 @@ Con el conjunto completo y el ajuste de hiperparámetros (subsección~\ref{subse
 Las hipótesis H6 y H7 no se contrastan con la matriz de experimentos, por lo que no aparecen en la tabla~\ref{tab:comparaciones-hipotesis}.
 \\
 
-La regla de H6 se fija antes de calcular la importancia. Se comparan por pares los perfiles funcional, sensorial y cognitivo (3 pares), contando las dimensiones que tienen en común entre las 3 más importantes de cada uno. H6 se refuta si en los 3 pares comparten 2 o más dimensiones, no se refuta si comparten 1 o menos y depende en el resto (subsección~\ref{subsec:res-h6-contraste}).
+La regla de H6 se fija antes de calcular la importancia. Se comparan por pares los perfiles funcional, sensorial y cognitiva (3 pares), contando las dimensiones que tienen en común entre las 3 más importantes de cada uno. H6 se refuta si en los 3 pares comparten 2 o más dimensiones, no se refuta si comparten 1 o menos y depende en el resto (subsección~\ref{subsec:res-h6-contraste}).
 \\
 
 \begin{table}[htbp]
