@@ -480,7 +480,7 @@ La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revis
 \section{Sensibilidad al umbral de viabilidad y contraste de H3}
 \label{sec:res-sensibilidad-umbral}
 
-El umbral de viabilidad del 50\,\% que se ha definido para el contraste de hipótesis es subjetivo (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que para realizar un análisis de sensibilidad se ha repetido la matriz de experimentos con el 40, el 60, el 75 y el 90\,\% (subsección~\ref{subsec:dis-sensibilidad}). En esta sección se resume cómo cambian H1, H2 y H5 con cada umbral y se contrasta H3 (que no se pudo con el umbral indicado del 50\,\%).
+El umbral de viabilidad del 50\,\% que se ha definido para el contraste de hipótesis es subjetivo (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que para realizar un análisis de sensibilidad se ha repetido la matriz de experimentos con el 40, el 60, el 75 y el 90\,\% (subsección~\ref{subsec:dis-sensibilidad}). En esta sección se resume cómo cambian H1, H2 y H5 con cada umbral y se contrasta H3 (que no se pudo contrastar con el umbral del 50\,\%).
 \\
 
 \subsection{Conjuntos de variables por umbral}
@@ -529,4 +529,117 @@ Se sigue el mismo criterio del 80\,\% y los mismos 3 estados de la subsección~\
 \end{figure}
 
 
-PENDIENTE
+\textbf{H1} (cartográfico y aéreo). Solo se puede contrastar con el 40, el 50 y el 60\,\%. Con el 40\,\% no hay ningún caso refutado (8 no refutados y 4 dependen del modelo), y con el 50 y el 60\,\%, que comparten conjuntos de dimensiones, aparece 1 refutado (3 no refutados y 8 dependen del modelo). Con el 75 y el 90\,\% el conjunto de dimensiones está vacío.
+\\
+
+\textbf{H2} (calle). Con el 40 y el 50\,\% hay 8 casos no refutados y 4 que dependen del modelo. Con el 60 y el 75\,\%, que comparten conjuntos de dimensiones, hay 2 refutados; mientras que con el 90\,\% se refutan 8 de los 12.
+\\
+
+\textbf{H5} (combinado). No hay ningún refutado con el 40, el 50 y el 60\,\% (9, 8 y 5 no refutados, respectivamente). Con el 75 y el 90\,\% el reparto coincide con el de H2, porque el combinado coincide con el de calle.
+\\
+
+El detalle por caso de cada hipótesis se muestra en las figuras~C.7, C.8 y C.9 del anexo~C del documento de anexos.
+\\
+
+
+\subsection{Contraste de H3}
+\label{subsec:res-contraste-h3}
+
+\begin{recuadro}[hipotesis]{H3}
+\textbf{H3}: combinar las variables cartográficas y aéreas con las de imágenes a pie de calle mejora el rendimiento de los modelos que utilizan únicamente uno de los dos conjuntos.
+
+Se refuta si la combinación no mejora al mejor de los dos conjuntos por separado (tabla~\ref{tab:hipotesis} y subsección~\ref{subsec:ml-conclusiones}).
+\end{recuadro}
+
+Con el umbral del 50\,\%, que es el elegido para el análisis principal, H3 no es contrastable (subsección~\ref{subsec:res-contraste-h2-h5}), porque el combinado tiene las mismas dimensiones que el de calle.
+\\
+
+\textbf{Análisis exploratorio.} Con el 40 y el 60\,\% el combinado tiene más dimensiones que cada conjunto por separado (tabla~\ref{tab:res-dimensiones-umbral}), así que con estos porcentajes sí que se puede comparar. Con el 40\,\% suma el pavimento a las dimensiones de calle, y con el 60\,\% suma los cruces.
+\\
+
+Para saber si hay o no mejora, se resta a la F1 macro media de los pliegues del combinado la del mejor de los otros dos, con el mismo umbral, modelo, estrategia y perfil. Como regla, solo se comprueba si el resultado es positivo o negativo.
+\\
+
+Se considera que un caso «mejora» si la diferencia es positiva en los 4 modelos, «no mejora» si es cero o negativa en los 4 y «depende del modelo» en el resto.
+\\
+
+Con el umbral del 40\,\% mejoran 8 casos (todos de las estrategias mezclada y dentro de la ciudad, pero ninguno entre ciudades), 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3 casos, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}). La tabla~\ref{tab:res-h3-umbral} recoge la diferencia media de cada modelo, que con el 40\,\% está entre $-$0,001 y 0,009. Con el 60\,\% solo es positiva en la regresión logística.
+\\
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/h3_mejora_combinado_por_caso.png}
+  \caption{Número de modelos (de 4) en los que el conjunto combinado mejora al mejor de los otros dos, por estrategia y perfil, con los umbrales del 40 y el 60\,\%.}
+  \label{fig:res-h3-mejora}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Diferencia media de F1 macro entre el combinado y el mejor de los otros dos conjuntos, por modelo y umbral.}
+  \label{tab:res-h3-umbral}
+  \small
+  \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.12\textwidth} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+    \toprule
+    \cabeceratabla Umbral & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
+    \midrule
+    40\,\% & 0,000 & $-$0,001 & 0,008 & 0,009 \\
+    60\,\% & 0,025 & $-$0,012 & $-$0,001 & $-$0,014 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{h3-por-umbral-y-modelo.csv}.}
+\end{table}
+
+\subsection{Qué se concluiría con cada umbral}
+\label{subsec:res-conclusiones-umbral}
+
+La tabla~\ref{tab:res-conclusiones-umbral} resume lo que se concluiría con cada umbral. Con el 50\,\% se mantiene lo que se ha comentado en las subsecciones anteriores; si se hubiera elegido el 40\,\%, las conclusiones de H1 serían mejores, mientras que con el 60\,\% H2 y H5 saldrían peores.
+\\
+
+Con el 60\,\% H2 ya tiene 2 casos refutados, y H5 los tiene con el 75\,\%. Con el 90\,\% se refutan 8 de los 12 casos en ambas. Esto es coherente con que, cuanto mayor sea el umbral, menos dimensiones tenga el conjunto de calle (tabla~\ref{tab:res-dimensiones-umbral}).
+\\
+
+Las etiquetas de la tabla se definen así:
+\begin{itemize}
+    \item «No se refuta», si no hay casos refutados y la mayoría no se refutan en ningún modelo.
+    \item «Depende del modelo», si predominan los casos que dependen del modelo y hay 1 refutado como máximo.
+    \item «Depende del modelo, con refutados», si ya hay casos refutados y casi todos dependen del modelo.
+    \item «Se refuta en la mayoría», si más de la mitad de los casos se refutan en los 4 modelos.
+\end{itemize}
+
+En la columna de H3 se indica cuántos casos mejoran.
+\\
+
+\begin{table}[htbp]
+  \centering
+  \caption{Qué se concluiría para cada hipótesis según el umbral de viabilidad.}
+  \label{tab:res-conclusiones-umbral}
+  \small
+  \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.09\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    \cabeceratabla Umbral & H1 & H2 & H5 & H3 \\
+    \midrule
+    40\,\% & No se refuta & No se refuta & No se refuta & Mejora en 8 casos \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    50\,\% & Depende del modelo & No se refuta & No se refuta & No contrastable \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    60\,\% & Depende del modelo & Depende del modelo, con refutados & Depende del modelo & Mejora en 3 casos \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    75\,\% & No contrastable & Depende del modelo, con refutados & Depende del modelo, con refutados & No contrastable \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    90\,\% & No contrastable & Se refuta en la mayoría & Se refuta en la mayoría & No contrastable \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+% 6.4.5 Sensibilidad a errores de extracción (ruido). Pendiente: todavía no hay resultados.
+
+\Needspace{12\baselineskip}
+\sintesisresultado{
+  \item \sintesisclave{Umbrales} El cartográfico y aéreo queda vacío desde el 75\,\%, y el combinado coincide con calle con el 50, el 75 y el 90\,\% (tabla~\ref{tab:res-dimensiones-umbral}).
+  \item \sintesisclave{H1, H2 y H5} H1 solo se puede contrastar con el 40, el 50 y el 60\,\%, y tiene 1 caso refutado con el 50 y el 60\,\%. H2 y H5 no tienen ninguno refutado con el 40 y el 50\,\%, y tienen 2 con el 75\,\% y 8 con el 90\,\% (figura~\ref{fig:res-reparto-umbral}).
+  \item \sintesisclave{H3} No se puede contrastar con el 50\,\%. Con el 40\,\% mejoran 8 casos, 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}).
+  \item \sintesisclave{Otros umbrales} Con el 40\,\% no se refuta ningún caso de H1, H2 y H5. Con el 60\,\% H2 ya tiene casos refutados, y con el 90\,\% H2 y H5 se refutan en la mayoría de los casos (tabla~\ref{tab:res-conclusiones-umbral}).
+  \item \sintesisclave{Límite} La regla de H3 solo mira si la diferencia es positiva o negativa, y con el 60\,\% solo la regresión logística sale positiva (tabla~\ref{tab:res-h3-umbral}). Los resultados de H3 con el 40 y el 60\,\% son exploratorios y dependen del umbral.
+}
