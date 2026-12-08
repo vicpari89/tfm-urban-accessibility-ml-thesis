@@ -551,7 +551,7 @@ El detalle por caso de cada hipótesis se muestra en las figuras~C.7, C.8 y C.9 
 Se refuta si la combinación no mejora al mejor de los dos conjuntos por separado (tabla~\ref{tab:hipotesis} y subsección~\ref{subsec:ml-conclusiones}).
 \end{recuadro}
 
-Con el umbral del 50\,\%, que es el elegido para el análisis principal, H3 no es contrastable (subsección~\ref{subsec:res-contraste-h2-h5}), porque comparte dimensiones con el conjunto de calle.
+Con el umbral del 50\,\%, que es el elegido para el análisis principal, H3 no es contrastable (subsección~\ref{subsec:res-contraste-h2-h5}), porque el combinado tiene las mismas dimensiones que el de calle.
 \\
 
 \textbf{Análisis exploratorio.} Con el 40 y el 60\,\% el combinado tiene más dimensiones que cada conjunto por separado (tabla~\ref{tab:res-dimensiones-umbral}), así que con estos porcentajes sí que se puede comparar. Con el 40\,\% suma el pavimento a las dimensiones de calle, y con el 60\,\% suma los cruces.
@@ -563,7 +563,7 @@ Para saber si hay o no mejora, se resta a la F1 macro media de los pliegues del 
 Se considera que un caso «mejora» si la diferencia es positiva en los 4 modelos, «no mejora» si es cero o negativa en los 4 y «depende del modelo» en el resto.
 \\
 
-Con el umbral del 40\,\% mejoran 8 casos (todos de las estrategias mezclada y dentro de la ciudad, pero ninguno entre ciudades), 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3 casos, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}). La tabla~\ref{tab:res-h3-umbral} recoge la diferencia media de cada modelo. Con el 60\,\% solo es positiva en la regresión logística.
+Con el umbral del 40\,\% mejoran 8 casos (todos de las estrategias mezclada y dentro de la ciudad, pero ninguno entre ciudades), 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3 casos, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}). La tabla~\ref{tab:res-h3-umbral} recoge la diferencia media de cada modelo (\texttt{h3-por-umbral-y-modelo.csv}), que con el 40\,\% está entre $-$0,001 y 0,009. Con el 60\,\% solo es positiva en la regresión logística.
 \\
 
 \begin{figure}[H]
@@ -593,10 +593,10 @@ Con el umbral del 40\,\% mejoran 8 casos (todos de las estrategias mezclada y de
 \subsection{Qué se concluiría con cada umbral}
 \label{subsec:res-conclusiones-umbral}
 
-La tabla~\ref{tab:res-conclusiones-umbral} resume lo que se concluiría con cada umbral. Con el 50\,\% se mantiene lo que se ha comentado en las subsecciones anteriores; si se hubiera elegido el 40\,\%, las conclusiones de H1 y H5 serían mejores, mientras que con el 60\,\% H2 y H5 saldrían peores.
+La tabla~\ref{tab:res-conclusiones-umbral} resume lo que se concluiría con cada umbral. Con el 50\,\% se mantiene lo que se ha comentado en las subsecciones anteriores; si se hubiera elegido el 40\,\%, las conclusiones de H1 serían mejores, mientras que con el 60\,\% H2 y H5 saldrían peores.
 \\
 
-Con el 60\,\% H2 ya tiene 2 casos refutados, y H5 los tiene con el 75\,\%. Con el 90\,\% se refutan 8 de los 12 casos en ambas. Esto coincide con que cuanto mayor es el umbral, menos dimensiones tiene el conjunto de calle (tabla~\ref{tab:res-dimensiones-umbral}).
+Con el 60\,\% H2 ya tiene 2 casos refutados, y H5 los tiene con el 75\,\%. Con el 90\,\% se refutan 8 de los 12 casos en ambas. Esto es coherente con que, cuanto mayor sea el umbral, menos dimensiones tenga el conjunto de calle (tabla~\ref{tab:res-dimensiones-umbral}).
 \\
 
 Las etiquetas de la tabla se definen así:
@@ -620,9 +620,13 @@ En la columna de H3 se indica cuántos casos mejoran.
     \cabeceratabla Umbral & H1 & H2 & H5 & H3 \\
     \midrule
     40\,\% & No se refuta & No se refuta & No se refuta & Mejora en 8 casos \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
     50\,\% & Depende del modelo & No se refuta & No se refuta & No contrastable \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
     60\,\% & Depende del modelo & Depende del modelo, con refutados & Depende del modelo & Mejora en 3 casos \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
     75\,\% & No contrastable & Depende del modelo, con refutados & Depende del modelo, con refutados & No contrastable \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
     90\,\% & No contrastable & Se refuta en la mayoría & Se refuta en la mayoría & No contrastable \\
     \bottomrule
   \end{tabularx}
