@@ -798,3 +798,52 @@ Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos co
   \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~\ref{tab:res-ruido-estados}). En los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\%.
   \item \sintesisclave{Límite} Los niveles de ruido (0,001, 0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
 }
+
+\section{Resumen del contraste de las hipótesis}
+\label{sec:res-resumen}
+
+La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), así que una hipótesis queda no refutada si todos sus casos lo son, refutada si todos se refutan y depende del modelo en el resto. H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}).
+\\
+
+Solo 1 de los casos de H1, H2 y H5 se refuta en los 4 modelos, y el resto no se refuta o depende del modelo. En H4 se refutan 2 de los 8 casos y los otros 6 dependen del modelo.
+\\
+
+La regresión logística es el modelo con más casos por debajo del 80\,\% en H1, y causa 3 de los 4 casos que dependen del modelo en H2 y H5. En H4 ocurre al contrario, porque tiene 2 casos por debajo y XGBoost los 8.
+\\
+
+\begin{table}[H]
+  \centering
+  \caption{Estado de cada hipótesis, con el umbral de viabilidad del 50\,\%.}
+  \label{tab:res-resumen-hipotesis}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.07\textwidth}}
+    \toprule
+    \cabeceratabla Se refuta si & Estado & Casos & Sección \\
+    \midrule
+    \filagrupo{4}{H1 · Las variables cartográficas y aéreas bastan para clasificar}
+    La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & De 12 casos, 3 no se refutan, 8 dependen del modelo y 1 se refuta. & \ref{sec:res-conjuntos-hipotesis} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H2 · Las variables de calle bastan para clasificar}
+    La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & De 12 casos, 8 no se refutan y 4 dependen del modelo. & \ref{sec:res-conjuntos-hipotesis} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H3 · Combinar los dos conjuntos mejora el rendimiento}
+    El combinado no mejora al mejor de los otros dos conjuntos. & \veredicto{nocontrastable}\newline con el 50\,\% & Exploratorio con el 40 y el 60\,\%. & \ref{sec:res-sensibilidad-umbral} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H4 · El modelo es transferible de una ciudad a otra}
+    La F1 macro entre ciudades es inferior al 80\,\% de la de dentro de la ciudad de destino. & \veredicto{depende} & De 8 casos, 6 dependen del modelo y 2 se refutan. & \ref{sec:res-transferencia-h4} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H5 · Las dimensiones \textit{in situ} no son necesarias}
+    La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & Los mismos casos que H2. & \ref{sec:res-conjuntos-hipotesis} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H6 · La importancia de las variables cambia según el perfil}
+    Los 3 pares de perfiles comparten 2 o más dimensiones entre las 3 primeras. & \veredicto{refutada} & Con las 3 medidas de importancia. & \ref{sec:res-importancia} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H7 · Las variables cartográficas públicas sustituyen a las medidas \textit{in situ} (secundaria)}
+    Los valores reales no confirman la estimación o el rendimiento es claramente inferior. & \veredicto[No contrastada]{nocontrastable} & Condicionada a OS2. & --- \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+Además, H3 no es contrastable con el 50\,\%, H6 se refuta con las 3 medidas y, con ruido en el test, los casos solo cambian a un estado peor (secciones~\ref{sec:res-sensibilidad-umbral},~\ref{sec:res-importancia} y~\ref{sec:res-ruido}).
+\\
