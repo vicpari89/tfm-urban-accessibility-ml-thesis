@@ -376,6 +376,27 @@ Varios umbrales tienen las mismas dimensiones en algún conjunto (por ejemplo, e
 Cada conjunto distinto utiliza su propio ajuste de hiperparámetros (sección~\ref{sec:dis-hiperparametrizacion}). Los resultados se presentan en el capítulo de resultados.
 \\
 
+\section{Sensibilidad a errores de extracción}
+\label{sec:dis-ruido}
+
+En este apartado se mide cuánto afectaría un error al extraer las puntuaciones de las dimensiones que se obtendrían a partir de imágenes o de cartografía (subsección~\ref{subsec:ml-fiabilidad}). Se utilizan los 4 modelos con los hiperparámetros ajustados, y no se elige ninguno según el resultado en el test (\textit{notebook} 0.18).
+\\
+
+Para ello, se añade ruido únicamente al conjunto de test, en todas las dimensiones a la vez, tanto en el conjunto cartográfico y aéreo como en el de calle. En cambio, el modelo se entrena una vez por pliegue, sin incluir ruido alguno.
+\\
+
+El ruido que se añade es gaussiano y aditivo~\parencite{mathworld_awgn}, y su tamaño se calcula en desviaciones típicas de cada dimensión en el entrenamiento. Una vez añadido el ruido, los valores que quedan por debajo de 0 se limitan a 0 y los que superan 1 se limitan a 1, para que las puntuaciones sigan entre 0 y 1. Ambos pasos se hacen con NumPy~\parencite{numpy_normal, numpy_clip}.
+\\
+
+En concreto, se usan tres niveles, de 0,1, 0,25 y 0,5 desviaciones típicas, y cada uno se repite 10 veces con \textit{seeds} fijas. Como no se ha encontrado ninguna referencia que establezca la magnitud del ruido, esta es una decisión del autor (\textcite{knights2026} aplica perturbaciones pequeñas, variable a variable, para calcular la sensibilidad y no para simular errores de medida).
+\\
+
+Con cada nivel se calcula la pérdida relativa de la F1 macro frente al mismo conjunto sin ruido. Además, se aplica el mismo criterio del 80\,\% de las hipótesis H1, H2 y H5, que compara la F1 macro con ruido con la F1 macro del conjunto completo sin ruido, para comprobar cuántos casos cambian de estado.
+\\
+
+Este análisis se hace con el umbral de viabilidad del 50\,\%. Con ese umbral el conjunto combinado coincide con el de calle. Los resultados se presentan en la sección~\ref{sec:res-ruido}.
+\\
+
 \section{Hiperparametrización}
 \label{sec:dis-hiperparametrizacion}
 
