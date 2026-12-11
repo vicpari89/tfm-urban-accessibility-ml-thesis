@@ -3,6 +3,9 @@
 En este capítulo se presentan los resultados de la matriz de experimentos (subsección~\ref{subsec:dis-matriz-experimentos}) y el contraste de las hipótesis (tabla~\ref{tab:hipotesis}).
 \\
 
+Primero se contrastan H1, H2 y H5 (sección~\ref{sec:res-conjuntos-hipotesis}), H4 (sección~\ref{sec:res-transferencia-h4}) y H6 (sección~\ref{sec:res-importancia}). Después se analiza la sensibilidad al umbral de viabilidad y H3 (sección~\ref{sec:res-sensibilidad-umbral}) y a los errores de extracción (sección~\ref{sec:res-ruido}).
+\\
+
 \section{Conjuntos de variables y contraste de H1, H2 y H5}
 \label{sec:res-conjuntos-hipotesis}
 
@@ -795,3 +798,111 @@ Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos co
   \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~\ref{tab:res-ruido-estados}). XGBoost queda por debajo del 80\,\% en los 7 casos que pasan a depender del modelo con el nivel 0,1 y en los 5 con el 0,001.
   \item \sintesisclave{Límite} Los niveles de ruido (0,001, 0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
 }
+
+\section{Resumen del contraste de las hipótesis}
+\label{sec:res-resumen}
+
+La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), así que una hipótesis queda no refutada si todos sus casos lo son, refutada si todos se refutan y depende del modelo en el resto. H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}).
+\\
+
+Solo 1 de los casos de H1, H2 y H5 se refuta en los 4 modelos, y el resto no se refuta o depende del modelo. En H4 se refutan 2 de los 8 casos y los otros 6 dependen del modelo.
+\\
+
+La regresión logística es el modelo con más casos por debajo del 80\,\% en H1, y causa 3 de los 4 casos que dependen del modelo en H2 y H5. En H4 ocurre al contrario, porque tiene 2 casos por debajo y XGBoost los 8.
+\\
+
+\begin{table}[H]
+  \centering
+  \caption{Estado de cada hipótesis, con el umbral de viabilidad del 50\,\%.}
+  \label{tab:res-resumen-hipotesis}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.07\textwidth}}
+    \toprule
+    \cabeceratabla Se refuta si & Estado & Casos & Sección \\
+    \midrule
+    \filagrupo{4}{H1 · Las variables cartográficas y aéreas bastan para clasificar}
+    La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & De 12 casos, 3 no se refutan, 8 dependen del modelo y 1 se refuta. & \ref{sec:res-conjuntos-hipotesis} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H2 · Las variables de calle bastan para clasificar}
+    La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & De 12 casos, 8 no se refutan y 4 dependen del modelo. & \ref{sec:res-conjuntos-hipotesis} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H3 · Combinar los dos conjuntos mejora el rendimiento}
+    El combinado no mejora al mejor de los otros dos conjuntos. & \veredicto{nocontrastable}\newline con el 50\,\% & Exploratorio con el 40 y el 60\,\%. & \ref{sec:res-sensibilidad-umbral} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H4 · El modelo es transferible de una ciudad a otra}
+    La F1 macro entre ciudades es inferior al 80\,\% de la de dentro de la ciudad de destino. & \veredicto{depende} & De 8 casos, 6 dependen del modelo y 2 se refutan. & \ref{sec:res-transferencia-h4} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H5 · Las dimensiones \textit{in situ} no son necesarias}
+    La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & Los mismos casos que H2. & \ref{sec:res-conjuntos-hipotesis} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H6 · La importancia de las variables cambia según el perfil}
+    Los 3 pares de perfiles comparten 2 o más dimensiones entre las 3 primeras. & \veredicto{refutada} & Con las 3 medidas de importancia. & \ref{sec:res-importancia} \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    \filagrupo{4}{H7 · Las variables cartográficas públicas sustituyen a las medidas \textit{in situ} (secundaria)}
+    Los valores reales no confirman la estimación o el rendimiento es claramente inferior. & \veredicto[No contrastada]{nocontrastable} & Condicionada a OS2. & --- \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+Además, H3 no es contrastable con el 50\,\%, H6 se refuta con las 3 medidas y, con ruido en el test, los casos solo cambian a un estado peor (secciones~\ref{sec:res-sensibilidad-umbral},~\ref{sec:res-importancia} y~\ref{sec:res-ruido}).
+\\
+
+\section{Discusión}
+\label{sec:res-discusion}
+
+En esta sección se interpretan en conjunto los resultados de las secciones~\ref{sec:res-conjuntos-hipotesis} a~\ref{sec:res-ruido}, sin añadir resultados nuevos, con un objetivo de síntesis del capítulo.
+\\
+
+\textbf{Calle frente a cartográfico y aéreo.} Según los resultados obtenidos, es coherente decir que las variables de calle rinden mejor que las cartográficas y aéreas. Con calle, la hipótesis H2 tiene 8 de 12 casos en los que ningún modelo refuta H2, frente a los 3 de la hipótesis H1 con el cartográfico y aéreo (tabla~\ref{tab:res-resumen-hipotesis}).
+\\
+
+\textbf{La transferencia entre ciudades.} H4 tiene 8 casos (2 direcciones por 4 perfiles) y es la hipótesis con más casos refutados, 2, frente a 1 de 12 en H1 y 0 en H2. Los otros 6 dependen del modelo. Entre ciudades, ningún caso consigue que los 4 modelos lleguen al 80\,\% de la F1 macro que obtienen dentro de la ciudad de destino.
+\\
+
+Hay más diferencia entre direcciones que entre perfiles. Con Albacete $\rightarrow$ Algeciras, 14 de las 16 combinaciones de perfil y modelo quedan por debajo, y con Algeciras $\rightarrow$ Albacete, 8 de 16 (tabla~\ref{tab:res-h4-cocientes}). Con solo 2 ciudades, de tamaño distinto (916 y 506 tramos), no se puede separar el efecto de la dirección del de la ciudad.
+\\
+
+\textbf{El umbral de viabilidad.} La elección del umbral cambia las conclusiones de las hipótesis. Se partió del 50\,\%, que incluye una dimensión en un conjunto si al menos la mitad de sus características se pueden obtener de esa fuente. Con un umbral más exigente, como el 75\,\%, el conjunto cartográfico y aéreo quedaría vacío y no se podría comparar.
+\\
+
+Con el 40\,\% H1 no tiene ningún caso refutado, y con el 60\,\% H2 ya tiene 2. Con el 75\,\% H2 mantiene esos 2, y con el 90\,\% se refutan 8 de los 12, mientras que H1 no se puede contrastar con ninguno de los dos porque el conjunto cartográfico y aéreo queda completamente vacío (tabla~\ref{tab:res-conclusiones-umbral}).
+\\
+
+H3 no se puede contrastar con el 50\,\%, que es el umbral elegido; ni con el 75 y el 90\,\%, porque el combinado coincide con calle. Solo se puede explorar con el 40 y el 60\,\%, y ahí el resultado cambia mucho: con el 40\,\% mejoran 8 casos y con el 60\,\% solo 3, con diferencias medias de F1 macro muy pequeñas (tabla~\ref{tab:res-h3-umbral}). Por tanto, no se puede afirmar que el combinado mejore, porque depende del umbral (sección~\ref{sec:res-sensibilidad-umbral}).
+\\
+
+\textbf{El ajuste de hiperparámetros.} En H1, H2 y H5 hay menos casos que dependen del modelo con los hiperparámetros por defecto que con los ajustados. En H1 pasan de 6 a 8 y en H2 y H5 de 1 a 4. En H4 ocurre al revés, de 7 a 6, aunque los casos refutados pasan de 1 a 2 (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-transferencia-h4}).
+\\
+
+\textbf{La regresión logística.} La regresión logística es el modelo con más casos por debajo del 80\,\% en H1, y causa 3 de los 4 casos que dependen del modelo en H2 y H5. En H4, aunque ningún caso se mantiene en los 4 modelos, es el que menos casos tiene por debajo de 0,8, 2 de 8 frente a los 8 de XGBoost (secciones~\ref{sec:res-resumen} y~\ref{sec:res-transferencia-h4}).
+\\
+
+\textbf{El ruido en el test.} Con un ruido de 0,1 desviaciones típicas de cada dimensión, calle no tiene ningún caso refutado de 12 y el cartográfico y aéreo tiene 5. Sin embargo, 7 de los 8 casos de calle que no se refutaban pasan a depender del modelo, y en los 7 queda por debajo XGBoost (tabla~\ref{tab:res-ruido-estados} y sección~\ref{sec:res-ruido}). Con 0,5 la diferencia se reduce a 1 caso, con 7 refutados con calle y 8 con el cartográfico y aéreo.
+\\
+
+XGBoost ya pierde F1 macro con un ruido de 0,001 y, entre ciudades, su F1 macro sube con el ruido, lo contrario de lo esperado. No se ha recalculado el resultado sin este modelo, y los niveles de ruido son una decisión del autor. Por tanto, la ventaja de calle con ruido es limitada.
+\\
+
+\textbf{La importancia por perfil.} H6 dice que las dimensiones más importantes cambian según el perfil. Se refuta si cada par de perfiles comparte al menos 2 de sus 3 dimensiones más importantes. Esto ocurre con las 3 medidas de importancia (Gini, permutación y SHAP). Aun así, con Gini y permutación comparten justo 2, que es el mínimo. Además, solo se ha medido con el \textit{random forest} y la partición mezclada (sección~\ref{sec:res-importancia}).
+\\
+
+Por último, H7 sigue sin contrastarse porque depende de OS2, que consiste en obtener los valores reales de las variables cartográficas.
+\\
+
+\section{Limitaciones}
+\label{sec:res-limitaciones}
+
+Estas son las limitaciones que han condicionado los resultados.
+
+\begin{itemize}
+  \item \textbf{Datos.} Solo hay 2 ciudades y 1\,422 tramos, 916 en Albacete y 506 en Algeciras. Como las 2 ciudades tienen un tamaño distinto, en H4 no se pueden comparar las dos direcciones de transferencia (sección~\ref{sec:res-transferencia-h4}).
+  \item \textbf{Umbral y criterio del 80\,\%.} Ambos son decisiones subjetivas del autor. El umbral determina las dimensiones de los conjuntos de variables, y por tanto afecta a H1, H2, H3 y H5. H4 y H6 no dependen de él porque usan las 7 dimensiones. El criterio del 80\,\% no tiene una referencia que lo fije (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-sensibilidad-umbral}).
+  \item \textbf{H3.} Con el umbral del 50\,\% elegido para el análisis principal, el conjunto combinado tiene las mismas dimensiones que el de calle, así que H3 no se puede contrastar y H5 repite H2. Por eso se hizo un análisis exploratorio con el 40 y el 60\,\%, donde el combinado sí tiene más dimensiones. Este análisis no es un contraste de la hipótesis, y su regla solo mira si la diferencia es positiva o negativa (sección~\ref{sec:res-sensibilidad-umbral}).
+  \item \textbf{Casos que dependen del modelo.} Se usan 4 modelos, y un caso solo se refuta o no se refuta si los 4 coinciden. Cuando no coinciden, el caso se marca como que depende del modelo, así que la conclusión de esos casos depende de los modelos elegidos (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-transferencia-h4}).
+  \item \textbf{H6.} Solo se ha medido con el \textit{random forest} y la partición mezclada. Además, la regla de comparación de perfiles es una decisión del autor (sección~\ref{sec:res-importancia}).
+  \item \textbf{Ruido.} Los niveles (0,001, 0,1, 0,25 y 0,5) son una decisión del autor, y no se ha encontrado ninguna referencia que indique cómo elegirlos. No se ha recalculado el resultado sin XGBoost, por lo que no se puede separar su efecto del de los demás modelos (sección~\ref{sec:res-ruido}).
+  \item \textbf{Viabilidad de obtención.} El grado en que cada dimensión se puede obtener de la cartografía o de las imágenes es una estimación del autor, y no se ha comprobado con modelos de visión por computador. De ella dependen los conjuntos de variables (tabla~\ref{tab:viabilidad}).
+  \item \textbf{Análisis de errores.} No se han analizado los tramos mal clasificados ni se ha calculado la matriz de confusión, así que no se sabe qué clases confunden los modelos (sección~\ref{sec:res-resumen}).
+  \item \textbf{H7.} Por falta de tiempo, del objetivo secundario solo se ha obtenido la pendiente del MDT02 en Albacete (sección~\ref{sec:res-h7}).
+\end{itemize}

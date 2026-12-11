@@ -195,6 +195,32 @@
           inner xsep=3pt, inner ysep=1.5pt, font=\sffamily\footnotesize, text=tinta]
       (tfmest) {\hspace{3.6mm}\ifx\relax#1\relax\csname tfm@nombre@#2\endcsname\else#1\fi};
     \csname tfm@glifo@#2\endcsname{([xshift=4.2pt]tfmest.west)}}}
+% ---------------------------------------------------------------- Veredicto de una hipótesis (excepción)
+% \veredicto{norefutada|depende|refutada|nocontrastable}   \veredicto[Texto propio]{depende}
+% Semáforo para el resumen del contraste (cap. 06). Excepción acordada al principio «el color significa
+% algo»: reutiliza los colores y los contrastes ya comprobados de los estados, pero con significado propio
+% (resultado del contraste, no progreso de una tarea). Siempre glifo + texto + color; el glifo cambia de
+% forma (círculo con marca, medio, con cruz, con guion), así que se distingue en gris y con daltonismo.
+\colorlet{veredicto-norefutada}{estado-completado}\colorlet{veredicto-norefutada-fondo}{estado-completado-fondo}
+\colorlet{veredicto-depende}{estado-en-curso}\colorlet{veredicto-depende-fondo}{estado-en-curso-fondo}
+\colorlet{veredicto-refutada}{estado-bloqueado}\colorlet{veredicto-refutada-fondo}{estado-bloqueado-fondo}
+\colorlet{veredicto-nocontrastable}{estado-pendiente}\colorlet{veredicto-nocontrastable-fondo}{estado-pendiente-fondo}
+\@namedef{tfm@vnombre@norefutada}{No refutada}\@namedef{tfm@vnombre@depende}{Depende del modelo}
+\@namedef{tfm@vnombre@refutada}{Refutada}\@namedef{tfm@vnombre@nocontrastable}{No contrastable}
+\expandafter\def\csname tfm@vglifo@norefutada\endcsname#1{\fill[veredicto-norefutada] #1 circle (1.2mm);
+  \draw[papel, line width=0.8pt] #1 ++(-0.6mm,-0.05mm) -- ++(0.4mm,-0.45mm) -- ++(0.8mm,1.1mm);}
+\expandafter\def\csname tfm@vglifo@depende\endcsname#1{\draw[veredicto-depende, line width=0.8pt] #1 circle (0.95mm);
+  \fill[veredicto-depende] #1 -- ++(90:0.95mm) arc[start angle=90, end angle=-90, radius=0.95mm] -- cycle;}
+\expandafter\def\csname tfm@vglifo@refutada\endcsname#1{\fill[veredicto-refutada] #1 circle (1.2mm);
+  \draw[papel, line width=0.8pt] #1 ++(-0.55mm,-0.55mm) -- ++(1.1mm,1.1mm) #1 ++(-0.55mm,0.55mm) -- ++(1.1mm,-1.1mm);}
+\expandafter\def\csname tfm@vglifo@nocontrastable\endcsname#1{\draw[veredicto-nocontrastable, line width=0.8pt] #1 circle (0.95mm);
+  \draw[veredicto-nocontrastable, line width=0.8pt] #1 ++(-0.5mm,0) -- ++(1mm,0);}
+\DeclareRobustCommand{\veredicto}[2][]{%
+  \tikz[baseline=(tfmver.base)]{%
+    \node[draw=veredicto-#2, fill=veredicto-#2-fondo, line width=0.6pt, rounded corners=1.5pt,
+          inner xsep=3pt, inner ysep=1.5pt, font=\sffamily\footnotesize, text=tinta]
+      (tfmver) {\hspace{3.6mm}\ifx\relax#1\relax\csname tfm@vnombre@#2\endcsname\else#1\fi};
+    \csname tfm@vglifo@#2\endcsname{([xshift=4.2pt]tfmver.west)}}}
 % Glifo solo (tablas densas; acompáñalo de leyenda)
 \DeclareRobustCommand{\glifoestado}[1]{\tikz[baseline=-0.6ex]{\csname tfm@glifo@#1\endcsname{(0,0)}}}
 % Marca de borrador en el margen del texto: \estadobloque{revision}{Falta revisar cifras}
