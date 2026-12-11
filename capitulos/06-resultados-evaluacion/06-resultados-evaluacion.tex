@@ -889,3 +889,20 @@ XGBoost ya pierde F1 macro con un ruido de 0,001 y, entre ciudades, su F1 macro 
 
 Por último, H7 sigue sin contrastarse porque depende de OS2, que consiste en obtener los valores reales de las variables cartográficas.
 \\
+
+\section{Limitaciones}
+\label{sec:res-limitaciones}
+
+Estas son las limitaciones que han condicionado los resultados.
+
+\begin{itemize}
+  \item \textbf{Datos.} Solo hay 2 ciudades y 1\,422 tramos, 916 en Albacete y 506 en Algeciras. Como las 2 ciudades tienen un tamaño distinto, en H4 no se pueden comparar las dos direcciones de transferencia (sección~\ref{sec:res-transferencia-h4}).
+  \item \textbf{Umbral y criterio del 80\,\%.} Ambos son decisiones subjetivas del autor. El umbral determina las dimensiones de los conjuntos de variables, y por tanto afecta a H1, H2, H3 y H5. H4 y H6 no dependen de él porque usan las 7 dimensiones. El criterio del 80\,\% no tiene una referencia que lo fije (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-sensibilidad-umbral}).
+  \item \textbf{H3.} Con el umbral del 50\,\% elegido para el análisis principal, el conjunto combinado tiene las mismas dimensiones que el de calle, así que H3 no se puede contrastar y H5 repite H2. Por eso se hizo un análisis exploratorio con el 40 y el 60\,\%, donde el combinado sí tiene más dimensiones. Este análisis no es un contraste de la hipótesis, y su regla solo mira si la diferencia es positiva o negativa (sección~\ref{sec:res-sensibilidad-umbral}).
+  \item \textbf{Casos que dependen del modelo.} Se usan 4 modelos, y un caso solo se refuta o no se refuta si los 4 coinciden. Cuando no coinciden, el caso se marca como que depende del modelo, así que la conclusión de esos casos depende de los modelos elegidos (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-transferencia-h4}).
+  \item \textbf{H6.} Solo se ha medido con el \textit{random forest} y la partición mezclada. Además, la regla de comparación de perfiles es una decisión del autor (sección~\ref{sec:res-importancia}).
+  \item \textbf{Ruido.} Los niveles (0,001, 0,1, 0,25 y 0,5) son una decisión del autor, y no se ha encontrado ninguna referencia que indique cómo elegirlos. No se ha recalculado el resultado sin XGBoost, por lo que no se puede separar su efecto del de los demás modelos (sección~\ref{sec:res-ruido}).
+  \item \textbf{Viabilidad de obtención.} El grado en que cada dimensión se puede obtener de la cartografía o de las imágenes es una estimación del autor, y no se ha comprobado con modelos de visión por computador. De ella dependen los conjuntos de variables (tabla~\ref{tab:viabilidad}).
+  \item \textbf{Análisis de errores.} No se han analizado los tramos mal clasificados ni se ha calculado la matriz de confusión, así que no se sabe qué clases confunden los modelos (sección~\ref{sec:res-resumen}).
+  \item \textbf{H7.} Por falta de tiempo, del objetivo secundario solo se ha obtenido la pendiente del MDT02 en Albacete (sección~\ref{sec:res-h7}).
+\end{itemize}
