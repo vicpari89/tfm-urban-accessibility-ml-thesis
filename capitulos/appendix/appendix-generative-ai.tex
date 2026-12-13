@@ -3,6 +3,7 @@
 \label{anx:ia}
 
 En esta sección se indican ejemplos agrupados de los usos de inteligencia artificial generativa realizados durante la elaboración de este trabajo, indicando la herramienta usada, el objetivo de su uso, el prompt empleado junto con los parámetros de entrada y el resultado obtenido, en caso de que sea necesario.
+Los \textit{prompts} se muestran abreviados, con la ortografía corregida y los datos de contexto necesarios para entenderlos.
 No se incluyen como resultados obtenidos aquellos que ya están incluidos en la memoria, sino que se hace una referencia a la sección de la memoria correspondiente.
  
 \begin{fichaia}{FichaIA. Registro de trazabilidad y generación de metadatos de IA}
@@ -150,4 +151,126 @@ No se incluyen como resultados obtenidos aquellos que ya están incluidos en la 
   \fichadato{Validación}{Ejecución de los \textit{notebooks} sobre copias, sin errores y sin cambios en los ficheros de datos.}
   \fichaprompt{Extrae las figuras de los \textit{notebooks} y exportarlas, por si hay que utilizarlas.}
   \fichaprompt{Incluye el estilo de Python del sistema de diseño de la memoria (\texttt{tfm.mplstyle} y \texttt{paletas.py}) para los colores de los gráficos.}
+\end{fichaia}
+
+\begin{fichaia}{Pruebas unitarias del código del repositorio}
+  \fichadato{Fecha}{05/10/2026 -- 08/12/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP3. Desarrollo del sistema}
+  \fichadato{Objetivo}{Disponer de pruebas unitarias para cada módulo del repositorio \texttt{tfm-urban-accessibility-ml}. Las pruebas se han generado con IA, y se piden para cada archivo de código nuevo.}
+  \fichadato{Resultado}{Carpeta \texttt{tests/} con la misma estructura que el código, con casos normales y casos límite.}
+  \fichadato{Validación}{Ejecución de las pruebas con \texttt{pytest} (\texttt{make test}).}
+  \fichaprompt{Añade archivos de test unitarios para cada uno de los archivos de código, que cubran tanto el \textit{happy path} como los \textit{corner cases}.}
+\end{fichaia}
+
+\begin{fichaia}{Paso de los \textit{notebooks} a módulos y funciones}
+  \fichadato{Fecha}{08/12/2026 -- 09/12/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP3.9 (OS2). Variables a partir de cartografía pública}
+  \fichadato{Objetivo}{Evitar el código repetido en los \textit{notebooks} y parametrizar las órdenes del repositorio, a partir de la estructura de los \textit{notebooks} definida por el autor.}
+  \fichadato{Resultado}{Funciones reutilizables en los \textit{notebooks} y órdenes de \texttt{make} parametrizadas.}
+  \fichadato{Validación}{Ejecución de los \textit{notebooks} y de las pruebas, y revisión del resultado por el autor.}
+  \fichaprompt{Parametriza las órdenes de \texttt{make} que ya existen, en lugar de crear una nueva.}
+\end{fichaia}
+
+\begin{fichaia}{Gráficas de los \textit{notebooks} y de la memoria}
+  \fichadato{Fecha}{09/12/2026 -- 13/12/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP3.9 (OS2) y WP4. Redacción de la memoria}
+  \fichadato{Objetivo}{Aplicar el estilo del sistema de diseño a las gráficas, y ajustar sus colores para que sean coherentes entre figuras.}
+  \fichadato{Resultado}{Gráficas con el estilo de la memoria y colores homogéneos entre las figuras de resultados.}
+  \fichadato{Validación}{Revisión visual del autor.}
+  \fichaprompt{Estoy viendo que no está siguiendo los estilos de la guía de diseño. Mira si puedes cambiar los gráficos.}
+  \fichaprompt{Los colores de la figura 6.9, ¿no podrían ser similares a los de la figura 6.3?}
+\end{fichaia}
+
+\begin{fichaia}{Formato y maquetación de la memoria}
+  \fichadato{Fecha}{13/12/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP4. Redacción memoria}
+  \fichadato{Objetivo}{Ajustar la colocación de tablas y figuras, destacar con negrita el inicio de algunos párrafos para facilitar la lectura, y reorganizar los anexos, moviendo contenido de la memoria a ellos (como la estructura del repositorio) y dividiéndolos en documentos separados.}
+  \fichadato{Resultado}{Tablas y figuras colocadas, y anexos reorganizados en dos documentos (A y B por un lado y C por otro), con la estructura del repositorio y las órdenes principales en el anexo~A y el \textit{workflow} de GitHub adaptado.}
+  \fichadato{Validación}{Compilación de la memoria y de los anexos, y revisión del resultado por el autor.}
+  \fichaprompt{Pon la tabla justo entre medias de ambos párrafos.}
+  \fichaprompt{Si hay una sección con muchos textos sin más, podemos meter alguna guía con negrita o similar para separar un párrafo\ldots{} no digo que todos los párrafos, pero alguna guía para poder seguir mejor los textos.}
+  \fichaprompt{Incluso podríamos extraer lo que hemos puesto de especificación de estructura del repositorio u órdenes principales.}
+  \fichaprompt{Un solo anexo con: repositorios y gestión del proyecto, y metes lo que te he dicho de la organización del repositorio, y los comandos y tal\ldots}
+  \fichaprompt{Llámalos A, B y C, pero crea 3 PDFs.}
+  \fichaprompt{Acuérdate de cambiar el comando de GitHub que genera los PDF con cada \textit{release}.}
+\end{fichaia}
+
+\begin{fichaia}{Revisión de la memoria}
+  \fichadato{Fecha}{13/12/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP4. Redacción memoria}
+  \fichadato{Objetivo}{Revisar los textos de resultados y discusión, y comprobar de dónde sale cada cifra.}
+  \fichadato{Resultado}{Comentarios sobre los apartados y comprobación de las cifras con los ficheros del repositorio de los modelos.}
+  \fichadato{Validación}{Las cifras se contrastan con las tablas de la memoria y los CSV del repositorio de los modelos, y el autor decide qué cambios se aplican.}
+  \fichaprompt{La discusión de esta parte del MDT02 la veo un poco floja, ¿no crees? Parece que solo pones los resultados.}
+  \fichaprompt{Indica en qué datos o ficheros se basa esta frase de la memoria.}
+\end{fichaia}
+
+\begin{fichaia}{Código de los \textit{notebooks} al paquete del repositorio}
+  \fichadato{Fecha}{28/11/2026 -- 29/11/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP3.6. Interpretación de resultados}
+  \fichadato{Objetivo}{Pasar el código del contraste de hipótesis de los \textit{notebooks} a módulos del paquete, por pasos y sin cambiar los resultados.}
+  \fichadato{Resultado}{Módulo \texttt{hypotheses} con las funciones exportadas de los \textit{notebooks}, que ahora las llaman en lugar de repetir el código.}
+  \fichadato{Validación}{Ejecución de los \textit{notebooks} y de las pruebas, y comprobación de que los resultados no cambian.}
+  \fichaprompt{Extrae a archivos Python los métodos de los \textit{notebooks} que vayamos a usar.}
+  \fichaprompt{Al modificar los \textit{notebooks}, marca como \emph{revisar} cada celda cambiada, para ir revisándolas una a una.}
+  \fichaprompt{Prefiero que vayamos poco a poco. Vamos a empezar con \texttt{hypotheses.py}, pero solo con los métodos exportados de los \textit{notebooks}, y me cambias los \textit{notebooks} donde estaba ese código, sustituyéndolo por funciones, ¿vale?}
+  \fichaprompt{¿No faltan los tests?}
+\end{fichaia}
+
+\begin{fichaia}{Cálculo de la pendiente con el MDT02 (\textit{notebooks} 0.19 a 0.21)}
+  \fichadato{Fecha}{09/12/2026 -- 11/12/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP3.9 (OS2). Variables a partir de cartografía pública}
+  \fichadato{Objetivo}{Seleccionar las hojas del MDT02 que cubren Albacete e implementar el cálculo de la pendiente de cada calle con el MDT02, con la regla definida por el autor a partir de la Orden TMA/851/2021 (secciones~\ref{sec:dis-h7} y~\ref{sec:res-h7}), y construir el \textit{notebook} de la sustitución de la pendiente.}
+  \fichadato{Resultado}{Función que calcula la pendiente de una calle por tramos de 3 a 10~m, y \textit{notebooks} 0.19 a 0.21 del repositorio de los modelos.}
+  \fichadato{Validación}{Comprobación de los resultados en calles concretas, y revisión de los cálculos y de los comentarios del \textit{notebook} por el autor.}
+  \fichaprompt{Ayúdame a crear un gráfico para ver cuántas clases incumplen y qué porcentaje incumplen. Ponlas en orden de incumplimiento y vemos hasta dónde llega.}
+  \fichaprompt{Calcula la caja (\textit{bounds}) que contiene todas las calles de Albacete.}
+  \fichaprompt{Añade una celda, con su descripción inicial, que muestre en una tabla cuáles de las hojas del MDT02 están dentro de Albacete.}
+  \fichaprompt{Crea las tres variantes de la pendiente: la original, la del MDT02 y sin pendiente.}
+  \fichaprompt{Para no tener que esperar tanto, podías meter en la celda 10 un \texttt{if}, de modo que si los resultados ya están creados no los crees de nuevo.}
+\end{fichaia}
+
+\begin{fichaia}{Funciones de métricas, importancia de las variables y ruido}
+  \fichadato{Fecha}{29/11/2026 -- 08/12/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP3.6. Interpretación de resultados}
+  \fichadato{Objetivo}{Escribir las funciones del cálculo de la pérdida de F1, de la importancia de las variables (SHAP) y del ruido en el test, con instrucciones concretas del autor sobre la métrica, la legibilidad del código y la documentación de las librerías usadas.}
+  \fichadato{Resultado}{Funciones del paquete \texttt{urban\_accessibility\_ml} con su documentación y enlaces a las librerías, y sus pruebas unitarias.}
+  \fichadato{Validación}{Ejecución de las pruebas y revisión del código por el autor.}
+  \fichaprompt{Reduce la descripción de \texttt{f1\_loss} y haz el método más legible, por ejemplo con un submétodo.}
+  \fichaprompt{Incluye en \texttt{shap\_values.py} un enlace a la documentación de la librería SHAP.}
+  \fichaprompt{Incluye un enlace a la documentación del ruido de \texttt{rng.normal}.}
+\end{fichaia}
+
+\begin{fichaia}{Funciones concretas dentro de los \textit{notebooks}}
+  \fichadato{Fecha}{09/12/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP3.9 (OS2). Variables a partir de cartografía pública}
+  \fichadato{Objetivo}{Pedir funciones concretas para los \textit{notebooks} del cálculo de la pendiente, con el comportamiento definido por el autor, para no repetir código.}
+  \fichadato{Resultado}{Funciones para calcular la pendiente de una calle por tramos y para pintar la pendiente cada $X$ metros.}
+  \fichadato{Validación}{Comprobación de los resultados en calles concretas y revisión del código por el autor.}
+  \fichaprompt{Quiero crear una función que, dada una calle, calcule las pendientes cada metro, y una vez calculadas, establezca los tramos de cada 3 metros, cada 6 metros, los que dice la ley.}
+  \fichaprompt{Me gustaría extraer a una función pintar la pendiente cada $X$ metros, es decir, mostrar varios gráficos que pinten la pendiente cada 3, cada 6, cada 9\ldots{}}
+  \fichaprompt{Podemos no repetir el código: medimos cada 3 metros, medimos cada uno\ldots{} se puede crear una función antes.}
+  \fichaprompt{Utiliza una de las funciones que hemos usado antes para pintar la gráfica de los tramos que no cumplen, y que también muestre los que cumplen.}
+\end{fichaia}
+
+\begin{fichaia}{Celdas concretas de los \textit{notebooks}}
+  \fichadato{Fecha}{01/12/2026 -- 09/12/2026}
+  \fichadato{Herramienta}{Claude Code (Anthropic)~\parencite{claude}}
+  \fichadato{Fase}{WP3.6. Interpretación de resultados y WP3.9 (OS2). Variables a partir de cartografía pública}
+  \fichadato{Objetivo}{Pedir el código de celdas concretas de los \textit{notebooks}, no del \textit{notebook} entero, indicando qué debía calcular o mostrar cada una.}
+  \fichadato{Resultado}{Celdas de código de los \textit{notebooks} 0.17, 0.18 y 0.19 del repositorio de los modelos.}
+  \fichadato{Validación}{Ejecución de las celdas y revisión de su resultado por el autor, que ajusta el código y el texto de cada una.}
+  \fichaprompt{Añade unas celdas debajo, solo como comprobación, para ver qué cambiaría si las dimensiones del conjunto combinado tuvieran un criterio menos estricto. Nos quedamos con el criterio inicial.}
+  \fichaprompt{Añade también \texttt{np.clip} en el cálculo del ruido, en la celda siguiente.}
+  \fichaprompt{Muestra un mapa con los datos que tenemos de Albacete y, en una tabla, las calles que faltan.}
+  \fichaprompt{Haz el cálculo por partes: 1) tomar un punto cada 2 metros, 2) leer la cota de cada punto, 3) calcular la pendiente entre cada dos puntos seguidos y 4) mostrar la pendiente total de la calle.}
 \end{fichaia}
