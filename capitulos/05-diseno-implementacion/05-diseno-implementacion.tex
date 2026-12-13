@@ -683,7 +683,7 @@ La pendiente se calcula a partir de la \gls{orden-tma-851-2021}~\parencite{mitma
   \item \textbf{Artículo 14.2.b} (rampas): «La longitud máxima en proyección horizontal será de 9,00 m.»
   \item \textbf{Artículo 14.2.c} (rampas): la pendiente longitudinal máxima es del 10\,\% para tramos de hasta 3,00 m y del 8\,\% para tramos de hasta 9,00 m, medidos en proyección horizontal.
 \end{itemize}
-El artículo 5.2.f fija además la pendiente transversal máxima en el 2\,\%, pero no se puede realizar el cálculo con el MDT02 (subsección~\ref{subsec:res-contraste-h7}).
+El artículo 5.2.f fija además la pendiente transversal máxima en el 2\,\%, pero no se puede realizar el cálculo con el MDT02 (subsección~\ref{subsec:cartografia-conclusiones}).
 \\
 
 El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel del mar. Con ella se calcula la pendiente de cada tramo, tomando un punto cada metro a lo largo de la calle. La calle se divide en trozos de 3 a 10~m, y en cada trozo la pendiente no puede pasar del límite que marca la normativa. Como una rampa no mide más de 9~m (artículo 14.2.b), para los trozos de hasta 9~m se usan los límites de las rampas, y para los de 10~m o más, el del itinerario:
@@ -694,7 +694,7 @@ El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel 
 \end{itemize}
 
 \medskip
-Un tramo no cumple si algún segmento pasa del límite que le toca, según el número de metros del segmento. La Orden no especifica de manera clara si la pendiente hay que mirarla por trozos o en la calle completa, por lo que en la variante «MDT02 total» (subsección~\ref{subsec:dis-h7-variantes}) se calcula también en la calle completa. Se han realizado los cálculos en el \textit{notebook} 0.19.
+Un tramo no cumple si algún segmento pasa del límite que le toca, según el número de metros del segmento. La Orden no especifica de manera clara si la pendiente hay que mirarla por trozos o en la calle completa, por lo que en la variante «MDT02 total» (subsección~\ref{subsec:dis-h7-variantes}) se calcula también en la calle completa. Se han realizado los cálculos en el \textit{notebook} 0.19. La comparación con la pendiente original está en el 0.20, la sustitución de la pendiente en el 0.21 y la pendiente de la calle entera en el 0.22.
 \\
 
 Con ese resultado se obtiene el valor de la pendiente. Al tramo que cumple se le da 1,0 y al que no cumple se le da 0,1. Por tanto, la pendiente del MDT02 solo tiene 2 valores, mientras que la original tiene 3 (0,1, 0,5 y 1,0).

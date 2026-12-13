@@ -814,6 +814,9 @@ Se refuta si los valores reales no confirman la estimación o el rendimiento es 
 Se contrasta solo con la pendiente y en Albacete (sección~\ref{sec:dis-h7}). Se sustituye la pendiente de los datos originales, que aquí se llama pendiente original, por la calculada con el MDT02, y se vuelven a entrenar los modelos. Como rendimiento claramente inferior se fijó que la F1 macro con el MDT02 baje del 80\,\% de la que se obtiene con la pendiente original.
 \\
 
+La pendiente longitudinal se ha podido calcular con el MDT02 en 904 de los 916 tramos de Albacete (98,7\,\%), que son los que tienen geometría. Es coherente con la viabilidad del 80\,\% que estima la tabla~\ref{tab:viabilidad}. Esta comparación es descriptiva, porque no se fijó un umbral para la mitad del enunciado de H7 que habla de «confirmar la estimación».
+\\
+
 Antes de comparar la F1 macro, la tabla~\ref{tab:res-h7-matriz} muestra cuántos tramos de Albacete tienen cada combinación de puntuación de pendiente en los datos originales (0,1, 0,5 y 1,0) y en el MDT02 (0,1 y 1,0), con el porcentaje que supone sobre el total de cada fila.
 \\
 
@@ -916,7 +919,13 @@ Por ello se marca H7 como \veredicto{refutada}, porque al añadir la pendiente d
 Esto no quiere decir que el MDT02 no sirva para obtener la pendiente longitudinal. Solo indica que esta extracción no ha permitido sustituir la puntuación de la pendiente del conjunto de datos de Albacete.
 \\
 
-La causa puede ser que no se calcula la pendiente transversal, o que se desconoce el algoritmo del equipo técnico. Además, solo se ha contrastado la pendiente y en una ciudad (sección~\ref{sec:res-limitaciones}).
+La causa puede ser que no se calcula la pendiente transversal, o que se desconoce el algoritmo del equipo técnico.
+\\
+
+También puede influir la precisión del MDT02. El IGN indica para la segunda cobertura un error vertical (RMSE Z) de como máximo 25 cm en el modelo de malla de 2 m, y de 20 cm en la nube de puntos de la que se obtiene~\parencite{pnoa_lidar_especificaciones}. En trozos de 3 m, un error de esa magnitud puede cambiar mucho la pendiente.
+\\
+
+Además, solo se ha contrastado la pendiente y en una ciudad (sección~\ref{sec:res-limitaciones}).
 \\
 
 \Needspace{12\baselineskip}
@@ -930,7 +939,7 @@ La causa puede ser que no se calcula la pendiente transversal, o que se desconoc
 \section{Resumen del contraste de las hipótesis}
 \label{sec:res-resumen}
 
-La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), así que una hipótesis queda no refutada si todos sus casos lo son, refutada si todos se refutan y depende del modelo en el resto. H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}), y H7 se marca como refutada con un criterio añadido tras ver los resultados (subsección~\ref{subsec:res-contraste-h7}).
+La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), así que una hipótesis queda no refutada si todos sus casos lo son, refutada si todos se refutan y depende del modelo en el resto. H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}). H7 no se refuta con el criterio fijado, pero se marca como refutada con un criterio añadido tras ver los resultados (subsección~\ref{subsec:res-contraste-h7}).
 \\
 
 Solo 1 de los casos de H1, H2 y H5 se refuta en los 4 modelos, y el resto no se refuta o depende del modelo. En H4 se refutan 2 de los 8 casos y los otros 6 dependen del modelo.
@@ -981,7 +990,7 @@ La regresión logística es el modelo con más casos por debajo del 80\,\% en H1
   \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
   \filagrupo{4}{H7 · Las variables cartográficas públicas sustituyen a las medidas \textit{in situ} (secundaria)}
   \noalign{\penalty10000}
-  La F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la original, o, añadida al conjunto cartográfico y aéreo, empeora la F1 macro. & \veredicto{refutada} & Ningún caso baja del 80\,\%. Con el cartográfico y aéreo, añadir el MDT02 empeora 15 de 16 casos. Solo con la pendiente y en Albacete. & \ref{sec:res-h7} \\
+  La F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la original. & \veredicto{refutada}\newline (criterio posterior) & Con el criterio fijado, ningún caso baja del 80\,\%. Con el criterio posterior, añadir el MDT02 al conjunto cartográfico y aéreo empeora 15 de 16 casos. Solo con la pendiente y en Albacete. & \ref{sec:res-h7} \\
 \end{longtable}
 \fuentelong{Elaboración propia.}
 \endgroup
