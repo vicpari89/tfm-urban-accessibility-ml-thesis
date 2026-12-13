@@ -664,6 +664,74 @@ Con cada nivel se calcula la pérdida relativa de la F1 macro frente al mismo co
 Este análisis se hace con el umbral de viabilidad del 50\,\%. Con ese umbral el conjunto combinado coincide con el de calle. Los resultados se presentan en la sección~\ref{sec:res-ruido}.
 \\
 
+\section{Sustitución de la pendiente por la del MDT02 (H7)}
+\label{sec:dis-h7}
+
+En este apartado se explica cómo se comprueba la hipótesis H7, que plantea si las variables obtenidas de cartografía pública pueden sustituir a las medidas \textit{in situ}. Para ello, se centra en la \textbf{pendiente}, que se calcula con el modelo digital del terreno (MDT02).
+\\
+
+\subsection{Datos y alcance}
+\label{subsec:dis-h7-datos}
+
+Se ha elegido la ciudad de Albacete, porque tiene más tramos con geometría (904 de 916). Hasta el momento no se ha hecho con Algeciras por falta de tiempo.
+\\
+
+La pendiente se calcula a partir de la \gls{orden-tma-851-2021}~\parencite{mitma_orden_tma851_2021}, que contiene los siguientes artículos:
+\begin{itemize}
+  \item \textbf{Artículo 5.2.g} (itinerario peatonal accesible): «La pendiente longitudinal máxima será del 6\,\%.»
+  \item \textbf{Artículo 14.1} (rampas): se consideran rampas vinculadas a un itinerario peatonal accesible los planos inclinados con pendiente superior al 6\,\%.
+  \item \textbf{Artículo 14.2.b} (rampas): «La longitud máxima en proyección horizontal será de 9,00 m.»
+  \item \textbf{Artículo 14.2.c} (rampas): la pendiente longitudinal máxima es del 10\,\% para tramos de hasta 3,00 m y del 8\,\% para tramos de hasta 9,00 m, medidos en proyección horizontal.
+\end{itemize}
+El artículo 5.2.f fija además la pendiente transversal máxima en el 2\,\%, pero no se puede realizar el cálculo con el MDT02 (subsección~\ref{subsec:res-contraste-h7}).
+\\
+
+El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel del mar. Con ella se calcula la pendiente de cada tramo, tomando un punto cada metro a lo largo de la calle. La calle se divide en trozos de 3 a 10 metros, y en cada trozo la pendiente no puede pasar del límite que marca la normativa. Como una rampa no mide más de 9 metros (artículo 14.2.b), para los trozos de hasta 9 metros se usan los límites de las rampas, y para los de 10 metros o más, el del itinerario:
+\begin{itemize}
+  \item 3 metros: 10\,\% (artículo 14.2.c).
+  \item De 4 a 9 metros: 8\,\% (artículo 14.2.c).
+  \item 10 metros o más: 6\,\% (artículo 5.2.g).
+\end{itemize}
+
+\medskip
+Un tramo no cumple si algún segmento pasa del límite que le toca, según el número de metros del segmento. La Orden no especifica de manera clara si la pendiente hay que mirarla por trozos o en la calle completa, por lo que en la variante «MDT02 total» (subsección~\ref{subsec:dis-h7-variantes}) se calcula también en la calle completa. Se han realizado los cálculos en el \textit{notebook} 0.19.
+\\
+
+Con ese resultado se obtiene el valor de la pendiente. Al tramo que cumple se le da 1,0 y al que no cumple se le da 0,1. Por tanto, la pendiente del MDT02 solo tiene dos valores, mientras que la del inventario tiene tres (0,1, 0,5 y 1,0).
+\\
+
+\subsection{Variantes de pendiente}
+\label{subsec:dis-h7-variantes}
+
+En el conjunto de datos, la pendiente aparece en cuatro puntuaciones (global, funcional, sensorial y cognitiva) que comparten el mismo valor. Para cada variante se cambian las cuatro a la vez y el resto de variables se deja igual. Se comparan las siguientes variantes:
+\begin{itemize}
+  \item \textbf{Inventario:} la pendiente original, que es el punto de partida.
+  \item \textbf{MDT02:} la pendiente que cumple o no cumple la normativa, calculada con el MDT02.
+  \item \textbf{Sin pendiente:} el valor 1,0 en todos los tramos, para ver cuánto pesa la variable.
+  \item \textbf{MDT02 total:} la pendiente de la calle entera, que es su desnivel entre su longitud, en porcentaje. Se invierte y se transforma entre 0 y 1.
+\end{itemize}
+
+Cada variante se entrena con los 4 modelos, para los 4 perfiles y con los mismos 5 pliegues de la validación cruzada.
+\\
+
+\subsection{Conjuntos de variables y criterio de refutación}
+\label{subsec:dis-h7-criterio}
+
+Cada variante se mide con dos conjuntos de variables (subsección~\ref{subsec:dis-conjuntos-variables}).
+\begin{itemize}
+  \item \textbf{Completo:} contiene todas las dimensiones, incluida la pendiente, que se cambia según la variante.
+  \item \textbf{Cartográfico y aéreo:} con el umbral del 50\,\% solo contiene los cruces y el mobiliario, y no incluye la pendiente. Por eso se le añade la pendiente del inventario o la del MDT02, y se compara el resultado con cada una.
+\end{itemize}
+
+El criterio de refutación es el fijado en la subsección~\ref{subsec:dis-matriz-experimentos}. H7 se refuta en un caso si la F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la que tiene con la del inventario, con el mismo modelo y el mismo perfil. Los resultados se presentan en la sección~\ref{sec:res-h7}.
+\\
+
+\sintesisdecision{
+  \item \sintesisclave{Alcance} solo la pendiente, calculada con el MDT02 en Albacete (904 de 916 tramos con geometría).
+  \item \sintesisclave{Normativa} Orden TMA/851/2021, con trozos de 3 a 10 metros y límites del 10\,\% (3 m), 8\,\% (de 4 a 9 m) y 6\,\% (10 m o más). El tramo cumple si ningún trozo pasa su límite, y se le da 1,0 (cumple) o 0,1 (no cumple).
+  \item \sintesisclave{Variantes} inventario, MDT02 (cumple o no la normativa por segmentos), sin pendiente y MDT02 total (desnivel de la calle entera entre su longitud), con los 4 modelos, los 4 perfiles y los 5 pliegues de la validación cruzada.
+  \item \sintesisclave{Refutación} la F1 macro con el MDT02 es inferior al 80\,\% de la del inventario, en 16 casos (4 modelos por 4 perfiles), con el conjunto completo y con el cartográfico y aéreo.}
+
 \section{Implementación y reproducibilidad}
 \label{sec:dis-implementacion}
 
@@ -696,17 +764,24 @@ urban_accessibility_ml/
                            @\descarbol{de los resultados}@
 |   |-- experiments_run.py @\descarbol{Ejecución de la matriz con make experiments}@
 |   |-- sensitivity_run.py @\descarbol{Matriz para cada umbral de viabilidad}@
+|   |-- noise*.py          @\descarbol{Ruido en el test y resumen de sus resultados}@
 |   `-- evaluate.py        @\descarbol{Métricas utilizadas}@
+|-- hypotheses/            @\descarbol{Criterio del 80 \% y estado de las hipótesis}@
+|-- explain/               @\descarbol{Importancia de las variables (Gini,}@
+                           @\descarbol{permutación y SHAP)}@
+|-- slope/                 @\descarbol{Pendiente de cada calle con el MDT02}@
 `-- plotting/              @\descarbol{Estilos y código de los gráficos}@
 data/                      @\descarbol{Ficheros de datos, sin versionar (raw/, interim/ y}@
                            @\descarbol{processed/)}@
 docs/                      @\descarbol{Documentación del proyecto}@
-notebooks/                 @\descarbol{Del análisis exploratorio a la matriz de}@
-                           @\descarbol{experimentos}@
+notebooks/                 @\descarbol{Del análisis exploratorio al contraste de las}@
+                           @\descarbol{hipótesis}@
 tests/                     @\descarbol{Misma estructura que el código}@
-                           @\descarbol{(data, preprocessing, modeling)}@
+                           @\descarbol{(data, explain, hypotheses, modeling,}@
+                           @\descarbol{plotting, preprocessing y slope)}@
 reports/                   @\descarbol{Resultados y gráficos}@
-scripts/                   @\descarbol{Descarga de datos desde Zenodo}@
+scripts/                   @\descarbol{Descarga de datos desde Zenodo y construcción}@
+                           @\descarbol{de la documentación}@
 \end{lstlisting}
 \caption{Estructura del repositorio.}\label{fig:estructura-repositorio}
 \fuente{Elaboración propia.}
