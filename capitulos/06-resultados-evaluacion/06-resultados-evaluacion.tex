@@ -111,10 +111,10 @@ La tabla~\ref{tab:res-casos-debajo} muestra, para cada hipótesis y modelo, en c
   \fuente{Elaboración propia.}
 \end{table}
 
-Los modelos de árboles tienen pocos casos que estén por debajo del 80\,\%, como máximo 3 de 12 en cualquiera de los modelos y matrices (ajustada o por defecto), sobre todo en las hipótesis H2 y H5. Los resultados son similares en ajustada y por defecto (subsección~\ref{subsec:dis-robustez-ajuste}).
+\textbf{Árboles.} Los modelos de árboles tienen pocos casos que estén por debajo del 80\,\%, como máximo 3 de 12 en cualquiera de los modelos y matrices (ajustada o por defecto), sobre todo en las hipótesis H2 y H5. Los resultados son similares en ajustada y por defecto (subsección~\ref{subsec:dis-robustez-ajuste}).
 \\
 
-Sin embargo, en la regresión logística el ajuste cambia de forma notable los casos por debajo. En H1 pasa de 4 casos con los hiperparámetros por defecto a 9 con el ajuste, y en H2 y H5 de ninguno a 3.
+\textbf{Regresión logística.} Sin embargo, en la regresión logística el ajuste cambia de forma notable los casos por debajo. En H1 pasa de 4 casos con los hiperparámetros por defecto a 9 con el ajuste, y en H2 y H5 de ninguno a 3.
 \\
 
 La figura~\ref{fig:res-porcentaje-completo} muestra la F1 macro media de cada subconjunto como porcentaje respecto a la del conjunto completo, con una barra para cada matriz de hiperparámetros y un gráfico por modelo. La línea discontinua marca el 80\,\% respecto del completo, que es solo orientativa porque el criterio de refutación se aplica caso por caso.
@@ -319,7 +319,7 @@ Se refuta si las variables más importantes coinciden en todos los perfiles.
 \subsection{Cómo se contrasta}
 \label{subsec:res-h6-contraste}
 
-Se ha decidido utilizar el modelo \textit{random forest} para el contraste de esta hipótesis porque con él se pueden calcular las 3 medidas de importancia de la subsección~\ref{subsec:ml-importancia}, incluido el índice de Gini. El modelo se ha fijado antes de ver los resultados y no se ha elegido por su rendimiento en el test.
+\textbf{Modelo.} Se ha decidido utilizar el modelo \textit{random forest} para el contraste de esta hipótesis porque con él se pueden calcular las 3 medidas de importancia de la subsección~\ref{subsec:ml-importancia}, incluido el índice de Gini. El modelo se ha fijado antes de ver los resultados y no se ha elegido por su rendimiento en el test.
 \\
 
 Se han utilizado los hiperparámetros ajustados (sección~\ref{sec:dis-hiperparametrizacion}), el conjunto completo (subsección~\ref{subsec:dis-conjuntos-variables}) y la partición mezclada de 5 pliegues (subsección~\ref{subsec:dis-division}).
@@ -336,19 +336,19 @@ La importancia se mide con 3 medidas, y cada una se promedia en los 5 pliegues:
 \end{itemize}
 \bigskip
 
-Se comparan los perfiles funcional, sensorial y cognitiva. El perfil global solo es de referencia.
+\textbf{Perfiles.} Se comparan los perfiles funcional, sensorial y cognitiva. El perfil global solo es de referencia.
 \\
 
 En cada perfil, el modelo usa 7 variables de entrada, que son las puntuaciones de las 7 dimensiones (subsección~\ref{subsec:dis-variables}). La importancia de cada variable da un \textit{ranking} de las 7 dimensiones, y esos rankings son los que se comparan entre perfiles.
 \\
 
-Las 3 dimensiones más importantes de un perfil (o \textit{top}) son las 3 primeras de su ranking. Se comparan los perfiles por pares, y en cada par se cuentan las dimensiones que están entre las 3 primeras de ambos perfiles.
+\textbf{Top.} Las 3 dimensiones más importantes de un perfil (o \textit{top}) son las 3 primeras de su ranking. Se comparan los perfiles por pares, y en cada par se cuentan las dimensiones que están entre las 3 primeras de ambos perfiles.
 \\
 
-Además, se calcula la correlación de Spearman (subsección~\ref{subsec:dis-correlaciones}) entre los rankings completos de cada par de perfiles, como apoyo descriptivo.
+\textbf{Correlación.} Además, se calcula la correlación de Spearman (subsección~\ref{subsec:dis-correlaciones}) entre los rankings completos de cada par de perfiles, como apoyo descriptivo.
 \\
 
-También como apoyo descriptivo, se mide la estabilidad entre pliegues. En cada perfil y medida se toman las 3 primeras dimensiones de cada pliegue y se cuentan las que tienen en común cada 2 pliegues. Con 5 pliegues hay 10 pares (1-2, 1-3, 1-4, 1-5, 2-3, 2-4, 2-5, 3-4, 3-5 y 4-5).
+\textbf{Estabilidad.} También como apoyo descriptivo, se mide la estabilidad entre pliegues. En cada perfil y medida se toman las 3 primeras dimensiones de cada pliegue y se cuentan las que tienen en común cada 2 pliegues. Con 5 pliegues hay 10 pares (1-2, 1-3, 1-4, 1-5, 2-3, 2-4, 2-5, 3-4, 3-5 y 4-5).
 \\
 
 \begin{recuadro}[definicion]{Estados de H6}
@@ -452,19 +452,19 @@ Estos resultados son coherentes con que las dimensiones más importantes coincid
 \subsection{Comparación con la importancia esperada}
 \label{subsec:res-h6-esperada}
 
-Como se vio en el capítulo~\ref{cap:normativa}, cada dimensión se compone de requisitos, que son sus características concretas (por ejemplo, en la iluminación, los niveles de iluminación y la uniformidad luminosa). La tabla~\ref{tab:peso-requisitos} muestra la importancia esperada de cada requisito en cada perfil de diversidad funcional.
+\textbf{Requisitos.} Como se vio en el capítulo~\ref{cap:normativa}, cada dimensión se compone de requisitos, que son sus características concretas (por ejemplo, en la iluminación, los niveles de iluminación y la uniformidad luminosa). La tabla~\ref{tab:peso-requisitos} muestra la importancia esperada de cada requisito en cada perfil de diversidad funcional.
 \\
 
-Para compararla con los perfiles de H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, y el sensorial agrupa las de visual e hipoacusia. Por último, el perfil cognitiva usa su propia columna.
+\textbf{Agrupación.} Para compararla con los perfiles de H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, y el sensorial agrupa las de visual e hipoacusia. Por último, el perfil cognitiva usa su propia columna.
 \\
 
 Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas las columnas originales que agrupa (por ejemplo, funcional sería «sí» solo si silla de ruedas y movilidad reducida tuvieran un «sí»). Este es el criterio principal y se ha fijado de antemano.
 \\
 
-Por otro lado, se define que una dimensión tiene un peso esperado alto si más de la mitad de sus requisitos son «sí».
+\textbf{Peso esperado.} Por otro lado, se define que una dimensión tiene un peso esperado alto si más de la mitad de sus requisitos son «sí».
 \\
 
-Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitiva. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el perfil cognitiva (tabla~\ref{tab:res-h6-esperada}).
+\textbf{Resultado.} Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitiva. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el perfil cognitiva (tabla~\ref{tab:res-h6-esperada}).
 \\
 
 \begin{table}[htbp]
@@ -485,7 +485,7 @@ Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y 
   \fuente{Elaboración propia.}
 \end{table}
 
-A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el perfil cognitiva. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el perfil cognitiva.
+\textbf{Comprobación.} A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el perfil cognitiva. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el perfil cognitiva.
 \\
 
 La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revisado una persona especialista en accesibilidad (subsección~\ref{subsec:peso-esperado}).
