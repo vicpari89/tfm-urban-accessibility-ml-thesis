@@ -748,68 +748,14 @@ Se ha utilizado la plantilla Cookiecutter Data Science, versión 2 \parencite{dr
 El entorno se gestiona con uv y el fichero \texttt{pyproject.toml}, el formato y el estilo se comprueban con ruff, las pruebas se escriben con pytest y la documentación se genera con mkdocs.
 \\
 
-La estructura del repositorio se muestra en la figura~\ref{fig:estructura-repositorio}. Las carpetas de datos y los \textit{notebooks} de limpieza ya se han descrito en la subsección~\ref{subsec:arq-limpieza-transformacion}, por lo que no se repiten aquí. No debe confundirse la carpeta \texttt{data/} de la raíz, que contiene los ficheros de datos (sin versionar), con \texttt{urban\_accessibility\_ml/data/}, que contiene el código del flujo de datos.
+La estructura completa del repositorio está en la figura~A.1 del anexo~A, que se entrega por separado. Las carpetas de datos y los \textit{notebooks} de limpieza ya se han descrito en la subsección~\ref{subsec:arq-limpieza-transformacion}, por lo que no se repiten aquí. No debe confundirse la carpeta \texttt{data/} de la raíz, que contiene los ficheros de datos (sin versionar), con \texttt{urban\_accessibility\_ml/data/}, que contiene el código del flujo de datos.
 \\
 
-\begin{figure}[H]
-\begin{lstlisting}[style=tfmarbol]
-urban_accessibility_ml/
-|-- config.py              @\descarbol{Constantes: seed, dimensiones, perfiles y umbrales}@
-|-- data/                  @\descarbol{Flujo de los datos (ingesta, limpieza y}@
-                           @\descarbol{unificación)}@
-|-- preprocessing/
-|   |-- features.py        @\descarbol{Conjuntos de variables}@
-|   `-- split.py           @\descarbol{Particiones de entrenamiento y test}@
-|-- modeling/
-|   |-- models/            @\descarbol{Un módulo por modelo (dummy, regresión logística,}@
-                           @\descarbol{random forest, XGBoost con y sin pesos y LightGBM),}@
-                           @\descarbol{con las funciones que los construyen}@
-|   |-- tuning/            @\descarbol{Ajuste de hiperparámetros (búsqueda,}@
-                           @\descarbol{ejecución, resultados y variantes)}@
-|   |-- train.py           @\descarbol{Entrenamiento y predicción de un experimento}@
-|   |-- experiments.py     @\descarbol{Ejecución de todos los experimentos y guardado}@
-                           @\descarbol{de los resultados}@
-|   |-- experiments_run.py @\descarbol{Ejecución de la matriz con make experiments}@
-|   |-- sensitivity_run.py @\descarbol{Matriz para cada umbral de viabilidad}@
-|   |-- noise*.py          @\descarbol{Ruido en el test y resumen de sus resultados}@
-|   `-- evaluate.py        @\descarbol{Métricas utilizadas}@
-|-- hypotheses/            @\descarbol{Criterio del 80 \% y estado de las hipótesis}@
-|-- explain/               @\descarbol{Importancia de las variables (Gini,}@
-                           @\descarbol{permutación y SHAP)}@
-|-- slope/                 @\descarbol{Pendiente de cada calle con el MDT02}@
-`-- plotting/              @\descarbol{Estilos y código de los gráficos}@
-data/                      @\descarbol{Ficheros de datos, sin versionar (raw/, interim/ y}@
-                           @\descarbol{processed/)}@
-docs/                      @\descarbol{Documentación del proyecto}@
-notebooks/                 @\descarbol{Del análisis exploratorio al contraste de las}@
-                           @\descarbol{hipótesis}@
-tests/                     @\descarbol{Misma estructura que el código}@
-                           @\descarbol{(data, explain, hypotheses, modeling,}@
-                           @\descarbol{plotting, preprocessing y slope)}@
-reports/                   @\descarbol{Resultados y gráficos}@
-scripts/                   @\descarbol{Descarga de datos desde Zenodo y construcción}@
-                           @\descarbol{de la documentación}@
-\end{lstlisting}
-\caption{Estructura del repositorio.}\label{fig:estructura-repositorio}
-\fuente{Elaboración propia.}
-\end{figure}
 
 Para que los resultados se puedan reproducir, se usa una \textit{seed} fija (42) tanto en la división de los datos como en los modelos. Además, el código de datos, preprocesado y modelado tiene pruebas unitarias.
 \\
 
-Las órdenes principales se lanzan con \texttt{make}:
-
-\begin{itemize}
-  \item \texttt{make data}: construye el conjunto unificado.
-  \item \texttt{make unified}: construye el mismo conjunto, pero ejecutando los \textit{notebooks} 0.01 a 0.06 en orden, sobre copias temporales para no modificar los del repositorio.
-  \item \texttt{make tune}: ajusta los hiperparámetros en las 17 particiones y los conjuntos de variables, y también los de la sensibilidad.
-  \item \texttt{make tune-variants}: repite el ajuste de los tres modelos de árboles con otra \textit{seed} y con 100 candidatas, y ejecuta con cada variante la matriz y la sensibilidad (tarda varias horas).
-  \item \texttt{make experiments}: ejecuta la matriz de experimentos con los hiperparámetros por defecto y con los ajustados.
-  \item \texttt{make sensitivity}: ejecuta la matriz con los conjuntos de cada umbral de viabilidad.
-  \item \texttt{make test}: ejecuta las pruebas.
-  \item \texttt{make lint}: comprueba el formato y el estilo.
-  \item \texttt{make docs}: construye la documentación.
-\end{itemize}
+Las órdenes principales se lanzan con \texttt{make}. Las más importantes son \texttt{make data}, que construye el conjunto unificado, \texttt{make experiments}, que ejecuta la matriz de experimentos, y \texttt{make test}, que ejecuta las pruebas. La lista completa está en el anexo~A, que se entrega por separado.
 
 Los datos originales están alojados en Zenodo y se descargan con el \textit{script} \texttt{scripts/\allowbreak download\_\allowbreak raw.py}. Por último, los \textit{notebooks} están pensados para ejecutarse en orden, y se publican como una página web con GitHub Pages mediante el flujo \texttt{docs.yml}.
 \\
