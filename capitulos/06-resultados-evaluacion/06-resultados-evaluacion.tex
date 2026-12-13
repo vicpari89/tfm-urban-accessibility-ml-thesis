@@ -3,7 +3,7 @@
 En este capítulo se presentan los resultados de la matriz de experimentos (subsección~\ref{subsec:dis-matriz-experimentos}) y el contraste de las hipótesis (tabla~\ref{tab:hipotesis}).
 \\
 
-Primero se contrastan H1, H2 y H5 (sección~\ref{sec:res-conjuntos-hipotesis}), H4 (sección~\ref{sec:res-transferencia-h4}) y H6 (sección~\ref{sec:res-importancia}). Después se analiza la sensibilidad al umbral de viabilidad y H3 (sección~\ref{sec:res-sensibilidad-umbral}) y a los errores de extracción (sección~\ref{sec:res-ruido}).
+Primero se contrastan H1, H2 y H5 (sección~\ref{sec:res-conjuntos-hipotesis}), H4 (sección~\ref{sec:res-transferencia-h4}) y H6 (sección~\ref{sec:res-importancia}). Después se analiza la sensibilidad al umbral de viabilidad y H3 (sección~\ref{sec:res-sensibilidad-umbral}) y a los errores de extracción (sección~\ref{sec:res-ruido}). Por último, se contrasta H7 con la pendiente del MDT02 (sección~\ref{sec:res-h7}).
 \\
 
 \section{Conjuntos de variables y contraste de H1, H2 y H5}
@@ -799,10 +799,138 @@ Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos co
   \item \sintesisclave{Límite} Los niveles de ruido (0,001, 0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
 }
 
+\section{Contraste de H7 con la pendiente del MDT02}
+\label{sec:res-h7}
+
+En esta sección se contrasta la hipótesis H7 (tabla~\ref{tab:hipotesis}), que se recuerda a continuación.
+\\
+
+\begin{recuadro}[hipotesis]{H7}
+\textbf{H7}: las variables obtenidas de fuentes cartográficas públicas son viables para sustituir a las medidas \textit{in situ} sin una pérdida significativa de rendimiento.
+
+Se refuta si los valores reales no confirman la estimación o el rendimiento es claramente inferior.
+\end{recuadro}
+
+Se contrasta solo con la pendiente y en Albacete (sección~\ref{sec:dis-h7}). Se sustituye la pendiente de los datos originales, que aquí se llama pendiente original, por la calculada con el MDT02, y se vuelven a entrenar los modelos. Como rendimiento claramente inferior se fijó que la F1 macro con el MDT02 baje del 80\,\% de la que se obtiene con la pendiente original.
+\\
+
+Antes de comparar la F1 macro, la tabla~\ref{tab:res-h7-matriz} muestra cuántos tramos de Albacete tienen cada combinación de puntuación de pendiente en los datos originales (0,1, 0,5 y 1,0) y en el MDT02 (0,1 y 1,0), con el porcentaje que supone sobre el total de cada fila.
+\\
+
+La pendiente del MDT02 da 0,1 a 156 de los 904 tramos, y la original solo a 3. De los 684 tramos con 1,0 en la original, 97 (el 14\,\%) pasan a 0,1 con el MDT02. De los 217 con 0,5, que el MDT02 no puede reproducir porque solo tiene dos valores, 160 pasan a 1,0 y 57 a 0,1.
+\\
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tramos de Albacete por puntuación de pendiente original y del MDT02.}
+  \label{tab:res-h7-matriz}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth}}
+    \toprule
+    \cabeceratabla Pendiente original & MDT02 = 0,1 & MDT02 = 1,0 & Total \\
+    \midrule
+    0,1 & 2 (67\,\%) & 1 (33\,\%) & 3 \\
+    0,5 & 57 (26\,\%) & 160 (74\,\%) & 217 \\
+    1,0 & 97 (14\,\%) & 587 (86\,\%) & 684 \\
+    \midrule
+    Total & 156 (17\,\%) & 748 (83\,\%) & 904 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+La figura~\ref{fig:res-h7-variantes} muestra la F1 macro de cada variante de la pendiente con los dos conjuntos de variables, para cada modelo y como media de los 4 perfiles. En cada grupo hay una barra por modelo. La regresión logística es la que tiene la F1 más baja en todas las variantes, entre 0,692 y 0,849, mientras que los modelos de árboles están siempre entre 0,930 y 0,991 y cambian poco de una variante a otra.
+\\
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{capitulos/06-resultados-evaluacion/figuras/h7_f1_por_variante.png}
+  \caption{F1 macro de cada variante de la pendiente.}
+  \label{fig:res-h7-variantes}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\subsection{Conjunto completo}
+\label{subsec:res-h7-completo}
+
+Con el conjunto completo se sustituye la pendiente original por la del MDT02, y la F1 macro baja de 0,954 a 0,940, lo que supone un cociente de 0,986. Si se calcula para cada perfil con la F1 macro de los 4 modelos, el cociente va de 0,977 en el cognitivo a 0,995 en el funcional.
+\\
+
+Ninguno de los 16 casos, que son cada modelo con cada perfil, baja del 80\,\%. Los más bajos son los de la regresión logística de los perfiles cognitivo y sensorial, con 0,931 y 0,930, mientras que los modelos de árboles apenas cambian.
+\\
+
+Sin ninguna pendiente el resultado es casi el mismo que con la del MDT02, y la F1 cambia como mucho 0,007 por perfil. Esto sugiere que la pendiente pesa poco en el conjunto completo, lo que es coherente con la sección~\ref{sec:res-importancia}, donde nunca está entre las tres dimensiones más importantes de ningún perfil.
+\\
+
+Por este motivo, con el conjunto completo no se puede valorar bien si el MDT02 bastaría como única fuente para calcular la puntuación de la pendiente. Además, con el MDT02 solo se calcula la pendiente longitudinal, y la puntuación de la pendiente original incluye también la transversal.
+\\
+
+\subsection{Conjunto cartográfico y aéreo}
+\label{subsec:res-h7-cartografico}
+
+Con el conjunto cartográfico y aéreo, la pendiente influye mucho más en el resultado que con el completo. Con el umbral del 50\,\% este conjunto solo tiene los cruces y el mobiliario (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que no incluye ninguna pendiente. Sin ella, la F1 macro es 0,886. Esto permite añadirle la pendiente original, la del MDT02 o ninguna, y comparar los resultados.
+\\
+
+Al añadir la dimensión pendiente del conjunto original la F1 macro sube a 0,911, y al añadir la que sale del MDT02 baja a 0,875, por debajo incluso de no usar ninguna pendiente. El cociente de la F1 macro con la pendiente del MDT02 frente a la original es 0,961, y ningún caso baja del 80\,\%.
+\\
+
+Con la pendiente de la calle entera calculada con el MDT02, la F1 macro es 0,878. Es algo mejor que la del MDT02 por segmentos, pero sigue lejos de 0,911.
+\\
+
+El cociente más bajo con el cartográfico y aéreo es el de la regresión logística del perfil sensorial (0,892), todavía por encima del 80\,\%. Es decir, con el 80\,\% no se refuta ningún caso, pero el MDT02 queda por debajo de no usar ninguna pendiente (tabla~\ref{tab:res-h7-anadir}, subsección~\ref{subsec:res-contraste-h7}).
+\\
+
+\subsection{Contraste de H7}
+\label{subsec:res-contraste-h7}
+
+Con el criterio del 80\,\% fijado al inicio, H7 no se refuta. En ningún caso la F1 macro con la pendiente del MDT02 baja del 80\,\% de la que se obtiene con la original, con ninguno de los dos conjuntos.
+\\
+
+Este criterio solo compara el MDT02 con la pendiente original. El conjunto cartográfico y aéreo permite ver algo más, porque no tiene pendiente y se puede comprobar si añadirla mejora la F1 macro respecto a no tenerla (0,886, tabla~\ref{tab:res-h7-anadir}).
+\\
+
+\begin{table}[H]
+  \centering
+  \caption{Conjunto cartográfico y aéreo al añadir cada pendiente, respecto a no añadir ninguna.}
+  \label{tab:res-h7-anadir}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.17\textwidth} >{\centering\arraybackslash}p{0.17\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \cabeceratabla Pendiente añadida & F1 macro & Casos que mejoran & Casos que empeoran & Cambio medio \\
+    \midrule
+    Ninguna & 0,886 & --- & --- & --- \\
+    Original & 0,911 & 16 & 0 & $+$0,025 \\
+    MDT02 & 0,875 & 1 & 15 & $-$0,011 \\
+    MDT02 total & 0,878 & 3 & 13 & $-$0,008 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de h7-resumen.csv. Los casos son los 16 de cada modelo y perfil.}
+\end{table}
+
+Al añadir la original, mejora en los 16 casos, 0,025 de media. Al añadir la del MDT02, empeora en 15 de los 16, 0,011 de media, y con la pendiente total en 13 de los 16, 0,008 de media.
+\\
+
+Por ello se marca H7 como \veredicto{refutada}, porque al añadir la pendiente del MDT02 el resultado empeora respecto al conjunto sin pendiente, y con la original mejora. Es una decisión que se ha tomado al ver los resultados.
+\\
+
+Esto no quiere decir que el MDT02 no sirva para obtener la pendiente longitudinal. Solo indica que esta extracción no ha permitido sustituir la puntuación de la pendiente del conjunto de datos de Albacete.
+\\
+
+La causa puede ser que no se calcula la pendiente transversal, o que se desconoce el algoritmo del equipo técnico. Además, solo se ha contrastado la pendiente y en una ciudad (sección~\ref{sec:res-limitaciones}).
+\\
+
+\Needspace{12\baselineskip}
+\sintesisresultado{
+  \item \sintesisclave{Conjunto completo} La F1 macro es 0,954 con la pendiente original, 0,940 con la del MDT02 y 0,941 sin pendiente. El cociente es 0,986 y ningún caso baja del 80\,\%.
+  \item \sintesisclave{Cartográfico y aéreo} La F1 macro es 0,886 sin pendiente, 0,911 al añadir la original y 0,875 al añadir la del MDT02. El cociente es 0,961 y ningún caso baja del 80\,\%. Añadir la original mejora los 16 casos, y añadir la del MDT02 empeora 15.
+  \item \sintesisclave{H7} Se marca como refutada, con un criterio decidido tras ver los resultados.
+  \item \sintesisclave{Límite} Solo se ha contrastado la pendiente y solo en Albacete.
+}
+
 \section{Resumen del contraste de las hipótesis}
 \label{sec:res-resumen}
 
-La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), así que una hipótesis queda no refutada si todos sus casos lo son, refutada si todos se refutan y depende del modelo en el resto. H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}).
+La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), así que una hipótesis queda no refutada si todos sus casos lo son, refutada si todos se refutan y depende del modelo en el resto. H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}), y H7 se marca como refutada con un criterio añadido tras ver los resultados (subsección~\ref{subsec:res-contraste-h7}).
 \\
 
 Solo 1 de los casos de H1, H2 y H5 se refuta en los 4 modelos, y el resto no se refuta o depende del modelo. En H4 se refutan 2 de los 8 casos y los otros 6 dependen del modelo.
@@ -811,39 +939,52 @@ Solo 1 de los casos de H1, H2 y H5 se refuta en los 4 modelos, y el resto no se 
 La regresión logística es el modelo con más casos por debajo del 80\,\% en H1, y causa 3 de los 4 casos que dependen del modelo en H2 y H5. En H4 ocurre al contrario, porque tiene 2 casos por debajo y XGBoost los 8.
 \\
 
-\begin{table}[H]
-  \centering
-  \caption{Estado de cada hipótesis, con el umbral de viabilidad del 50\,\%.}
-  \label{tab:res-resumen-hipotesis}
-  \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.07\textwidth}}
-    \toprule
-    \cabeceratabla Se refuta si & Estado & Casos & Sección \\
-    \midrule
-    \filagrupo{4}{H1 · Las variables cartográficas y aéreas bastan para clasificar}
-    La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & De 12 casos, 3 no se refutan, 8 dependen del modelo y 1 se refuta. & \ref{sec:res-conjuntos-hipotesis} \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-    \filagrupo{4}{H2 · Las variables de calle bastan para clasificar}
-    La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & De 12 casos, 8 no se refutan y 4 dependen del modelo. & \ref{sec:res-conjuntos-hipotesis} \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-    \filagrupo{4}{H3 · Combinar los dos conjuntos mejora el rendimiento}
-    El combinado no mejora al mejor de los otros dos conjuntos. & \veredicto{nocontrastable}\newline con el 50\,\% & Exploratorio con el 40 y el 60\,\%. & \ref{sec:res-sensibilidad-umbral} \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-    \filagrupo{4}{H4 · El modelo es transferible de una ciudad a otra}
-    La F1 macro entre ciudades es inferior al 80\,\% de la de dentro de la ciudad de destino. & \veredicto{depende} & De 8 casos, 6 dependen del modelo y 2 se refutan. & \ref{sec:res-transferencia-h4} \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-    \filagrupo{4}{H5 · Las dimensiones \textit{in situ} no son necesarias}
-    La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & Los mismos casos que H2. & \ref{sec:res-conjuntos-hipotesis} \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-    \filagrupo{4}{H6 · La importancia de las variables cambia según el perfil}
-    Los 3 pares de perfiles comparten 2 o más dimensiones entre las 3 primeras. & \veredicto{refutada} & Con las 3 medidas de importancia. & \ref{sec:res-importancia} \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-    \filagrupo{4}{H7 · Las variables cartográficas públicas sustituyen a las medidas \textit{in situ} (secundaria)}
-    Los valores reales no confirman la estimación o el rendimiento es claramente inferior. & \veredicto[No contrastada]{nocontrastable} & Condicionada a OS2. & --- \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia.}
-\end{table}
+\begingroup
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.42\textwidth-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.07\textwidth}}
+  \caption{Estado de cada hipótesis, con el umbral de viabilidad del 50\,\%.}\label{tab:res-resumen-hipotesis}\\
+  \toprule
+  \cabeceratabla Se refuta si & Estado & Casos & Sección \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \cabeceratabla Se refuta si & Estado & Casos & Sección \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \filagrupo{4}{H1 · Las variables cartográficas y aéreas bastan para clasificar}
+  \noalign{\penalty10000}
+  La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & De 12 casos, 3 no se refutan, 8 dependen del modelo y 1 se refuta. & \ref{sec:res-conjuntos-hipotesis} \\
+  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+  \filagrupo{4}{H2 · Las variables de calle bastan para clasificar}
+  \noalign{\penalty10000}
+  La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & De 12 casos, 8 no se refutan y 4 dependen del modelo. & \ref{sec:res-conjuntos-hipotesis} \\
+  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+  \filagrupo{4}{H3 · Combinar los dos conjuntos mejora el rendimiento}
+  \noalign{\penalty10000}
+  El combinado no mejora al mejor de los otros dos conjuntos. & \veredicto{nocontrastable}\newline con el 50\,\% & Exploratorio con el 40 y el 60\,\%. & \ref{sec:res-sensibilidad-umbral} \\
+  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+  \filagrupo{4}{H4 · El modelo es transferible de una ciudad a otra}
+  \noalign{\penalty10000}
+  La F1 macro entre ciudades es inferior al 80\,\% de la de dentro de la ciudad de destino. & \veredicto{depende} & De 8 casos, 6 dependen del modelo y 2 se refutan. & \ref{sec:res-transferencia-h4} \\
+  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+  \filagrupo{4}{H5 · Las dimensiones \textit{in situ} no son necesarias}
+  \noalign{\penalty10000}
+  La F1 macro es inferior al 80\,\% de la del conjunto completo. & \veredicto{depende} & Los mismos casos que H2. & \ref{sec:res-conjuntos-hipotesis} \\
+  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+  \filagrupo{4}{H6 · La importancia de las variables cambia según el perfil}
+  \noalign{\penalty10000}
+  Los 3 pares de perfiles comparten 2 o más dimensiones entre las 3 primeras. & \veredicto{refutada} & Con las 3 medidas de importancia. & \ref{sec:res-importancia} \\
+  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+  \filagrupo{4}{H7 · Las variables cartográficas públicas sustituyen a las medidas \textit{in situ} (secundaria)}
+  \noalign{\penalty10000}
+  La F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la original, o, añadida al conjunto cartográfico y aéreo, empeora la F1 macro. & \veredicto{refutada} & Ningún caso baja del 80\,\%. Con el cartográfico y aéreo, añadir el MDT02 empeora 15 de 16 casos. Solo con la pendiente y en Albacete. & \ref{sec:res-h7} \\
+\end{longtable}
+\fuentelong{Elaboración propia.}
+\endgroup
 
 Además, H3 no es contrastable con el 50\,\%, H6 se refuta con las 3 medidas y, con ruido en el test, los casos solo cambian a un estado peor (secciones~\ref{sec:res-sensibilidad-umbral},~\ref{sec:res-importancia} y~\ref{sec:res-ruido}).
 \\
@@ -851,7 +992,7 @@ Además, H3 no es contrastable con el 50\,\%, H6 se refuta con las 3 medidas y, 
 \section{Discusión}
 \label{sec:res-discusion}
 
-En esta sección se interpretan en conjunto los resultados de las secciones~\ref{sec:res-conjuntos-hipotesis} a~\ref{sec:res-ruido}, sin añadir resultados nuevos, con un objetivo de síntesis del capítulo.
+En esta sección se interpretan en conjunto los resultados de las secciones~\ref{sec:res-conjuntos-hipotesis} a~\ref{sec:res-h7}, sin añadir resultados nuevos, con un objetivo de síntesis del capítulo.
 \\
 
 \textbf{Calle frente a cartográfico y aéreo.} Según los resultados obtenidos, es coherente decir que las variables de calle rinden mejor que las cartográficas y aéreas. Con calle, la hipótesis H2 tiene 8 de 12 casos en los que ningún modelo refuta H2, frente a los 3 de la hipótesis H1 con el cartográfico y aéreo (tabla~\ref{tab:res-resumen-hipotesis}).
@@ -887,7 +1028,10 @@ XGBoost ya pierde F1 macro con un ruido de 0,001 y, entre ciudades, su F1 macro 
 \textbf{La importancia por perfil.} H6 dice que las dimensiones más importantes cambian según el perfil. Se refuta si cada par de perfiles comparte al menos 2 de sus 3 dimensiones más importantes. Esto ocurre con las 3 medidas de importancia (Gini, permutación y SHAP). Aun así, con Gini y permutación comparten justo 2, que es el mínimo. Además, solo se ha medido con el \textit{random forest} y la partición mezclada (sección~\ref{sec:res-importancia}).
 \\
 
-Por último, H7 sigue sin contrastarse porque depende de OS2, que consiste en obtener los valores reales de las variables cartográficas.
+\textbf{La pendiente del MDT02.} Al usar el MDT02 en lugar de la pendiente original, la F1 macro pierde poco, con cocientes de 0,986 y 0,961 y ningún caso por debajo del 80\,\%. Pero con el conjunto completo la pendiente sugiere pesar poco, y con el cartográfico y aéreo, que no la tiene, la original mejora la F1 macro en los 16 casos y la del MDT02 la empeora en 15. Por ello H7 se marca como refutada, con un criterio decidido tras ver los resultados.
+\\
+
+Esto no quiere decir que el MDT02 no sirva, solo que de momento no sustituye la puntuación de la pendiente original, que incluye también la pendiente transversal. Se podría usar para la pendiente longitudinal, pero para sustituirla haría falta otra fuente para la transversal o refinar el cálculo. Además, solo se ha medido la pendiente y en Albacete (sección~\ref{sec:res-h7}).
 \\
 
 \section{Limitaciones}
@@ -904,5 +1048,5 @@ Estas son las limitaciones que han condicionado los resultados.
   \item \textbf{Ruido.} Los niveles (0,001, 0,1, 0,25 y 0,5) son una decisión del autor, y no se ha encontrado ninguna referencia que indique cómo elegirlos. No se ha recalculado el resultado sin XGBoost, por lo que no se puede separar su efecto del de los demás modelos (sección~\ref{sec:res-ruido}).
   \item \textbf{Viabilidad de obtención.} El grado en que cada dimensión se puede obtener de la cartografía o de las imágenes es una estimación del autor, y no se ha comprobado con modelos de visión por computador. De ella dependen los conjuntos de variables (tabla~\ref{tab:viabilidad}).
   \item \textbf{Análisis de errores.} No se han analizado los tramos mal clasificados ni se ha calculado la matriz de confusión, así que no se sabe qué clases confunden los modelos (sección~\ref{sec:res-resumen}).
-  \item \textbf{H7.} Por falta de tiempo, del objetivo secundario solo se ha obtenido la pendiente del MDT02 en Albacete (sección~\ref{sec:res-h7}).
+  \item \textbf{H7.} Por falta de tiempo, del objetivo secundario solo se ha obtenido la pendiente del MDT02 en Albacete. No se calcula la pendiente transversal, y el criterio de añadir la pendiente al conjunto cartográfico y aéreo se añadió tras ver los resultados (sección~\ref{sec:res-h7}).
 \end{itemize}

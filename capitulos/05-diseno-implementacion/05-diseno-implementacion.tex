@@ -3,7 +3,7 @@
 En este capítulo se indican los pasos seguidos a la hora de elaborar el diseño y la implementación de los algoritmos de los modelos de clasificación.
 \\
 
-Se organiza en cinco bloques: los datos de entrada (sección~\ref{sec:dis-datos}), la división de los datos y las métricas (sección~\ref{sec:dis-division-metricas}), los modelos y los experimentos (sección~\ref{sec:dis-modelos-experimentos}), la hiperparametrización (sección~\ref{sec:dis-hiperparametrizacion}) y la implementación y reproducibilidad (sección~\ref{sec:dis-implementacion}).
+Se organiza en seis bloques: los datos de entrada (sección~\ref{sec:dis-datos}), la división de los datos y las métricas (sección~\ref{sec:dis-division-metricas}), los modelos y los experimentos (sección~\ref{sec:dis-modelos-experimentos}), la hiperparametrización (sección~\ref{sec:dis-hiperparametrizacion}), la sustitución de la pendiente por la del MDT02 (sección~\ref{sec:dis-h7}) y la implementación y reproducibilidad (sección~\ref{sec:dis-implementacion}).
 \\
 
 \section{Datos de entrada}
@@ -697,7 +697,7 @@ El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel 
 Un tramo no cumple si algún segmento pasa del límite que le toca, según el número de metros del segmento. La Orden no especifica de manera clara si la pendiente hay que mirarla por trozos o en la calle completa, por lo que en la variante «MDT02 total» (subsección~\ref{subsec:dis-h7-variantes}) se calcula también en la calle completa. Se han realizado los cálculos en el \textit{notebook} 0.19.
 \\
 
-Con ese resultado se obtiene el valor de la pendiente. Al tramo que cumple se le da 1,0 y al que no cumple se le da 0,1. Por tanto, la pendiente del MDT02 solo tiene dos valores, mientras que la del inventario tiene tres (0,1, 0,5 y 1,0).
+Con ese resultado se obtiene el valor de la pendiente. Al tramo que cumple se le da 1,0 y al que no cumple se le da 0,1. Por tanto, la pendiente del MDT02 solo tiene dos valores, mientras que la original tiene tres (0,1, 0,5 y 1,0).
 \\
 
 \subsection{Variantes de pendiente}
@@ -705,7 +705,7 @@ Con ese resultado se obtiene el valor de la pendiente. Al tramo que cumple se le
 
 En el conjunto de datos, la pendiente aparece en cuatro puntuaciones (global, funcional, sensorial y cognitiva) que comparten el mismo valor. Para cada variante se cambian las cuatro a la vez y el resto de variables se deja igual. Se comparan las siguientes variantes:
 \begin{itemize}
-  \item \textbf{Inventario:} la pendiente original, que es el punto de partida.
+  \item \textbf{Original:} la pendiente de los datos originales, que es el punto de partida.
   \item \textbf{MDT02:} la pendiente que cumple o no cumple la normativa, calculada con el MDT02.
   \item \textbf{Sin pendiente:} el valor 1,0 en todos los tramos, para ver cuánto pesa la variable.
   \item \textbf{MDT02 total:} la pendiente de la calle entera, que es su desnivel entre su longitud, en porcentaje. Se invierte y se transforma entre 0 y 1.
@@ -720,17 +720,24 @@ Cada variante se entrena con los 4 modelos, para los 4 perfiles y con los mismos
 Cada variante se mide con dos conjuntos de variables (subsección~\ref{subsec:dis-conjuntos-variables}).
 \begin{itemize}
   \item \textbf{Completo:} contiene todas las dimensiones, incluida la pendiente, que se cambia según la variante.
-  \item \textbf{Cartográfico y aéreo:} con el umbral del 50\,\% solo contiene los cruces y el mobiliario, y no incluye la pendiente. Por eso se le añade la pendiente del inventario o la del MDT02, y se compara el resultado con cada una.
+  \item \textbf{Cartográfico y aéreo:} con el umbral del 50\,\% solo contiene los cruces y el mobiliario, y no incluye la pendiente. Por eso se le añade la pendiente original o la del MDT02.
 \end{itemize}
 
-El criterio de refutación es el fijado en la subsección~\ref{subsec:dis-matriz-experimentos}. H7 se refuta en un caso si la F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la que tiene con la del inventario, con el mismo modelo y el mismo perfil. Los resultados se presentan en la sección~\ref{sec:res-h7}.
+\textbf{Criterio de refutación.} Es el fijado en la subsección~\ref{subsec:dis-matriz-experimentos}. H7 se refuta en un caso si la F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la que tiene con la original, con el mismo modelo y el mismo perfil. Este criterio compara el MDT02 con la original, y se aplica con los dos conjuntos.
+\\
+
+\begin{recuadro}[atencion]{Criterio añadido tras ver los resultados}
+Con el conjunto cartográfico y aéreo, que no tiene pendiente, también se compara el resultado al añadirle la original, la del MDT02 o ninguna. Se calculó, pero no se fijó como criterio de refutación antes de ver los resultados. Se añadió después, y se explica junto con los resultados en la subsección~\ref{subsec:res-contraste-h7}.
+\end{recuadro}
+
+Los resultados se presentan en la sección~\ref{sec:res-h7}.
 \\
 
 \sintesisdecision{
   \item \sintesisclave{Alcance} solo la pendiente, calculada con el MDT02 en Albacete (904 de 916 tramos con geometría).
   \item \sintesisclave{Normativa} Orden TMA/851/2021, con trozos de 3 a 10 metros y límites del 10\,\% (3 m), 8\,\% (de 4 a 9 m) y 6\,\% (10 m o más). El tramo cumple si ningún trozo pasa su límite, y se le da 1,0 (cumple) o 0,1 (no cumple).
-  \item \sintesisclave{Variantes} inventario, MDT02 (cumple o no la normativa por segmentos), sin pendiente y MDT02 total (desnivel de la calle entera entre su longitud), con los 4 modelos, los 4 perfiles y los 5 pliegues de la validación cruzada.
-  \item \sintesisclave{Refutación} la F1 macro con el MDT02 es inferior al 80\,\% de la del inventario, en 16 casos (4 modelos por 4 perfiles), con el conjunto completo y con el cartográfico y aéreo.}
+  \item \sintesisclave{Variantes} original, MDT02 (cumple o no la normativa por segmentos), sin pendiente y MDT02 total (desnivel de la calle entera entre su longitud), con los 4 modelos, los 4 perfiles y los 5 pliegues de la validación cruzada.
+  \item \sintesisclave{Refutación} la F1 macro con el MDT02 es inferior al 80\,\% de la original, en 16 casos (4 modelos por 4 perfiles), con el conjunto completo y con el cartográfico y aéreo. Tras ver los resultados se añadió que el MDT02 no mejore la F1 macro del conjunto cartográfico y aéreo al añadirlo, como hace la original (subsección~\ref{subsec:res-contraste-h7}).}
 
 \section{Implementación y reproducibilidad}
 \label{sec:dis-implementacion}
