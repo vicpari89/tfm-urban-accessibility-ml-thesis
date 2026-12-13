@@ -1,5 +1,10 @@
 \label{cap:resultados-evaluacion}
 
+% Ajustes de flotantes y párrafos solo para este capítulo: los gráficos y tablas conviven con el texto
+% (sin páginas casi solo de flotantes) y los párrafos no se parten salvo necesidad.
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.85}
+\clubpenalty=10000 \widowpenalty=10000 \interlinepenalty=2500
+
 En este capítulo se presentan los resultados de la matriz de experimentos (subsección~\ref{subsec:dis-matriz-experimentos}) y el contraste de las hipótesis (tabla~\ref{tab:hipotesis}).
 \\
 
@@ -129,7 +134,7 @@ En los 3 modelos de árboles todas las barras quedan por encima del 80\,\% (entr
 La regresión logística, sin embargo, tiene 1 caso por debajo del 80\,\%, que es el cartográfico y aéreo con los hiperparámetros ajustados, con un 74,5\,\% respecto al completo, cuando en la de por defecto tenía un 82,4\,\%. Calle y combinado quedan en el 84,2\,\% en ajustada, y 88,4\,\% en por defecto.
 \\
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/f1_porcentaje_del_completo.png}
   \caption{F1 macro media de cada conjunto de variables como porcentaje de la del conjunto completo, por modelo y matriz de hiperparámetros, con el umbral del 50\,\%.}
@@ -140,7 +145,7 @@ La regresión logística, sin embargo, tiene 1 caso por debajo del 80\,\%, que e
 La figura~\ref{fig:res-casos-80} muestra qué casos quedan por debajo del 80\,\% en cada hipótesis. Con los hiperparámetros por defecto, véase la figura~B.3 del anexo~B, que se entrega por separado.
 \\
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.9\linewidth]{capitulos/06-resultados-evaluacion/figuras/mapa_casos_h1_h2_h5_umbral_50.png}
   \caption{Número de modelos (de 4) por debajo del 80\,\% del conjunto completo, por estrategia y perfil, con el umbral del 50\,\% y los hiperparámetros ajustados.}
@@ -198,7 +203,7 @@ Estos resultados son coherentes con que las variables a pie de calle tienen un r
 \textbf{H3} no se puede contrastar con el umbral del 50\,\%, porque el conjunto combinado tiene las mismas dimensiones que el de calle (subsección~\ref{subsec:res-lectura}). Con otros umbrales se trata en la sección~\ref{sec:res-sensibilidad-umbral}.
 \\
 
-\Needspace{14\baselineskip}
+\Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Pérdida de F1} El conjunto completo tiene la F1 macro más alta en los 4 modelos (tabla~\ref{tab:res-f1-conjunto}). Con calle y combinado baja entre un 9,8 y un 10,6\,\% en los modelos de árboles y un 15,8\,\% en la regresión logística, y con el cartográfico y aéreo, entre un 13,2 y un 15,1\,\% y un 25,5\,\%, respectivamente (figura~\ref{fig:res-porcentaje-completo}).
   \item \sintesisclave{H1} No queda refutada de forma robusta. De los 12 casos, 3 no se refutan en ningún modelo, 8 dependen del modelo y 1 se refuta en los 4 (figura~\ref{fig:res-casos-80}). La regresión logística es el modelo con más casos por debajo del 80\,\%, 9 de 12 (tabla~\ref{tab:res-casos-debajo}).
@@ -241,7 +246,7 @@ La figura~\ref{fig:res-h4-cociente} muestra el cociente de cada caso y modelo co
 Para consultar la misma información con los hiperparámetros por defecto, véase la figura~B.8 del anexo~B, que se entrega por separado.
 \\
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/h4_cociente_entre_ciudades.png}
   \caption{Cociente de F1 macro entre ciudades y dentro de la ciudad de destino, por dirección, perfil y modelo, con los hiperparámetros ajustados.}
@@ -298,7 +303,7 @@ En los 6 casos que dependen del modelo bajan solo modelos de árbol, y la regres
 Con la regresión logística (2 casos por debajo de 8), el \textit{random forest} (5) o LightGBM (7) por separado, H4 depende de los casos. Con XGBoost por separado, H4 se refuta, porque baja en los 8.
 \\
 
-\Needspace{12\baselineskip}
+\Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Reparto} Con los hiperparámetros ajustados, 6 casos dependen del modelo y 2 se refutan (Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva). Con los hiperparámetros por defecto, 7 dependen del modelo y 1 se refuta.
   \item \sintesisclave{Modelos} La regresión logística tiene 2 casos por debajo de 0,8, el \textit{random forest} 5, LightGBM 7 y XGBoost los 8.
@@ -372,7 +377,7 @@ El número de dimensiones comparadas (3) y los umbrales (2 y 1) se fijaron antes
 La figura~\ref{fig:res-h6-ranking} muestra la posición de cada dimensión en el ranking de cada perfil, con las 3 medidas. La posición 1 es la de la dimensión más importante.
 \\
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/h6_ranking_por_perfil.png}
   \caption{Posición de cada dimensión en el ranking de importancia, por perfil y medida.}
@@ -494,7 +499,7 @@ Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas las col
 La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revisado una persona especialista en accesibilidad (subsección~\ref{subsec:peso-esperado}).
 \\
 
-\Needspace{12\baselineskip}
+\Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Estado} Se refuta con las 3 medidas (tabla~\ref{tab:res-h6-comparacion}).
   \item \sintesisclave{Límite} Con la permutación y con Gini se da el mínimo de la regla, que por azar cumpliría el 37\,\% de los pares de perfiles. El resultado es solo con el \textit{random forest} y la partición mezclada.
@@ -547,7 +552,7 @@ El combinado coincide con el de calle con el 50, el 75 y el 90\,\%.
 Se sigue el mismo criterio del 80\,\% y los mismos 3 estados de la subsección~\ref{subsec:res-lectura}, con la matriz de hiperparámetros ajustados. Para cada conjunto y umbral se evalúan los 12 casos (3 estrategias por 4 perfiles). La figura~\ref{fig:res-reparto-umbral} muestra el reparto de los 12 casos entre los 3 estados.
 \\
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/reparto_casos_por_umbral.png}
   \caption{Reparto de los 12 casos de H1, H2 y H5 entre los 3 estados, por umbral de viabilidad y con los hiperparámetros ajustados.}
@@ -593,7 +598,7 @@ Se considera que un caso «mejora» si la diferencia es positiva en los 4 modelo
 Con el umbral del 40\,\% mejoran 8 casos (todos de las estrategias mezclada y dentro de la ciudad, pero ninguno entre ciudades), 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3 casos, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}). La tabla~\ref{tab:res-h3-umbral} recoge la diferencia media de cada modelo, que con el 40\,\% está entre $-$0,001 y 0,009. Con el 60\,\% solo es positiva en la regresión logística.
 \\
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/h3_mejora_combinado_por_caso.png}
   \caption{Número de modelos (de 4) en los que el conjunto combinado mejora al mejor de los otros dos, por estrategia y perfil, con los umbrales del 40 y el 60\,\%.}
@@ -660,7 +665,7 @@ En la columna de H3 se indica cuántos casos mejoran.
   \fuente{Elaboración propia.}
 \end{table}
 
-\Needspace{12\baselineskip}
+\Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Umbrales} El cartográfico y aéreo queda vacío desde el 75\,\%, y el combinado coincide con calle con el 50, el 75 y el 90\,\% (tabla~\ref{tab:res-dimensiones-umbral}).
   \item \sintesisclave{H1, H2 y H5} H1 solo se puede contrastar con el 40, el 50 y el 60\,\%, y tiene 1 caso refutado con el 50 y el 60\,\%. H2 y H5 no tienen ninguno refutado con el 40 y el 50\,\%, y tienen 2 con el 75\,\% y 8 con el 90\,\% (figura~\ref{fig:res-reparto-umbral}).
@@ -692,9 +697,9 @@ Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdid
 \textbf{Mezclada.} En cambio, el que más pierde depende del conjunto. Con calle es XGBoost en los 3 niveles, y con el cartográfico y aéreo es XGBoost con el nivel 0,1 y LightGBM con los niveles 0,25 y 0,5.
 \\
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_cartografico_aereo.png}
+  \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_cartografico_aereo.png}
   \caption{Pérdida relativa de la F1 macro con ruido en el test con el conjunto cartográfico y aéreo, por nivel de ruido, estrategia y modelo.}
   \label{fig:res-ruido-perdida-cartografico}
   \fuente{Elaboración propia.}
@@ -703,15 +708,15 @@ Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdid
 \textbf{Entre ciudades.} La pérdida de la regresión logística, de \textit{random forest} y de LightGBM sube con el nivel de ruido, y su valor más alto es el 13,9\,\%, con el nivel 0,5. Con XGBoost, en cambio, la F1 macro sube con el ruido, así que la pérdida es negativa. Con los niveles de 0,1 a 0,5, pasa de $-$12,9 a $-$28,4\,\% con el cartográfico y aéreo, y de $-$2,1 a $-$18,4\,\% con calle.
 \\
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_calle.png}
+  \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_calle.png}
   \caption{Pérdida relativa de la F1 macro con ruido en el test con el conjunto de calle, por nivel de ruido, estrategia y modelo.}
   \label{fig:res-ruido-perdida-calle}
   \fuente{Elaboración propia.}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
   \caption{Pérdida relativa media de la F1 macro, en porcentaje, con ruido en el test, por estrategia, modelo, conjunto y nivel de ruido.}
   \label{tab:res-ruido-perdida}
@@ -750,7 +755,7 @@ Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdid
 Con ese nivel, XGBoost ya pierde F1 macro dentro de la ciudad y con la mezclada. La tabla~\ref{tab:res-ruido-xgboost} muestra su pérdida con el nivel 0,001 y con el 0,1, con el valor menor y el mayor según el perfil y el conjunto.
 \\
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
   \caption{Pérdida relativa de la F1 macro de XGBoost, en porcentaje, con ruido en el test: valor menor y mayor según el perfil y el conjunto.}
   \label{tab:res-ruido-xgboost}
@@ -786,7 +791,7 @@ La tabla~\ref{tab:res-ruido-estados} muestra, con cada nivel de ruido, cuántos 
 Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos conjuntos, y hay 8 casos refutados con el cartográfico y aéreo y 7 con calle. Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia a mejor. Con calle, los casos no refutados pasan de 8 a 1 ya con el nivel 0,1. De los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\% en los 7, y LightGBM solo en 1. Con el nivel 0,001, los no refutados pasan de 8 a 3, y en los 5 casos que pasan a depender del modelo solo queda por debajo XGBoost.
 \\
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
   \caption{Reparto de los 12 casos por estado y cambios de estado, por nivel de ruido (umbral del 50\,\%).}
   \label{tab:res-ruido-estados}
@@ -816,7 +821,7 @@ Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos co
   \fuente{Elaboración propia a partir de \texttt{ruido-reparto-casos.csv} y \texttt{ruido-cambios.csv}. Los valores con el nivel 0,001 y el detalle por modelo salen de los ficheros de la carpeta \texttt{nivel-minimo}.}
 \end{table}
 
-\Needspace{10\baselineskip}
+\Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Pérdida} Con ruido en el test, la pérdida de F1 macro sube con el nivel en las estrategias mezclada y dentro de la ciudad, y la regresión logística es la que menos pierde. Entre ciudades, XGBoost es el único modelo cuya F1 macro sube con el ruido (figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdida-calle}, y tabla~\ref{tab:res-ruido-perdida}).
   \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~\ref{tab:res-ruido-estados}). XGBoost queda por debajo del 80\,\% en los 7 casos que pasan a depender del modelo con el nivel 0,1 y en los 5 con el 0,001.
@@ -869,7 +874,7 @@ La pendiente del MDT02 da 0,1 a 156 de los 904 tramos, y la original solo a 3. D
 La figura~\ref{fig:res-h7-variantes} muestra la F1 macro de cada variante de la pendiente con los 2 conjuntos de variables, para cada modelo y como media de los 4 perfiles. En cada grupo hay una barra por modelo. La regresión logística es la que tiene la F1 más baja en todas las variantes, entre 0,692 y 0,849, mientras que los modelos de árboles están siempre entre 0,930 y 0,991 y cambian poco de una variante a otra.
 \\
 
-\begin{figure}[H]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.8\linewidth]{capitulos/06-resultados-evaluacion/figuras/h7_f1_por_variante.png}
   \caption{F1 macro de cada variante de la pendiente.}
@@ -916,7 +921,7 @@ Con el criterio del 80\,\% fijado al inicio, H7 no se refuta. En ningún caso la
 Este criterio solo compara el MDT02 con la pendiente original. El conjunto cartográfico y aéreo permite ver algo más, porque no tiene pendiente y se puede comprobar si añadirla mejora la F1 macro respecto a no tenerla (0,886, tabla~\ref{tab:res-h7-anadir}).
 \\
 
-\begin{table}[H]
+\begin{table}[!htbp]
   \centering
   \caption{Conjunto cartográfico y aéreo al añadir cada pendiente, respecto a no añadir ninguna.}
   \label{tab:res-h7-anadir}
@@ -952,7 +957,7 @@ También puede influir la precisión del MDT02. El IGN indica para la segunda co
 Además, solo se ha contrastado la pendiente y en una ciudad (sección~\ref{sec:res-limitaciones}).
 \\
 
-\Needspace{12\baselineskip}
+\Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Conjunto completo} La F1 macro es 0,954 con la pendiente original, 0,940 con la del MDT02 y 0,941 sin pendiente. El cociente es 0,986 y ningún caso baja del 80\,\%.
   \item \sintesisclave{Cartográfico y aéreo} La F1 macro es 0,886 sin pendiente, 0,911 al añadir la original y 0,875 al añadir la del MDT02. El cociente es 0,961 y ningún caso baja del 80\,\%. Añadir la original mejora los 16 casos, y añadir la del MDT02 empeora 15.
@@ -1096,3 +1101,5 @@ Estas son las limitaciones que han condicionado los resultados.
   \item \textbf{Datos del Catastro.} Por falta de tiempo, no se han comprobado los datos del Catastro (fachadas y línea de acera) para contrastar H7 con otras variables, además de la pendiente (sección~\ref{sec:res-h7}).
   \item \textbf{Visor GIS.} Por falta de tiempo, tampoco se ha desarrollado el visor de predicciones del objetivo secundario OS1 (subsección~\ref{subsec:objetivos-secundarios}).
 \end{itemize}
+
+\interlinepenalty=0
