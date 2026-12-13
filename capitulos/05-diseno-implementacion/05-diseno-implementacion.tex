@@ -667,7 +667,7 @@ Este análisis se hace con el umbral de viabilidad del 50\,\%. Con ese umbral el
 \section{Sustitución de la pendiente por la del MDT02 (H7)}
 \label{sec:dis-h7}
 
-En este apartado se explica cómo se comprueba la hipótesis H7, que plantea si las variables obtenidas de cartografía pública pueden sustituir a las medidas \textit{in situ}. Para ello, se centra en la \textbf{pendiente}, que se calcula con el modelo digital del terreno (MDT02).
+En este apartado se explica cómo se comprueba la hipótesis H7, que plantea si las variables obtenidas de cartografía pública pueden sustituir a las medidas \textit{in situ}. Para ello, se centra en la \textbf{pendiente}, que se calcula con el modelo digital del terreno (MDT02)~\parencite{mdt02_segunda_cobertura_cnig}.
 \\
 
 \subsection{Datos y alcance}
@@ -686,24 +686,24 @@ La pendiente se calcula a partir de la \gls{orden-tma-851-2021}~\parencite{mitma
 El artículo 5.2.f fija además la pendiente transversal máxima en el 2\,\%, pero no se puede realizar el cálculo con el MDT02 (subsección~\ref{subsec:res-contraste-h7}).
 \\
 
-El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel del mar. Con ella se calcula la pendiente de cada tramo, tomando un punto cada metro a lo largo de la calle. La calle se divide en trozos de 3 a 10 metros, y en cada trozo la pendiente no puede pasar del límite que marca la normativa. Como una rampa no mide más de 9 metros (artículo 14.2.b), para los trozos de hasta 9 metros se usan los límites de las rampas, y para los de 10 metros o más, el del itinerario:
+El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel del mar. Con ella se calcula la pendiente de cada tramo, tomando un punto cada metro a lo largo de la calle. La calle se divide en trozos de 3 a 10~m, y en cada trozo la pendiente no puede pasar del límite que marca la normativa. Como una rampa no mide más de 9~m (artículo 14.2.b), para los trozos de hasta 9~m se usan los límites de las rampas, y para los de 10~m o más, el del itinerario:
 \begin{itemize}
-  \item 3 metros: 10\,\% (artículo 14.2.c).
-  \item De 4 a 9 metros: 8\,\% (artículo 14.2.c).
-  \item 10 metros o más: 6\,\% (artículo 5.2.g).
+  \item 3~m: 10\,\% (artículo 14.2.c).
+  \item De 4 a 9~m: 8\,\% (artículo 14.2.c).
+  \item 10~m o más: 6\,\% (artículo 5.2.g).
 \end{itemize}
 
 \medskip
 Un tramo no cumple si algún segmento pasa del límite que le toca, según el número de metros del segmento. La Orden no especifica de manera clara si la pendiente hay que mirarla por trozos o en la calle completa, por lo que en la variante «MDT02 total» (subsección~\ref{subsec:dis-h7-variantes}) se calcula también en la calle completa. Se han realizado los cálculos en el \textit{notebook} 0.19.
 \\
 
-Con ese resultado se obtiene el valor de la pendiente. Al tramo que cumple se le da 1,0 y al que no cumple se le da 0,1. Por tanto, la pendiente del MDT02 solo tiene dos valores, mientras que la original tiene tres (0,1, 0,5 y 1,0).
+Con ese resultado se obtiene el valor de la pendiente. Al tramo que cumple se le da 1,0 y al que no cumple se le da 0,1. Por tanto, la pendiente del MDT02 solo tiene 2 valores, mientras que la original tiene 3 (0,1, 0,5 y 1,0).
 \\
 
 \subsection{Variantes de pendiente}
 \label{subsec:dis-h7-variantes}
 
-En el conjunto de datos, la pendiente aparece en cuatro puntuaciones (global, funcional, sensorial y cognitiva) que comparten el mismo valor. Para cada variante se cambian las cuatro a la vez y el resto de variables se deja igual. Se comparan las siguientes variantes:
+En el conjunto de datos, la pendiente aparece en 4 puntuaciones (global, funcional, sensorial y cognitiva) que comparten el mismo valor. Para cada variante se cambian las 4 a la vez y el resto de variables se deja igual. Se comparan las siguientes variantes:
 \begin{itemize}
   \item \textbf{Original:} la pendiente de los datos originales, que es el punto de partida.
   \item \textbf{MDT02:} la pendiente que cumple o no cumple la normativa, calculada con el MDT02.
@@ -717,13 +717,13 @@ Cada variante se entrena con los 4 modelos, para los 4 perfiles y con los mismos
 \subsection{Conjuntos de variables y criterio de refutación}
 \label{subsec:dis-h7-criterio}
 
-Cada variante se mide con dos conjuntos de variables (subsección~\ref{subsec:dis-conjuntos-variables}).
+Cada variante se mide con 2 conjuntos de variables (subsección~\ref{subsec:dis-conjuntos-variables}):
 \begin{itemize}
   \item \textbf{Completo:} contiene todas las dimensiones, incluida la pendiente, que se cambia según la variante.
   \item \textbf{Cartográfico y aéreo:} con el umbral del 50\,\% solo contiene los cruces y el mobiliario, y no incluye la pendiente. Por eso se le añade la pendiente original o la del MDT02.
 \end{itemize}
 
-\textbf{Criterio de refutación.} Es el fijado en la subsección~\ref{subsec:dis-matriz-experimentos}. H7 se refuta en un caso si la F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la que tiene con la original, con el mismo modelo y el mismo perfil. Este criterio compara el MDT02 con la original, y se aplica con los dos conjuntos.
+\textbf{Criterio de refutación.} Es el fijado en la subsección~\ref{subsec:dis-matriz-experimentos}. H7 se refuta en un caso si la F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la que tiene con la original, con el mismo modelo y el mismo perfil. Este criterio compara el MDT02 con la original, y se aplica con los 2 conjuntos.
 \\
 
 \begin{recuadro}[atencion]{Criterio añadido tras ver los resultados}

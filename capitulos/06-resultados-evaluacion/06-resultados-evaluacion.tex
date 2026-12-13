@@ -817,7 +817,7 @@ Se contrasta solo con la pendiente y en Albacete (sección~\ref{sec:dis-h7}). Se
 Antes de comparar la F1 macro, la tabla~\ref{tab:res-h7-matriz} muestra cuántos tramos de Albacete tienen cada combinación de puntuación de pendiente en los datos originales (0,1, 0,5 y 1,0) y en el MDT02 (0,1 y 1,0), con el porcentaje que supone sobre el total de cada fila.
 \\
 
-La pendiente del MDT02 da 0,1 a 156 de los 904 tramos, y la original solo a 3. De los 684 tramos con 1,0 en la original, 97 (el 14\,\%) pasan a 0,1 con el MDT02. De los 217 con 0,5, que el MDT02 no puede reproducir porque solo tiene dos valores, 160 pasan a 1,0 y 57 a 0,1.
+La pendiente del MDT02 da 0,1 a 156 de los 904 tramos, y la original solo a 3. De los 684 tramos con 1,0 en la original, 97 (el 14\,\%) pasan a 0,1 con el MDT02. De los 217 con 0,5, que el MDT02 no puede reproducir porque solo tiene 2 valores, 160 pasan a 1,0 y 57 a 0,1.
 \\
 
 \begin{table}[htbp]
@@ -836,10 +836,10 @@ La pendiente del MDT02 da 0,1 a 156 de los 904 tramos, y la original solo a 3. D
     Total & 156 (17\,\%) & 748 (83\,\%) & 904 \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia.}
+  \fuente{Elaboración propia a partir de \texttt{h7-matriz-pendiente.csv}.}
 \end{table}
 
-La figura~\ref{fig:res-h7-variantes} muestra la F1 macro de cada variante de la pendiente con los dos conjuntos de variables, para cada modelo y como media de los 4 perfiles. En cada grupo hay una barra por modelo. La regresión logística es la que tiene la F1 más baja en todas las variantes, entre 0,692 y 0,849, mientras que los modelos de árboles están siempre entre 0,930 y 0,991 y cambian poco de una variante a otra.
+La figura~\ref{fig:res-h7-variantes} muestra la F1 macro de cada variante de la pendiente con los 2 conjuntos de variables, para cada modelo y como media de los 4 perfiles. En cada grupo hay una barra por modelo. La regresión logística es la que tiene la F1 más baja en todas las variantes, entre 0,692 y 0,849, mientras que los modelos de árboles están siempre entre 0,930 y 0,991 y cambian poco de una variante a otra.
 \\
 
 \begin{figure}[H]
@@ -859,7 +859,7 @@ Con el conjunto completo se sustituye la pendiente original por la del MDT02, y 
 Ninguno de los 16 casos, que son cada modelo con cada perfil, baja del 80\,\%. Los más bajos son los de la regresión logística de los perfiles cognitivo y sensorial, con 0,931 y 0,930, mientras que los modelos de árboles apenas cambian.
 \\
 
-Sin ninguna pendiente el resultado es casi el mismo que con la del MDT02, y la F1 cambia como mucho 0,007 por perfil. Esto sugiere que la pendiente pesa poco en el conjunto completo, lo que es coherente con la sección~\ref{sec:res-importancia}, donde nunca está entre las tres dimensiones más importantes de ningún perfil.
+Sin ninguna pendiente el resultado es casi el mismo que con la del MDT02, y la F1 cambia como mucho 0,007 por perfil. Esto sugiere que la pendiente pesa poco en el conjunto completo, lo que es coherente con la sección~\ref{sec:res-importancia}, donde nunca está entre las 3 dimensiones más importantes de ningún perfil.
 \\
 
 Por este motivo, con el conjunto completo no se puede valorar bien si el MDT02 bastaría como única fuente para calcular la puntuación de la pendiente. Además, con el MDT02 solo se calcula la pendiente longitudinal, y la puntuación de la pendiente original incluye también la transversal.
@@ -883,7 +883,7 @@ El cociente más bajo con el cartográfico y aéreo es el de la regresión logí
 \subsection{Contraste de H7}
 \label{subsec:res-contraste-h7}
 
-Con el criterio del 80\,\% fijado al inicio, H7 no se refuta. En ningún caso la F1 macro con la pendiente del MDT02 baja del 80\,\% de la que se obtiene con la original, con ninguno de los dos conjuntos.
+Con el criterio del 80\,\% fijado al inicio, H7 no se refuta. En ningún caso la F1 macro con la pendiente del MDT02 baja del 80\,\% de la que se obtiene con la original, con ninguno de los 2 conjuntos.
 \\
 
 Este criterio solo compara el MDT02 con la pendiente original. El conjunto cartográfico y aéreo permite ver algo más, porque no tiene pendiente y se puede comprobar si añadirla mejora la F1 macro respecto a no tenerla (0,886, tabla~\ref{tab:res-h7-anadir}).
@@ -904,7 +904,7 @@ Este criterio solo compara el MDT02 con la pendiente original. El conjunto carto
     MDT02 total & 0,878 & 3 & 13 & $-$0,008 \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia a partir de h7-resumen.csv. Los casos son los 16 de cada modelo y perfil.}
+  \fuente{Elaboración propia a partir de \texttt{h7-resumen.csv}. Los casos son los 16 de cada modelo y perfil.}
 \end{table}
 
 Al añadir la original, mejora en los 16 casos, 0,025 de media. Al añadir la del MDT02, empeora en 15 de los 16, 0,011 de media, y con la pendiente total en 13 de los 16, 0,008 de media.
