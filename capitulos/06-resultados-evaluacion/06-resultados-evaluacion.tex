@@ -150,13 +150,22 @@ La figura~\ref{fig:res-casos-80} muestra qué casos quedan por debajo del 80\,\%
 \subsection{Contraste de H1}
 \label{subsec:res-contraste-h1}
 
-Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitiva, y dentro de cada ciudad con el perfil cognitiva), 1 se refuta en los 4 modelos (mezclada con el perfil cognitiva) y los otros 8 dependen del modelo.
+\textbf{Ajustados.} Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitiva, y dentro de cada ciudad con el perfil cognitiva), 1 se refuta en los 4 modelos (mezclada con el perfil cognitiva) y los otros 8 dependen del modelo.
 \\
 
 En 5 de esos 8 casos solo un modelo queda por debajo del 80\,\%, y en los otros 3 son 2 (figura~\ref{fig:res-casos-80}). La regresión logística acumula 9 de los 12 casos por debajo (tabla~\ref{tab:res-casos-debajo}).
 \\
 
-Con los hiperparámetros por defecto ningún caso se refuta en los 4 modelos, 6 no se refutan en ninguno y 6 dependen del modelo. El caso con más modelos por debajo es el de la estrategia mezclada con el perfil cognitiva, con 3 de los 4.
+\textbf{Por modelo.} Una vez vistos los resultados, se ha mirado también qué pasaría con cada modelo por separado (\textit{notebook} 0.23 y ficheros \texttt{depende-*.csv}).
+\\
+
+La regresión logística queda por debajo en 9 de los 12 casos, el \textit{random forest} en 1, XGBoost en 3 y LightGBM en 2. En 5 de los 8 casos que dependen del modelo solo baja la regresión logística, en los otros 3 baja junto a algún árbol y en ninguno bajan solo los árboles.
+\\
+
+Con la regresión logística, XGBoost o LightGBM por separado, H1 depende de los casos. Con el \textit{random forest}, queda a un caso de no refutarse. Con los 3 árboles juntos, los casos no refutados son 8 en lugar de 3, 3 dependen del modelo y 1 se refuta.
+\\
+
+\textbf{Por defecto.} Con los hiperparámetros por defecto ningún caso se refuta en los 4 modelos, 6 no se refutan en ninguno y 6 dependen del modelo. El caso con más modelos por debajo es el de la estrategia mezclada con el perfil cognitiva, con 3 de los 4.
 \\
 
 Estos resultados son coherentes con que las variables cartográficas y aéreas tienen un rendimiento suficiente en una parte de los casos, aunque menor que las de calle.
@@ -165,10 +174,16 @@ Estos resultados son coherentes con que las variables cartográficas y aéreas t
 \subsection{Contraste de H2 y H5}
 \label{subsec:res-contraste-h2-h5}
 
-Con los hiperparámetros ajustados, 4 de los 12 casos dependen del modelo y los otros 8 no se refutan en ninguno, por lo que ningún caso se refuta en los 4 modelos. En 3 de los 4 casos que dependen del modelo (entre ciudades con los perfiles cognitiva y sensorial, y mezclada con el perfil funcional) solo queda por debajo la regresión logística, y en el cuarto (entre ciudades con el perfil global) solo LightGBM.
+\textbf{Ajustados.} Con los hiperparámetros ajustados, 4 de los 12 casos dependen del modelo y los otros 8 no se refutan en ninguno, por lo que ningún caso se refuta en los 4 modelos. En 3 de los 4 casos que dependen del modelo (entre ciudades con los perfiles cognitiva y sensorial, y mezclada con el perfil funcional) solo queda por debajo la regresión logística, y en el cuarto (entre ciudades con el perfil global) solo LightGBM.
 \\
 
-Con los hiperparámetros por defecto, 11 de los 12 casos no se refutan en ningún modelo. Solo hay 1 caso en el que depende del modelo: entre ciudades con el perfil global (LightGBM). Los 3 casos de la regresión logística aparecen, por tanto, solo con el ajuste.
+\textbf{Por modelo.} Por modelos, la regresión logística queda por debajo en 3 de los 12 casos y LightGBM en 1, mientras que el \textit{random forest} y XGBoost no bajan en ninguno. Con el \textit{random forest} o con XGBoost por separado, H2 y H5 no se refutan en ningún caso. Con la regresión logística o con LightGBM por separado, siguen dependiendo de los casos.
+\\
+
+Con los 3 árboles juntos, los casos no refutados son 11 en lugar de 8 y solo 1 depende del modelo.
+\\
+
+\textbf{Por defecto.} Con los hiperparámetros por defecto, 11 de los 12 casos no se refutan en ningún modelo. Solo hay 1 caso en el que depende del modelo: entre ciudades con el perfil global (LightGBM). Los 3 casos de la regresión logística aparecen, por tanto, solo con el ajuste.
 \\
 
 Estos resultados son coherentes con que las variables a pie de calle tienen un rendimiento suficiente en la mayor parte de los casos.
@@ -186,6 +201,7 @@ Estos resultados son coherentes con que las variables a pie de calle tienen un r
   \item \sintesisclave{H1} No queda refutada de forma robusta. De los 12 casos, 3 no se refutan en ningún modelo, 8 dependen del modelo y 1 se refuta en los 4 (figura~\ref{fig:res-casos-80}). La regresión logística es el modelo con más casos por debajo del 80\,\%, 9 de 12 (tabla~\ref{tab:res-casos-debajo}).
   \item \sintesisclave{H2 y H5} Ningún caso se refuta en los 4 modelos. 8 no se refutan en ninguno y 4 dependen del modelo, 3 por la regresión logística y 1 por LightGBM (tabla~\ref{tab:res-casos-debajo}). Como los casos son los mismos, H2 y H5 no son dos comprobaciones independientes.
   \item \sintesisclave{H3} No contrastable con el umbral del 50\,\% (sección~\ref{sec:res-sensibilidad-umbral}).
+  \item \sintesisclave{Por modelo} Con solo los 3 árboles, H1 tendría 8 casos no refutados, y H2 y H5, 11. Con solo el \textit{random forest} o solo XGBoost, H2 y H5 no se refutarían.
   \item \sintesisclave{Hiperparámetros por defecto} Ningún caso se refuta en los 4 modelos. En H1, 6 casos no se refutan y 6 dependen del modelo, y en H2 y H5, 11 no se refutan y 1 depende del modelo (figura~C.1 del anexo~C).
 }
 
@@ -260,19 +276,23 @@ Para consultar la misma información con los hiperparámetros por defecto, véas
 \subsection{Contraste de H4}
 \label{subsec:res-contraste-h4}
 
-Con los hiperparámetros ajustados, 2 de los casos se refutan (los 4 modelos quedan por debajo de 0,8), mientras que los otros 6 dependen del modelo. Los casos refutados son Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva. Con los hiperparámetros por defecto, todos los casos dependen del modelo, exceptuando 1 refutado, que es Albacete $\rightarrow$ Algeciras con el perfil cognitiva.
+\textbf{Reparto.} Con los hiperparámetros ajustados, 2 de los casos se refutan (los 4 modelos quedan por debajo de 0,8), mientras que los otros 6 dependen del modelo. Los casos refutados son Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva. Con los hiperparámetros por defecto, todos los casos dependen del modelo, exceptuando 1 refutado, que es Albacete $\rightarrow$ Algeciras con el perfil cognitiva.
 \\
 
-Observando la información por modelo, la regresión logística es la que cuenta con menos casos por debajo de 0,8 en el cociente, con 2. En los modelos de árboles, sin embargo, la mayoría de casos quedan por debajo, con 5 en el \textit{random forest}, 7 en LightGBM y 8 en XGBoost (tabla~\ref{tab:res-h4-cocientes}).
+\textbf{Por modelo.} Observando la información por modelo, la regresión logística es la que cuenta con menos casos por debajo de 0,8 en el cociente, con 2. En los modelos de árboles, sin embargo, la mayoría de casos quedan por debajo, con 5 en el \textit{random forest}, 7 en LightGBM y 8 en XGBoost (tabla~\ref{tab:res-h4-cocientes}).
 \\
 
-Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y en el perfil cognitiva (de 8 en cada uno). Por dirección, hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.
+\textbf{Perfiles y dirección.} Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y en el perfil cognitiva (de 8 en cada uno). Por dirección, hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.
 \\
 
 Especialmente destaca el perfil cognitiva de Albacete $\rightarrow$ Algeciras, con valores por debajo de 0,6 en los 4 modelos, incluso llegando a 0,320 en XGBoost.
 \\
 
 En ninguno de los 8 casos se mantiene el cociente por encima de 0,8 en los 4 modelos. La regresión logística lo supera en 6 de los 8 casos, mientras que XGBoost no lo supera en ninguno.
+
+En los 6 casos que dependen del modelo bajan solo modelos de árbol, y la regresión logística no baja en ninguno. Con los 3 árboles juntos, se refutan 5 casos en lugar de 2 y 3 dependen del modelo.
+
+Con la regresión logística (2 casos por debajo de 8), el \textit{random forest} (5) o LightGBM (7) por separado, H4 depende de los casos. Con XGBoost por separado, H4 se refuta, porque baja en los 8.
 \\
 
 \Needspace{12\baselineskip}
@@ -280,6 +300,7 @@ En ninguno de los 8 casos se mantiene el cociente por encima de 0,8 en los 4 mod
   \item \sintesisclave{Reparto} Con los hiperparámetros ajustados, 6 casos dependen del modelo y 2 se refutan (Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva). Con los hiperparámetros por defecto, 7 dependen del modelo y 1 se refuta.
   \item \sintesisclave{Modelos} La regresión logística tiene 2 casos por debajo de 0,8, el \textit{random forest} 5, LightGBM 7 y XGBoost los 8.
   \item \sintesisclave{H4} H4 se refuta en 2 de los 8 casos y en los otros 6 depende del modelo. En ninguno de los 8 casos se mantiene en los 4 modelos.
+  \item \sintesisclave{Por modelo} Con solo los 3 árboles se refutarían 5 casos de 8, y con solo XGBoost se refutaría H4.
 }
 
 
@@ -948,6 +969,9 @@ Solo 1 de los casos de H1, H2 y H5 se refuta en los 4 modelos, y el resto no se 
 La regresión logística es el modelo con más casos por debajo del 80\,\% en H1, y causa 3 de los 4 casos que dependen del modelo en H2 y H5. En H4 ocurre al contrario, porque tiene 2 casos por debajo y XGBoost los 8.
 \\
 
+Con un solo modelo, las 4 hipótesis siguen dependiendo de los casos, con algunas excepciones. H2 y H5 no se refutan con el \textit{random forest} o con XGBoost por separado, y H4 se refuta con XGBoost.
+\\
+
 \begingroup
 \small
 \begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.42\textwidth-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.07\textwidth}}
@@ -1028,6 +1052,12 @@ H3 no se puede contrastar con el 50\,\%, que es el umbral elegido; ni con el 75 
 \textbf{La regresión logística.} La regresión logística es el modelo con más casos por debajo del 80\,\% en H1, y causa 3 de los 4 casos que dependen del modelo en H2 y H5. En H4, aunque ningún caso se mantiene en los 4 modelos, es el que menos casos tiene por debajo de 0,8, 2 de 8 frente a los 8 de XGBoost (secciones~\ref{sec:res-resumen} y~\ref{sec:res-transferencia-h4}).
 \\
 
+No hay un tipo de modelo que se comporte mejor en todas las hipótesis. Cuando se quitan variables (H1, H2 y H5), aguantan mejor los árboles, sobre todo el \textit{random forest}, que baja del 80\,\% en 1 de los 36 casos frente a 15 de la regresión logística. En H4 ocurre justo al revés, porque la regresión logística baja en 2 de los 8 casos y XGBoost en los 8.
+\\
+
+No refutar una hipótesis con un modelo no la confirma. Lo que indica es que la conclusión depende del modelo que se use. Estos análisis no cambian ningún estado de la tabla~\ref{tab:res-resumen-hipotesis}.
+\\
+
 \textbf{El ruido en el test.} Con un ruido de 0,1 desviaciones típicas de cada dimensión, calle no tiene ningún caso refutado de 12 y el cartográfico y aéreo tiene 5. Sin embargo, 7 de los 8 casos de calle que no se refutaban pasan a depender del modelo, y en los 7 queda por debajo XGBoost (tabla~\ref{tab:res-ruido-estados} y sección~\ref{sec:res-ruido}). Con 0,5 la diferencia se reduce a 1 caso, con 7 refutados con calle y 8 con el cartográfico y aéreo.
 \\
 
@@ -1056,6 +1086,8 @@ Estas son las limitaciones que han condicionado los resultados.
   \item \textbf{H6.} Solo se ha medido con el \textit{random forest} y la partición mezclada. Además, la regla de comparación de perfiles es una decisión del autor (sección~\ref{sec:res-importancia}).
   \item \textbf{Ruido.} Los niveles (0,001, 0,1, 0,25 y 0,5) son una decisión del autor, y no se ha encontrado ninguna referencia que indique cómo elegirlos. No se ha recalculado el resultado sin XGBoost, por lo que no se puede separar su efecto del de los demás modelos (sección~\ref{sec:res-ruido}).
   \item \textbf{Viabilidad de obtención.} El grado en que cada dimensión se puede obtener de la cartografía o de las imágenes es una estimación del autor, y no se ha comprobado con modelos de visión por computador. De ella dependen los conjuntos de variables (tabla~\ref{tab:viabilidad}).
+  \item \textbf{Análisis por modelo.} Cada modelo se compara con su propio conjunto completo, así que se mide cuánto pierde y no cuál tiene la mejor F1.
+  \item \textbf{Contraste estadístico.} No se ha hecho ningún contraste estadístico. El criterio del 80\,\% es una regla fijada de antemano y no una prueba estadística de significación, y con solo 5 pliegues agrupados por calle y 2 ciudades hay pocas repeticiones independientes para hacerla.
   \item \textbf{Análisis de errores.} No se han analizado los tramos mal clasificados ni se ha calculado la matriz de confusión, así que no se sabe qué clases confunden los modelos (sección~\ref{sec:res-resumen}).
   \item \textbf{H7.} Por falta de tiempo, del objetivo secundario solo se ha obtenido la pendiente del MDT02 en Albacete. No se calcula la pendiente transversal, y el criterio de añadir la pendiente al conjunto cartográfico y aéreo se añadió tras ver los resultados (sección~\ref{sec:res-h7}).
 \end{itemize}
