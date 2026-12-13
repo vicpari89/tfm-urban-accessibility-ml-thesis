@@ -80,7 +80,10 @@ Como cabría esperar, el conjunto completo tiene la F1 macro más alta en los 4 
 La regresión logística es la que más baja al quitar dimensiones (con el ajuste, de 0,946 a 0,704 con el cartográfico y aéreo, y a 0,796 con calle y combinado). Los modelos de árboles bajan menos, por ejemplo el \textit{random forest} pasa de 0,929 a 0,806 y a 0,838.
 \\
 
-Las medias pueden ocultar diferencias entre estrategias y perfiles, por lo que el contraste de las hipótesis se hace caso a caso. La F1 macro de cada modelo por estrategia y perfil se muestra en las figuras~C.2 a C.5 del anexo~C del documento de anexos.
+La exactitud balanceada y la kappa ponderada cuadrática están en la tabla~B.11 del anexo~B, que se entrega por separado. Con las dos, el orden de los conjuntos es el mismo y la regresión logística es la que más baja al quitar dimensiones.
+\\
+
+Las medias pueden ocultar diferencias entre estrategias y perfiles, por lo que el contraste de las hipótesis se hace caso a caso. La F1 macro de cada modelo por estrategia y perfil se muestra en las figuras~B.4 a B.7 del anexo~B, que se entrega por separado.
 \\
 
 \subsection{Casos por debajo del \texorpdfstring{80\,\%}{80 \%} del conjunto completo}
@@ -134,7 +137,7 @@ La regresión logística, sin embargo, tiene 1 caso por debajo del 80\,\%, que e
   \fuente{Elaboración propia.}
 \end{figure}
 
-La figura~\ref{fig:res-casos-80} muestra qué casos quedan por debajo del 80\,\% en cada hipótesis. Con los hiperparámetros por defecto, véase la figura~C.1 del anexo~C del documento de anexos.
+La figura~\ref{fig:res-casos-80} muestra qué casos quedan por debajo del 80\,\% en cada hipótesis. Con los hiperparámetros por defecto, véase la figura~B.3 del anexo~B, que se entrega por separado.
 \\
 
 \begin{figure}[H]
@@ -202,7 +205,7 @@ Estos resultados son coherentes con que las variables a pie de calle tienen un r
   \item \sintesisclave{H2 y H5} Ningún caso se refuta en los 4 modelos. 8 no se refutan en ninguno y 4 dependen del modelo, 3 por la regresión logística y 1 por LightGBM (tabla~\ref{tab:res-casos-debajo}). Como los casos son los mismos, H2 y H5 no son dos comprobaciones independientes.
   \item \sintesisclave{H3} No contrastable con el umbral del 50\,\% (sección~\ref{sec:res-sensibilidad-umbral}).
   \item \sintesisclave{Por modelo} Con solo los 3 árboles, H1 tendría 8 casos no refutados, y H2 y H5, 11. Con solo el \textit{random forest} o solo XGBoost, H2 y H5 no se refutarían.
-  \item \sintesisclave{Hiperparámetros por defecto} Ningún caso se refuta en los 4 modelos. En H1, 6 casos no se refutan y 6 dependen del modelo, y en H2 y H5, 11 no se refutan y 1 depende del modelo (figura~C.1 del anexo~C).
+  \item \sintesisclave{Hiperparámetros por defecto} Ningún caso se refuta en los 4 modelos. En H1, 6 casos no se refutan y 6 dependen del modelo, y en H2 y H5, 11 no se refutan y 1 depende del modelo (figura~B.3 del anexo~B).
 }
 
 \section{Transferencia entre ciudades (H4)}
@@ -235,7 +238,7 @@ El cociente es la F1 macro entre ciudades dividida entre la referencia. Se estab
 La figura~\ref{fig:res-h4-cociente} muestra el cociente de cada caso y modelo con los hiperparámetros ajustados, incluyendo una línea discontinua que marca el cociente al 0,8. En la tabla~\ref{tab:res-h4-cocientes} se presentan sus valores.
 \\
 
-Para consultar la misma información con los hiperparámetros por defecto, véase la figura~C.6 del anexo~C del documento de anexos.
+Para consultar la misma información con los hiperparámetros por defecto, véase la figura~B.8 del anexo~B, que se entrega por separado.
 \\
 
 \begin{figure}[H]
@@ -562,7 +565,7 @@ Se sigue el mismo criterio del 80\,\% y los mismos 3 estados de la subsección~\
 \textbf{H5} (combinado). No hay ningún refutado con el 40, el 50 y el 60\,\% (9, 8 y 5 no refutados, respectivamente). Con el 75 y el 90\,\% el reparto coincide con el de H2, porque el combinado coincide con el de calle.
 \\
 
-El detalle por caso de cada hipótesis se muestra en las figuras~C.7, C.8 y C.9 del anexo~C del documento de anexos.
+El detalle por caso de cada hipótesis se muestra en las figuras~B.9, B.10 y B.11 del anexo~B, que se entrega por separado.
 \\
 
 
@@ -761,10 +764,10 @@ Con ese nivel, XGBoost ya pierde F1 macro dentro de la ciudad y con la mezclada.
     Entre ciudades & $-$0,5 a 3,3 & $-$39,3 a 1,8 \\
     \bottomrule
   \end{tabularx}
-  \fuente{Elaboración propia a partir de \texttt{ruido-nivel-minimo.csv}. Los valores con el nivel 0,001 por perfil están en la tabla~C.1 del anexo~C.}
+  \fuente{Elaboración propia a partir de \texttt{ruido-nivel-minimo.csv}. Los valores con el nivel 0,001 por perfil están en la tabla~B.10 del anexo~B.}
 \end{table}
 
-Con el nivel 0,001, XGBoost pierde más que los otros tres modelos dentro de la ciudad y con la mezclada, en todos los perfiles y conjuntos. Los otros tres pierden como mucho el 7,7\,\% dentro de la ciudad y el 0,6\,\% con la mezclada. Los valores de cada modelo, perfil y conjunto están en la tabla~C.1 del anexo~C del documento de anexos.
+Con el nivel 0,001, XGBoost pierde más que los otros tres modelos dentro de la ciudad y con la mezclada, en todos los perfiles y conjuntos. Los otros tres pierden como mucho el 7,7\,\% dentro de la ciudad y el 0,6\,\% con la mezclada. Los valores de cada modelo, perfil y conjunto están en la tabla~B.10 del anexo~B, que se entrega por separado.
 \\
 
 Esto es coherente con que las reglas de XGBoost usen umbrales que coinciden o son muy similares a los valores de las puntuaciones, que son pocos y discretos. Aun así, no se ha demostrado que esa sea la causa.

@@ -1,0 +1,41 @@
+\section{Métricas complementarias}
+\label{anx:metricas}
+
+Esta sección recoge la exactitud balanceada y la kappa ponderada cuadrática, que se definen en la subsección~\ref{subsec:dis-metricas} de la memoria y complementan la F1 macro de la tabla~\ref{tab:res-f1-conjunto}. Los criterios de refutación de las hipótesis usan solo la F1 macro.
+\\
+
+\begin{table}[H]
+  \centering
+  \caption{Exactitud balanceada y kappa ponderada cuadrática medias en test por conjunto de variables y modelo, con los hiperparámetros ajustados y el umbral del 50\,\%.}
+  \label{tab:anexo-metricas}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \cabeceratabla Conjunto de variables & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
+    \midrule
+    \filagrupo{5}{Exactitud balanceada}
+    \quad Completo & 0,968 & 0,935 & 0,920 & 0,937 \\
+    \quad Cartográfico y aéreo & 0,815 & 0,867 & 0,839 & 0,864 \\
+    \quad Calle & 0,866 & 0,895 & 0,873 & 0,885 \\
+    \quad Combinado & 0,866 & 0,895 & 0,873 & 0,885 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    \filagrupo{5}{Kappa ponderada cuadrática}
+    \quad Completo & 0,949 & 0,930 & 0,890 & 0,923 \\
+    \quad Cartográfico y aéreo & 0,636 & 0,768 & 0,713 & 0,755 \\
+    \quad Calle & 0,711 & 0,808 & 0,784 & 0,798 \\
+    \quad Combinado & 0,711 & 0,808 & 0,784 & 0,798 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{experiment-matrix-tuned.csv}. Cada valor es la media de todas las estrategias, perfiles y pliegues.}
+\end{table}
+
+La figura~\ref{fig:anexo-diferencia-metricas} muestra la diferencia entre los hiperparámetros ajustados y los de por defecto, por conjunto de variables y modelo, con las tres métricas. La mejora de la regresión logística es clara con la F1 macro y la kappa en el conjunto completo, pero menor con la exactitud balanceada, que incluso baja en el cartográfico y aéreo. En los modelos de árboles no hay mejoras apreciables con ninguna de las tres.
+\\
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/diferencia_por_conjunto_y_metrica.png}
+  \caption{Diferencia de cada métrica entre los hiperparámetros ajustados y los de por defecto, por conjunto de variables y modelo, con el umbral del 50\,\%.}
+  \label{fig:anexo-diferencia-metricas}
+  \fuente{Elaboración propia a partir de \texttt{experiment-matrix-default.csv} y \texttt{experiment-matrix-tuned.csv}.}
+\end{figure}
