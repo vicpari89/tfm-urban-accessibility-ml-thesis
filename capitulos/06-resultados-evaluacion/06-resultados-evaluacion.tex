@@ -828,7 +828,7 @@ Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos co
   \item \sintesisclave{Límite} Los niveles de ruido (0,001, 0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
 }
 
-\section{Contraste de H7 con la pendiente del MDT02}
+\section{Contraste de H7 con la pendiente y la anchura}
 \label{sec:res-h7}
 
 En esta sección se contrasta la hipótesis H7 (tabla~\ref{tab:hipotesis}), que se recuerda a continuación.
@@ -840,7 +840,7 @@ En esta sección se contrasta la hipótesis H7 (tabla~\ref{tab:hipotesis}), que 
 Se refuta si los valores reales no confirman la estimación o el rendimiento es claramente inferior.
 \end{recuadro}
 
-Se contrasta solo con la pendiente y en Albacete (sección~\ref{sec:dis-h7}). Se sustituye la pendiente de los datos originales, que aquí se llama pendiente original, por la calculada con el MDT02, y se vuelven a entrenar los modelos. Como rendimiento claramente inferior se fijó que la F1 macro con el MDT02 baje del 80\,\% de la que se obtiene con la pendiente original.
+Se contrasta primero con la pendiente y en Albacete (sección~\ref{sec:dis-h7}). Se sustituye la pendiente de los datos originales, que aquí se llama pendiente original, por la calculada con el MDT02, y se vuelven a entrenar los modelos. Como rendimiento claramente inferior se fijó que la F1 macro con el MDT02 baje del 80\,\% de la que se obtiene con la pendiente original. Después se hace lo mismo con la anchura calculada con el Catastro (subsección~\ref{subsec:res-h7-anchura}).
 \\
 
 La pendiente longitudinal se ha podido calcular con el MDT02 en 904 de los 916 tramos de Albacete (98,7\,\%), que son los que tienen geometría. Es coherente con la viabilidad del 80\,\% que estima la tabla~\ref{tab:viabilidad}. Esta comparación es descriptiva, porque no se fijó un umbral para la mitad del enunciado de H7 que habla de «confirmar la estimación».
@@ -942,7 +942,7 @@ Este criterio solo compara el MDT02 con la pendiente original. El conjunto carto
 Al añadir la original, mejora en los 16 casos, 0,025 de media. Al añadir la del MDT02, empeora en 15 de los 16, 0,011 de media, y con la pendiente total en 13 de los 16, 0,008 de media.
 \\
 
-Por ello se marca H7 como \veredicto{refutada}, porque al añadir la pendiente del MDT02 el resultado empeora respecto al conjunto sin pendiente, y con la original mejora. Es una decisión que se ha tomado al ver los resultados.
+Por tanto, con el criterio fijado al inicio, H7 se marca como \veredicto{norefutada} para la pendiente. Además, esta comparación con el conjunto sin pendiente no estaba prevista, sino que se hizo al ver los resultados. Por eso se presenta como una observación y no cambia el veredicto. Indica que el MDT02 no sustituye a la pendiente original en el conjunto cartográfico y aéreo, porque al añadirlo el resultado empeora respecto a no tener pendiente, y con la original mejora.
 \\
 
 Esto no quiere decir que el MDT02 no sirva para obtener la pendiente longitudinal. Solo indica que esta extracción no ha permitido sustituir la puntuación de la pendiente del conjunto de datos de Albacete.
@@ -957,18 +957,49 @@ También puede influir la precisión del MDT02. El IGN indica para la segunda co
 Además, solo se ha contrastado la pendiente y en una ciudad (sección~\ref{sec:res-limitaciones}).
 \\
 
+\subsection{Anchura con el Catastro}
+\label{subsec:res-h7-anchura}
+
+La anchura se ha podido calcular con el Catastro (subsección~\ref{subsec:dis-h7-anchura}) en 859 de los 916 tramos de Albacete. Primero se compara la puntuación de anchura del inventario con la calculada, mediante la correlación de Spearman, porque no importa que los valores sean exactamente iguales, sino que los tramos se ordenen más o menos de la misma manera.
+\\
+
+Los valores de la correlación son bastante bajos, de 0,21 a 0,27 según el perfil (0,25 en el global). El que mejor sale es el tráfico diferenciado, donde se ha podido calcular el ancho con las líneas de acera, aunque la correlación es débil (0,24). El coeficiente empeora en las plataformas únicas (0,13) y todavía más en las peatonales, donde es negativo ($-$0,15).
+\\
+
+En estos casos no se ha hecho un tratamiento especial del cálculo de la anchura, y parece que se necesitaría. Quizás no se han tenido en cuenta las regulaciones sobre la plataforma única, o la medición de manzana a manzana no ha sido todo lo buena que se esperaba.
+\\
+
+Aunque la correlación es baja, se hace igualmente el contraste de H7, con el criterio fijado antes de calcular. H7 se refuta en un caso si la F1 macro con la anchura del Catastro es inferior al 80\,\% de la que da la del inventario, con el mismo modelo y el mismo perfil. Se hace con el conjunto completo, donde se sustituye, y con el cartográfico y aéreo, donde se añade.
+\\
+
+Ningún caso queda por debajo del 80\,\%, ni con el conjunto completo ni con el cartográfico y aéreo, así que con este criterio H7 no se refuta. Con el conjunto completo, la F1 macro pasa de 0,954 con la anchura del inventario a 0,943 con la del Catastro, con un cociente de 0,989. Con el cartográfico y aéreo pasa de 0,915 a 0,887, con un cociente de 0,969, y queda por debajo de la F1 sin anchura, que es 0,892.
+\\
+
+Esto no quiere decir que la anchura del Catastro sustituya a la del inventario, solo que con el criterio del 80\,\% no se refuta. Por cómo se planteó H7, la correlación indica que no se ha conseguido acercarse a la puntuación del inventario, o solo de manera débil. Además, el 80\,\% permite perder hasta el 20\,\% de la F1 macro, y el criterio inicial pudo ser demasiado permisivo.
+\\
+
+De todas maneras, hay que considerar que no se ha incluido el mobiliario urbano real, sino que se ha estimado, y eso ha podido hacer que los datos sean bastante diferentes de la realidad. Algunas calles tienen mobiliario y otras no, y en algunas el mobiliario está dispuesto de manera accesible.
+\\
+
+Para mejorar la anchura, una de las ideas es utilizar el mobiliario de la Base Topográfica Urbana (BTU) del visor cartográfico del Ayuntamiento de Albacete. Así se podría calcular mejor la anchura de paso libre de cada calle.
+\\
+
 \Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Conjunto completo} La F1 macro es 0,954 con la pendiente original, 0,940 con la del MDT02 y 0,941 sin pendiente. El cociente es 0,986 y ningún caso baja del 80\,\%.
   \item \sintesisclave{Cartográfico y aéreo} La F1 macro es 0,886 sin pendiente, 0,911 al añadir la original y 0,875 al añadir la del MDT02. El cociente es 0,961 y ningún caso baja del 80\,\%. Añadir la original mejora los 16 casos, y añadir la del MDT02 empeora 15.
-  \item \sintesisclave{H7} Se marca como refutada, con un criterio decidido tras ver los resultados.
-  \item \sintesisclave{Límite} Solo se ha contrastado la pendiente y solo en Albacete.
+  \item \sintesisclave{H7} No se refuta con la pendiente ni con la anchura con el criterio fijado, aunque una observación posterior indica que ninguna de las dos mejora al conjunto cartográfico y aéreo.
+  \item \sintesisclave{Anchura} Calculada con el Catastro en 859 de 916 tramos. La F1 macro es 0,954 con la del inventario y 0,943 con la del Catastro (cociente 0,989), y ningún caso baja del 80\,\%. Con el cartográfico y aéreo es 0,892 sin anchura, 0,915 con la del inventario y 0,887 con la del Catastro.
+  \item \sintesisclave{Límite} Solo se ha contrastado la pendiente y la anchura, y solo en Albacete.
 }
 
 \section{Resumen del contraste de las hipótesis}
 \label{sec:res-resumen}
 
-La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), así que una hipótesis queda no refutada si todos sus casos lo son, refutada si todos se refutan y depende del modelo en el resto. H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}). H7 no se refuta con el criterio fijado, pero se marca como refutada con un criterio añadido tras ver los resultados (subsección~\ref{subsec:res-contraste-h7}).
+La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), así que una hipótesis queda no refutada si todos sus casos lo son, refutada si todos se refutan y depende del modelo en el resto. H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}).
+\\
+
+H7 se marca como no refutada, tanto con la pendiente (MDT02) como con la anchura (Catastro), siguiendo el criterio fijado al inicio (subsecciones~\ref{subsec:res-contraste-h7} y~\ref{subsec:res-h7-anchura}). Sin embargo, la observación posterior indica que ninguna de las dos sustituye a la original en el conjunto cartográfico y aéreo, por lo que este resultado debe leerse con cautela.
 \\
 
 Solo 1 de los casos de H1, H2 y H5 se refuta en los 4 modelos, y el resto no se refuta o depende del modelo. En H4 se refutan 2 de los 8 casos y los otros 6 dependen del modelo.
@@ -1022,7 +1053,9 @@ Con un solo modelo, las 4 hipótesis siguen dependiendo de los casos, con alguna
   \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
   \filagrupo{4}{H7 · Las variables cartográficas públicas sustituyen a las medidas \textit{in situ} (secundaria)}
   \noalign{\penalty10000}
-  La F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la original. & \veredicto{refutada}\newline (criterio posterior) & Con el criterio fijado, ningún caso baja del 80\,\%. Con el criterio posterior, añadir el MDT02 al conjunto cartográfico y aéreo empeora 15 de 16 casos. Solo con la pendiente y en Albacete. & \ref{sec:res-h7} \\
+  \textbf{Pendiente (MDT02).} La F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la original. & \veredicto{norefutada}\newline (criterio fijado) & Ningún caso baja del 80\,\%. En una observación posterior, añadir el MDT02 al conjunto cartográfico y aéreo empeora 15 de 16 casos, y no sustituye a la original. Solo con la pendiente y en Albacete. & \ref{sec:res-h7} \\
+  \arrayrulecolor{black!15}\cmidrule(lr){1-4}\arrayrulecolor{black}
+  \textbf{Anchura (Catastro).} La F1 macro con la anchura del Catastro es inferior al 80\,\% de la del inventario. & \veredicto{norefutada}\newline (criterio fijado) & Ningún caso baja del 80\,\%. En una observación posterior, añadir la del Catastro al conjunto cartográfico y aéreo baja la F1 macro de 0,892 a 0,887 y no sustituye a la del inventario. Solo en Albacete. & \ref{subsec:res-h7-anchura} \\
 \end{longtable}
 \fuentelong{Elaboración propia.}
 \endgroup
@@ -1075,10 +1108,13 @@ XGBoost ya pierde F1 macro con un ruido de 0,001 y, entre ciudades, su F1 macro 
 \textbf{La importancia por perfil.} H6 dice que las dimensiones más importantes cambian según el perfil. Se refuta si cada par de perfiles comparte al menos 2 de sus 3 dimensiones más importantes. Esto ocurre con las 3 medidas de importancia (Gini, permutación y SHAP). Aun así, con Gini y permutación comparten justo 2, que es el mínimo. Además, solo se ha medido con el \textit{random forest} y la partición mezclada (sección~\ref{sec:res-importancia}).
 \\
 
-\textbf{La pendiente del MDT02.} Al usar el MDT02 en lugar de la pendiente original, la F1 macro pierde poco, con cocientes de 0,986 y 0,961 y ningún caso por debajo del 80\,\%. Pero con el conjunto completo la pendiente sugiere pesar poco, y con el cartográfico y aéreo, que no la tiene, la original mejora la F1 macro en los 16 casos y la del MDT02 la empeora en 15. Por ello H7 se marca como refutada, con un criterio decidido tras ver los resultados.
+\textbf{La pendiente del MDT02.} Al usar el MDT02 en lugar de la pendiente original, la F1 macro pierde poco, con cocientes de 0,986 y 0,961 y ningún caso por debajo del 80\,\%. Pero con el conjunto completo la pendiente sugiere pesar poco, y con el cartográfico y aéreo, que no la tiene, la original mejora la F1 macro en los 16 casos y la del MDT02 la empeora en 15. Por ello H7 se marca como no refutada con el criterio fijado al inicio. Sin embargo, la observación posterior indica que el MDT02 no sustituye a la original, por lo que este resultado debe leerse con cautela.
 \\
 
-Esto no quiere decir que el MDT02 no sirva, solo que de momento no sustituye la puntuación de la pendiente original, que incluye también la pendiente transversal. Se podría usar para la pendiente longitudinal, pero para sustituirla haría falta otra fuente para la transversal o refinar el cálculo. Además, solo se ha medido la pendiente y en Albacete (sección~\ref{sec:res-h7}).
+Esto no quiere decir que el MDT02 no sirva, solo que de momento no sustituye la puntuación de la pendiente original, que incluye también la pendiente transversal. Se podría usar para la pendiente longitudinal, pero para sustituirla haría falta otra fuente para la transversal o refinar el cálculo. Además, solo se ha medido en Albacete (sección~\ref{sec:res-h7}).
+\\
+
+\textbf{La anchura del Catastro.} Se ha podido calcular en 859 de los 916 tramos, y H7 no se refuta con el criterio fijado. Pero añadirla al cartográfico y aéreo no mejora la F1 macro (0,887 frente a 0,892 sin ella), y la correlación con el inventario es baja (de 0,21 a 0,27). Merece la pena mejorar el cálculo, por ejemplo con el mobiliario real (subsección~\ref{subsec:res-h7-anchura}).
 \\
 
 \section{Limitaciones}
@@ -1097,8 +1133,8 @@ Estas son las limitaciones que han condicionado los resultados.
   \item \textbf{Análisis por modelo.} Cada modelo se compara con su propio conjunto completo, así que se mide cuánto pierde y no cuál tiene la mejor F1.
   \item \textbf{Contraste estadístico.} No se ha hecho ningún contraste estadístico. El criterio del 80\,\% es una regla fijada de antemano y no una prueba estadística de significación, y con solo 5 pliegues agrupados por calle y 2 ciudades hay pocas repeticiones independientes para hacerla.
   \item \textbf{Análisis de errores.} No se han analizado los tramos mal clasificados ni se ha calculado la matriz de confusión, así que no se sabe qué clases confunden los modelos (sección~\ref{sec:res-resumen}).
-  \item \textbf{H7.} Por falta de tiempo, del objetivo secundario solo se ha obtenido la pendiente del MDT02 en Albacete. No se calcula la pendiente transversal, y el criterio de añadir la pendiente al conjunto cartográfico y aéreo se añadió tras ver los resultados (sección~\ref{sec:res-h7}).
-  \item \textbf{Datos del Catastro.} Por falta de tiempo, no se han comprobado los datos del Catastro (fachadas y línea de acera) para contrastar H7 con otras variables, además de la pendiente (sección~\ref{sec:res-h7}).
+  \item \textbf{H7.} Por falta de tiempo, del objetivo secundario solo se han obtenido la pendiente del MDT02 y la anchura del Catastro, y solo en Albacete. No se calcula la pendiente transversal, y el criterio de añadir la pendiente al conjunto cartográfico y aéreo se añadió tras ver los resultados (sección~\ref{sec:res-h7}).
+  \item \textbf{Datos del Catastro.} La anchura se calcula con una anchura estimada del mobiliario de 0,80~m y un margen del 10\,\%, que son criterios del autor, y el contraste solo se ha hecho con ellos y en Albacete. Tampoco se ha comparado con medidas reales de las aceras (subsección~\ref{subsec:res-h7-anchura}).
   \item \textbf{Visor GIS.} Por falta de tiempo, tampoco se ha desarrollado el visor de predicciones del objetivo secundario OS1 (subsección~\ref{subsec:objetivos-secundarios}).
 \end{itemize}
 
