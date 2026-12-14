@@ -3,7 +3,7 @@
 En este capítulo se indican los pasos seguidos a la hora de elaborar el diseño y la implementación de los algoritmos de los modelos de clasificación.
 \\
 
-Se organiza en seis bloques: los datos de entrada (sección~\ref{sec:dis-datos}), la división de los datos y las métricas (sección~\ref{sec:dis-division-metricas}), los modelos y los experimentos (sección~\ref{sec:dis-modelos-experimentos}), la hiperparametrización (sección~\ref{sec:dis-hiperparametrizacion}), la sustitución de la pendiente por la del MDT02 (sección~\ref{sec:dis-h7}) y la implementación y reproducibilidad (sección~\ref{sec:dis-implementacion}).
+Se organiza en seis bloques: los datos de entrada (sección~\ref{sec:dis-datos}), la división de los datos y las métricas (sección~\ref{sec:dis-division-metricas}), los modelos y los experimentos (sección~\ref{sec:dis-modelos-experimentos}), la hiperparametrización (sección~\ref{sec:dis-hiperparametrizacion}), la sustitución de variables cartográficas (sección~\ref{sec:dis-h7}) y la implementación y reproducibilidad (sección~\ref{sec:dis-implementacion}).
 \\
 
 \section{Datos de entrada}
@@ -664,10 +664,10 @@ Con cada nivel se calcula la pérdida relativa de la F1 macro frente al mismo co
 Este análisis se hace con el umbral de viabilidad del 50\,\%. Con ese umbral el conjunto combinado coincide con el de calle. Los resultados se presentan en la sección~\ref{sec:res-ruido}.
 \\
 
-\section{Sustitución de la pendiente por la del MDT02 (H7)}
+\section{Sustitución de variables cartográficas (OS2 y H7)}
 \label{sec:dis-h7}
 
-En este apartado se explica cómo se comprueba la hipótesis H7, que plantea si las variables obtenidas de cartografía pública pueden sustituir a las medidas \textit{in situ}. Para ello, se centra en la \textbf{pendiente}, que se calcula con el modelo digital del terreno (MDT02)~\parencite{mdt02_segunda_cobertura_cnig}.
+En este apartado se explica cómo se comprueba la hipótesis H7, que plantea si las variables obtenidas de cartografía pública pueden sustituir a las medidas \textit{in situ}. Para ello, se centra en la \textbf{pendiente}, que se calcula con el modelo digital del terreno (MDT02)~\parencite{mdt02_segunda_cobertura_cnig}. Además, se calcula la \textbf{anchura} de las aceras con la cartografía vectorial del Catastro (subsección~\ref{subsec:dis-h7-anchura}).
 \\
 
 \subsection{Datos y alcance}
@@ -733,8 +733,35 @@ Con el conjunto cartográfico y aéreo, que no tiene pendiente, también se comp
 Los resultados se presentan en la sección~\ref{sec:res-h7}.
 \\
 
+\subsection{Anchura con la cartografía del Catastro}
+\label{subsec:dis-h7-anchura}
+
+Además de la pendiente, se calcula la \textbf{anchura} de las aceras con la cartografía vectorial del Catastro~\parencite{catastro_descarga_datos}, únicamente en Albacete. Se usan dos capas. \texttt{ELEMLIN} contiene las líneas de las aceras y \texttt{MASA}, las manzanas.
+\\
+
+La anchura de una acera es la distancia entre su línea y la manzana. El análisis descriptivo del conjunto de datos y el cálculo de la anchura se han realizado en los \textit{notebooks} 0.24 y 0.25, respectivamente. La licencia del Catastro no permite redistribuir los datos originales, y en el repositorio solo se publica el resultado calculado.
+\\
+
+Para medirla se sigue este proceso:
+\begin{itemize}
+  \item Se pone un punto cada metro sobre el eje del tramo.
+  \item Desde cada punto se busca, a cada lado del eje y en perpendicular a él, la primera línea de acera y la primera manzana, hasta una distancia máxima de 20~m.
+  \item Si hay línea de acera a los dos lados, el ancho es la distancia de cada línea a su manzana.
+  \item Si no la hay, como pasa en las calles peatonales y de plataforma única, se mide de una manzana a otra y se considera que todo el ancho es de paso.
+\end{itemize}
+
+\medskip
+Para saber si un tramo cumple se compara su anchura con los 1,80~m que exige la Orden TMA/851/2021 (artículo 5.2). Pero lo que se calcula es el ancho de la acera, y lo que importa es el ancho libre de paso, ya que el mobiliario ocupa parte de ella. Por eso, a cada medida se le resta la anchura estimada del mobiliario, que son 0,80~m (1~m menos 20~cm por el posible error del Catastro).
+\\
+
+Una vez restado el mobiliario, un tramo cumple si el 90\,\% o más de sus puntos llega a 1,80~m. El margen del 10\,\% y la anchura del mobiliario son \textbf{criterios propios}, ya que la Orden no los recoge. Para cada tramo se guarda el número de medidas, la mediana, el mínimo y la proporción de puntos que cumplen.
+\\
+
+Para contrastar H7, esa proporción sustituye a las 4 puntuaciones de anchura del inventario, y es la misma en los 4 perfiles. Se sigue el esquema de la pendiente y el criterio del 80\,\%. El contraste está en el \textit{notebook} 0.26.
+\\
+
 \sintesisdecision{
-  \item \sintesisclave{Alcance} solo la pendiente, calculada con el MDT02 en Albacete (904 de 916 tramos con geometría).
+  \item \sintesisclave{Alcance} la pendiente, calculada con el MDT02 en Albacete (904 de 916 tramos con geometría), y la anchura con el Catastro.
   \item \sintesisclave{Normativa} Orden TMA/851/2021, con trozos de 3 a 10 metros y límites del 10\,\% (3 m), 8\,\% (de 4 a 9 m) y 6\,\% (10 m o más). El tramo cumple si ningún trozo pasa su límite, y se le da 1,0 (cumple) o 0,1 (no cumple).
   \item \sintesisclave{Variantes} original, MDT02 (cumple o no la normativa por segmentos), sin pendiente y MDT02 total (desnivel de la calle entera entre su longitud), con los 4 modelos, los 4 perfiles y los 5 pliegues de la validación cruzada.
   \item \sintesisclave{Refutación} la F1 macro con el MDT02 es inferior al 80\,\% de la original, en 16 casos (4 modelos por 4 perfiles), con el conjunto completo y con el cartográfico y aéreo. Tras ver los resultados se añadió que el MDT02 no mejore la F1 macro del conjunto cartográfico y aéreo al añadirlo, como hace la original (subsección~\ref{subsec:res-contraste-h7}).}
