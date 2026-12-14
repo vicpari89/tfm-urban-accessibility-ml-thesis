@@ -739,7 +739,7 @@ Los resultados se presentan en la sección~\ref{sec:res-h7}.
 Además de la pendiente, se calcula la \textbf{anchura} de las aceras con la cartografía vectorial del Catastro~\parencite{catastro_descarga_datos}, únicamente en Albacete. De sus capas se usan \texttt{ELEMLIN}, que contiene las líneas de las aceras, y \texttt{MASA}, que contiene las manzanas.
 \\
 
-La anchura de una acera se calcula como la distancia entre su línea y la manzana. El análisis descriptivo del conjunto de datos y el cálculo de la anchura se han realizado en los \textit{notebooks} 0.24 y 0.25, respectivamente.
+La anchura de una acera se calcula como la distancia entre su línea y la manzana. El análisis descriptivo del conjunto de datos y el cálculo de la anchura se han realizado en los \textit{notebooks} 0.24 y 0.25, respectivamente. La licencia del Catastro no permite redistribuir los datos originales, por lo que en el repositorio solo se publica el resultado calculado.
 \\
 
 Para medirla se sigue este proceso:
@@ -755,6 +755,9 @@ Para saber si un tramo cumple se compara su anchura con los 1,80~m que exige la 
 \\
 
 Una vez restado el mobiliario, un tramo cumple cuando el 90\,\% o más de sus puntos llega a los 1,80~m. El margen del 10\,\% y la anchura estimada del mobiliario son \textbf{criterios propios}, ya que la Orden no los recoge. Para cada tramo se guarda el número de medidas, la mediana y el mínimo del ancho, y la proporción de puntos que cumplen.
+\\
+
+Para contrastar H7, esa proporción sustituye a las 4 puntuaciones de anchura del inventario, y es la misma en los 4 perfiles. Se usan los tramos con medida, y se sigue el esquema de la pendiente, con los 4 modelos, los 4 perfiles, los 5 pliegues, los dos conjuntos de variables y el criterio del 80\,\%. El contraste está en el \textit{notebook} 0.26.
 \\
 
 \sintesisdecision{
