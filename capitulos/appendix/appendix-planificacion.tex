@@ -1,0 +1,124 @@
+\section{Planificación y riesgos del proyecto}
+\label{anx:planificacion}
+
+Se ha realizado una \textbf{planificación según la carga de 12 créditos ECTS}, equivalentes a 300 horas de dedicación, distribuyendo la carga de trabajo en las 15 semanas lectivas disponibles.
+
+La estructuración del trabajo se ha realizado utilizando \textbf{paquetes de trabajo (WP)}, que se han basado principalmente en las entregas establecidas en las pruebas de evaluación continua de la UOC, incluyendo una serie de \textbf{hitos} para reflejar la evolución incremental del trabajo tanto en el estudio del estado del arte y en el diseño e implementación del mismo.
+
+Además, se han incluido paquetes de trabajo para los \textbf{objetivos secundarios}, planificados inicialmente como opcionales.
+
+\subsection{Calendario del trabajo}\label{anx:calendario}
+
+En primer lugar, se muestra en la tabla~\ref{tab:planificacion_tfm} la división de las tareas a realizar durante el trabajo, descompuestas en \textbf{6 paquetes de trabajo principales}, indicando el número de créditos ECTS y horas, y a qué entrega de evaluación continua se corresponden. Para el hito de implementación (WP3), se ha realizado una \textbf{división inicial en subfases}, que podría verse actualizada una vez se consolide la investigación del estado del arte (WP2).
+
+\begingroup
+\scriptsize
+\setlength{\extrarowheight}{1pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-6.6cm-10\tabcolsep\relax} >{\centering\arraybackslash}p{1.5cm} >{\centering\arraybackslash}p{2.4cm} >{\centering\arraybackslash}p{1.1cm}}
+\caption{Planificación del proyecto y distribución de carga ECTS}\label{tab:planificacion_tfm}\\
+\toprule
+\cabeceratabla
+\textbf{WP} & \textbf{Tarea y descripción detallada} & \textbf{Carga} & \textbf{Fechas} & \textbf{UOC} \\
+\midrule
+\endfirsthead
+\toprule
+\cabeceratabla
+\textbf{WP} & \textbf{Tarea y descripción detallada} & \textbf{Carga} & \textbf{Fechas} & \textbf{UOC} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+    WP1 & \textbf{Definición y objetivos:} planteamiento inicial, problemática, alineación de objetivos, metodología y planificación temporal. & \makecell{0.6 ECTS \\ (15 h)} & 24 sep - 04 oct & PEC1 \\
+\midrule
+    WP2.1 & \textbf{Análisis legal:} estudio de legislación y normativa sobre accesibilidad e infraestructura urbana, extrayendo requisitos. & \makecell{0.6 ECTS \\ (15 h)} & 05 oct - 12 oct & PEC2 \\
+    WP2.2 & \textbf{Estado del arte:} revisión de literatura sobre evaluación de la accesibilidad urbana, aprendizaje automático con datos tabulares, perfiles de usuario, validación entre ciudades y extracción de variables desde datos cartográficos. & \makecell{1.0 ECTS \\ (25 h)} & 13 oct - 25 oct & PEC2 \\
+\midrule
+    WP3.1 & \textbf{Preparación de datos:} recopilación de los datos de Albacete y Algeciras, análisis de los parámetros medidos, selección y categorización de los relevantes según puedan obtenerse potencialmente de fuentes cartográficas públicas, de imágenes aéreas, de imágenes a pie de calle o solo in situ, limpieza y preparación para el entrenamiento y la evaluación de los modelos. & \makecell{0.8 ECTS \\ (20 h)} & 19 oct - 03 nov & PEC3 \\
+    WP3.2 & \textbf{Métricas y características:} definición de los indicadores y fórmulas de evaluación a partir de la normativa, y construcción de los conjuntos de características (cartográficas y aéreas, a pie de calle y de campo). & \makecell{0.6 ECTS \\ (15 h)} & 26 oct - 10 nov & PEC3 \\
+    WP3.3 & \textbf{Entrenamiento de modelos:} entrenamiento de modelos de aprendizaje automático de clasificación de accesibilidad con los distintos conjuntos de características. & \makecell{1.2 ECTS \\ (30 h)} & 03 nov - 24 nov & PEC3 \\
+    WP3.4 & \textbf{Comparativa y ajuste:} comparación de los modelos entre sí y entre los distintos conjuntos de características, y ajuste de hiperparámetros. & \makecell{0.8 ECTS \\ (20 h)} & 11 nov - 24 nov & PEC3 \\
+    WP3.5 & \textbf{Validación e iteración:} evaluación frente al conjunto de prueba, análisis de errores y ajuste continuo de hiperparámetros. & \makecell{0.6 ECTS \\ (15 h)} & 13 nov - 05 dic & PEC3 \\
+    WP3.6 & \textbf{Interpretación de resultados:} análisis e interpretación de los resultados para responder a las preguntas de investigación, en términos de la accesibilidad de las vías urbanas y de la efectividad de la selección de características. & \makecell{0.6 ECTS \\ (15 h)} & 25 nov - 05 dic & PEC3 \\
+\rowcolor{gray!15}
+    --- & \textbf{Descanso:} pausa planificada sin carga lectiva ni entregas asignadas. & \makecell{0.0 ECTS \\ (0 h)} & 02 dic - 07 dic & --- \\
+\rowcolor{gray!6}
+    \multicolumn{5}{l}{\textit{Objetivos secundarios (de valor añadido, condicionados al tiempo disponible y a la evolución del proyecto)}} \\
+    WP3.7 (OS1) & \textbf{Integración con el callejero:} realización de la integración del modelo con los datos geográficos del callejero de una ciudad, para poder incorporar los resultados del análisis al visor. & \makecell{0.4 ECTS \\ (10 h)} & 08 dic - 11 dic & PEC3 \\
+    WP3.8 (OS1) & \textbf{Visor GIS e interfaz:} desarrollo de un visor geográfico interactivo para la representación gráfica sobre mapas de la red urbana. & \makecell{0.4 ECTS \\ (10 h)} & 10 dic - 14 dic & PEC3 \\
+    WP3.9 (OS2) & \textbf{Variables a partir de cartografía pública:} cálculo, para los tramos que dispongan de geometría (completa en Albacete y parcial en Algeciras), de variables a partir de fuentes cartográficas públicas (pendiente del MDT, anchura de la vía del catastro e intersecciones del callejero) y comprobación de si los valores reales confirman la estimación de viabilidad y pueden sustituir a las variables medidas in situ en el modelo. & \makecell{0.8 ECTS \\ (20 h)} & 08 dic - 15 dic & PEC3 \\
+\midrule
+    WP4 & \textbf{Redacción memoria:} consolidación y redacción de la memoria final del TFM, estructurando metodología y resultados. & \makecell{1.6 ECTS \\ (40 h)} & 16 dic - 27 dic & PEC4 \\
+\midrule
+    WP5 & \textbf{Presentación vídeo:} elaboración del guion, soporte visual y grabación del recurso audiovisual requerido para la defensa. & \makecell{1.0 ECTS \\ (25 h)} & 28 dic - 05 ene & PEC5 \\
+\midrule
+    WP6 & \textbf{Defensa oral:} ensayo, preparación de respuestas a posibles objeciones del tribunal y exposición oral final del proyecto. & \makecell{1.0 ECTS \\ (25 h)} & 06 ene - 21 ene & PEC6 \\
+\midrule
+    & \textbf{Total} & \textbf{12.0 ECTS (300 h)} & 24 sep - 21 ene & \\
+\end{longtable}
+\endgroup
+
+En segundo lugar se presenta el \textbf{cronograma del proyecto}, incluyendo tanto los paquetes de trabajo como hitos de entrega, se detalla en el diagrama de Gantt de la figura~\ref{fig:gantt_tfm}. En color azul se encuentran las entregas principales, mientras que las entregas secundarias se indican con barras discontinuas.
+
+\input{capitulos/01-introduccion/figuras/gantt_tfm}
+
+
+\subsection{Identificación de riesgos}\label{anx:riesgos}
+Con el fin de asegurar el cumplimiento de la planificación, así como la consecución de los hitos de entrega académicos, se ha realizado una matriz de evaluación de posibles riesgos (tabla~\ref{tab:identificacion_riesgos}) que pueden tener impacto en la elaboración del trabajo, incluyendo qué probabilidad tienen de producirse, qué impacto pueden tener en el proyecto, y el plan de contingencia a seguir si se producen.
+
+Los principales riesgos identificados han estado centrados en la incertidumbre de la calidad de entrenamiento y predicción de los modelos de aprendizaje automático, así como la priorización de objetivos principales frente a los secundarios.
+
+\begingroup
+\footnotesize
+\setlength{\extrarowheight}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.8cm} >{\centering\arraybackslash}p{2.1cm} >{\raggedright\arraybackslash}p{\dimexpr(\textwidth-4.9cm-8\tabcolsep)/2\relax} >{\raggedright\arraybackslash}p{\dimexpr(\textwidth-4.9cm-8\tabcolsep)/2\relax}}
+  \caption{Matriz de identificación de riesgos y planes de contingencia}\label{tab:identificacion_riesgos}\\
+  \toprule
+  \cabeceratabla
+  \textbf{Factor de riesgo} & \textbf{Prob. / Impacto} & \textbf{Impacto en el proyecto} & \textbf{Plan de contingencia} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \cabeceratabla
+  \textbf{Factor de riesgo} & \textbf{Prob. / Impacto} & \textbf{Impacto en el proyecto} & \textbf{Plan de contingencia} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+    
+    \textbf{Dificultad en el análisis de los conjuntos de datos de Albacete o Algeciras} & 
+    Media/Alto & 
+    Constituye uno de los principales riesgos del proyecto al ser el punto de inicio del resto del sistema. Problemas posibles: las variables no tienen descripción clara por lo que puede dificultar su interpretación y análisis, así como la dificultad de comparar ambos conjuntos de datos. & 
+    Análisis inicial de los datos en la segunda entrega del proyecto, y consulta con el tutor o con el equipo que ha generado la información de los conjuntos de datos.
+    Generación de variables derivadas para facilitar el análisis y comparación de los conjuntos de datos. \\
+    \midrule
+    
+    \textbf{Tiempos elevados de entrenamiento de modelos} & 
+    Media/Medio & 
+    Los trabajos de ciencia de datos se basan en la experimentación y prueba continua, por lo que el tiempo de entrenamiento constituye una variable importante en la consecución de objetivos. Con tiempos de entrenamiento elevados, se reduce el número de iteraciones que se pueden realizar y validar. & 
+    Priorización del uso de modelos con mejor optimización, utilizando modelos basados en árboles de decisión de bajo coste computacional (subsección~\ref{subsec:ml-tabular}), que se pueden entrenar en un equipo convencional sin aceleración por GPU. \\
+    \midrule
+    
+    \textbf{No llegar a tiempo para completar los objetivos secundarios} & 
+    Media/Bajo & 
+    En caso de que la planificación de los objetivos principales no se cumpla a tiempo, hay un riesgo de que se extienda el tiempo dedicado a estos objetivos, influyendo en el tiempo disponible para realizar los objetivos secundarios del proyecto. & 
+    Dar prioridad a los hitos principales, extendiendo la dedicación en el cronograma y reevaluando cada semana el estado de los hitos secundarios en la planificación. \\
+    \midrule
+
+    \textbf{Dificultad en obtener datos de cartografía pública} &
+    Alta/Bajo &
+    La obtención de datos de cartografía pública que sean útiles para los modelos, así como la precisión de los datos es un riesgo que puede darse, así como enlazar los datos extraídos con las variables disponibles. &
+    No añadir todas las fuentes cartográficas a la vez, y realizar previamente un análisis de viabilidad. Al ser OS2 un objetivo secundario, las hipótesis principales se evalúan con la estimación de viabilidad. \\
+    \midrule
+
+    \textbf{Indisponibilidad personal por vacaciones planificadas} & 
+    Alta/Medio & 
+    Se ha incluido en el calendario un período de descanso de una semana (del 2 al 7 de diciembre) por un período vacacional planificado, lo que puede afectar al tiempo disponible para la realización del proyecto. & 
+    Adelanto de la fase implementación (WP3) respecto a lo indicado por el calendario de entregas de la UOC. \\
+    
+    
+\end{longtable}
+\endgroup

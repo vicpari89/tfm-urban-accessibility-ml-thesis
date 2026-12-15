@@ -4,6 +4,9 @@
 % after tfm-estilo, which resets \graphicspath
 \graphicspath{{capitulos/01-introduccion/figuras/}{capitulos/02-01-marco-legal/figuras/}{capitulos/02-02-caracteristicas-accesibilidad/figuras/}{figuras/}{plantilla-uoc/}{sistema-diseno/}{../capitulos/01-introduccion/figuras/}{../capitulos/02-01-marco-legal/figuras/}{../capitulos/02-02-caracteristicas-accesibilidad/figuras/}{../figuras/}{../plantilla-uoc/}{../sistema-diseno/}}
 \addbibresource{referencias.bib}
+% referencias que solo se citan en los anexos: salen en la bibliografía de cada anexo y no en la de la memoria
+\DeclareBibliographyCategory{soloanexos}
+\addtocategory{soloanexos}{claude,gemini,cscae_fundacion_once_2024,ine_edad_2020}
 % las obras sin fecha se citan como (Autor, sin fecha), no con el año de consulta
 \DeclareLabeldate{\field{date}\field{eventdate}\field{origdate}\literal{nodate}}
 % separación ligera entre párrafos (la sangría y el interlineado son los de la plantilla)

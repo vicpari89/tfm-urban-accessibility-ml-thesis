@@ -51,15 +51,15 @@ Para compilar la memoria en LaTeX y trabajar con los ficheros fuente, necesitas:
 
 ### Generar los PDF de la memoria y los anexos
 
-El trabajo se entrega en 3 PDF: la memoria, los anexos A y B (`TFM_Anexos.tex`) y el anexo C (`TFM_Anexo_C.tex`).
+El trabajo se entrega en 4 PDF: la memoria y los anexos A, B y C, cada uno en su fichero (`TFM_Anexo_A.tex`, `TFM_Anexo_B.tex` y `TFM_Anexo_C.tex`).
 
 ```bash
 # Clonar el repositorio
 git clone <URL_DEL_REPOSITORIO>
 cd tfm-victor-pariente-ciencia-de-datos-uoc
 
-# Compilar los 3 PDF (en este orden: cada uno lee las referencias del anterior)
-latexmk -pdf TFM_Victor_Pariente_Gonzalez.tex TFM_Anexos.tex TFM_Anexo_C.tex
+# Compilar los 4 PDF (en este orden: cada uno lee las referencias del anterior)
+latexmk -pdf TFM_Victor_Pariente_Gonzalez.tex TFM_Anexo_A.tex TFM_Anexo_B.tex TFM_Anexo_C.tex
 ```
 
 Los PDF generados estarán en `build/`:
@@ -67,18 +67,20 @@ Los PDF generados estarán en `build/`:
 | Documento | Fichero | Contenido |
 |---|---|---|
 | Memoria | `build/TFM_Victor_Pariente_Gonzalez.pdf` | Capítulos 1 a 7 |
-| Anexos A y B | `build/TFM_Anexos.pdf` | A: repositorios y gestión del proyecto. B: material complementario |
+| Anexo A | `build/TFM_Anexo_A.pdf` | Repositorios, gestión del proyecto, metodología de ingeniería de software, y planificación y riesgos |
+| Anexo B | `build/TFM_Anexo_B.pdf` | Material complementario: requisitos, figuras y métricas del capítulo 6, e impacto en sostenibilidad |
 | Anexo C | `build/TFM_Anexo_C.pdf` | Uso de inteligencia artificial generativa y *skill* de auditoría |
 
 Para compilar solo uno:
 
 ```bash
 latexmk -pdf TFM_Victor_Pariente_Gonzalez.tex   # solo la memoria
-latexmk -pdf TFM_Anexos.tex                     # anexos A y B
+latexmk -pdf TFM_Anexo_A.tex                     # anexo A
+latexmk -pdf TFM_Anexo_B.tex                     # anexo B
 latexmk -pdf TFM_Anexo_C.tex                    # anexo C
 ```
 
-Los anexos citan tablas y figuras de la memoria, y el anexo C también las del anexo B. Si se compila uno solo, tienen que existir antes los ficheros auxiliares (`build/*.aux`) de los anteriores. En caso contrario, las referencias salen como «??» hasta compilarlos todos en el orden indicado.
+Los anexos citan tablas y figuras de la memoria, y el anexo C también las de los anexos A y B. Si se compila uno solo, tienen que existir antes los ficheros auxiliares (`build/*.aux`) de los anteriores. En caso contrario, las referencias salen como «??» hasta compilarlos todos en el orden indicado.
 
 El mismo comando lo ejecuta el *workflow* `.github/workflows/build-pdf.yml` en GitHub, y sube los 3 PDF a la *release*.
 
@@ -102,7 +104,7 @@ mkdir -p build
 ```
 .
 ├── TFM_Victor_Pariente_Gonzalez.tex         # Documento principal LaTeX
-├── TFM_Anexos.tex, TFM_Anexo_C.tex          # Anexos A y B, y anexo C (PDF aparte cada uno)
+├── TFM_Anexo_A.tex, TFM_Anexo_B.tex, TFM_Anexo_C.tex  # Anexos A, B y C (PDF aparte cada uno)
 ├── capitulos/                               # Capítulos de la memoria
 │   ├── 01-introduccion/
 │   │   ├── 01-introduccion.tex             # Capítulo: Introducción y motivación
@@ -120,7 +122,7 @@ mkdir -p build
 │   ├── 07-conclusiones-trabajos-futuros/
 │   ├── 08-glosario/
 │   ├── 09-bibliografia/
-│   └── appendix/                           # Secciones de los anexos (repositorios, requisitos, figuras, métricas, IA y skill)
+│   └── appendix/                           # Secciones de los anexos (repositorios, metodología, planificación, requisitos, figuras, métricas, impacto, IA y skill)
 ├── figuras/                                 # Imágenes globales (no específicas de capítulos)
 ├── plantilla-uoc/                           # Plantilla LaTeX de UOC
 ├── build/                                   # Directorio de salida (archivos compilados)
