@@ -1,4 +1,4 @@
-\documentclass[IB]{TFUOC}%IB: CASTELLANO, CAT: CATALÁN, ENG: ANGLÈS
+\documentclass[IB,a4paper]{TFUOC}%IB: CASTELLANO, CAT: CATALÁN, ENG: ANGLÈS
 
 \usepackage[bibliografia,tabla]{tfm-estilo}
 % after tfm-estilo, which resets \graphicspath
@@ -6,6 +6,8 @@
 \addbibresource{referencias.bib}
 % las obras sin fecha se citan como (Autor, sin fecha), no con el año de consulta
 \DeclareLabeldate{\field{date}\field{eventdate}\field{origdate}\literal{nodate}}
+% separación ligera entre párrafos (la sangría y el interlineado son los de la plantilla)
+\setlength{\parskip}{0.25\baselineskip plus 1pt minus 1pt}
 \usepackage{multicol}
 \usepackage{booktabs}
 \usepackage{colortbl}
