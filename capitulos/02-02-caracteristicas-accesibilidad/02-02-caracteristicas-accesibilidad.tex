@@ -3,7 +3,7 @@
 \label{sec:caracteristicas}
 % =====================================================================
 
-Esta sección explica los conceptos de cada categoría de características del entorno urbano accesible y su correspondencia con las columnas de los conjuntos de datos de Albacete y Algeciras (tabla~B.13 del anexo~B). Los requisitos y los incumplimientos habituales de cada categoría se recogen también en el anexo~B, y la viabilidad de obtener estos parámetros a partir de imágenes se analiza en la sección~\ref{sec:viabilidad}.
+Esta sección explica los conceptos de cada categoría de características del entorno urbano accesible y su correspondencia con las columnas de los conjuntos de datos de Albacete y Algeciras (tabla~C.2 del anexo~C). Los requisitos y los incumplimientos habituales de cada categoría se recogen también en el anexo~B, y la viabilidad de obtener estos parámetros a partir de imágenes se analiza en la sección~\ref{sec:viabilidad}.
 
 De las ocho categorías analizadas, seis se corresponden con dimensiones puntuadas en ambas ciudades (siete dimensiones, ya que el itinerario peatonal accesible incluye pendiente y anchura): itinerario peatonal accesible, pavimentos, cruces, mobiliario, señalización e iluminación. Obras y plataforma única no están puntuadas, y el transporte, que solo se puntúa en Albacete, queda fuera del análisis de viabilidad (sección~\ref{sec:viabilidad}).
 
@@ -59,7 +59,7 @@ La guía de la ONCE distingue dos tipos \parencite{once_2024}: \textbf{tránsito
 
 Para poder evaluar con qué datos se cuenta para la realización del trabajo, se realiza un análisis exploratorio de los conjuntos de datos aportados por el tutor, de las ciudades de Albacete y Algeciras. Son los resultados de los análisis de accesibilidad del viario urbano (y de los edificios públicos) realizados por los equipos técnicos contratados por los ayuntamientos.
 
-Al realizar el análisis exploratorio, en ambas ciudades se observaron patrones similares en cuanto a las variables evaluadas y las variables de resultados o clase, por lo que se ha inferido que existe una metodología común para realizar estos análisis o que los ha realizado la misma empresa. Tras consultar la Plataforma de Contratación del Estado, se ha podido verificar que en ambas ciudades la empresa adjudicataria de los contratos fue la misma, ACCESIA~\parencite{contrato_albacete_2021,contrato_algeciras_2025}. Los expedientes se recogen en la tabla~B.14 del anexo~B.
+Al realizar el análisis exploratorio, en ambas ciudades se observaron patrones similares en cuanto a las variables evaluadas y las variables de resultados o clase, por lo que se ha inferido que existe una metodología común para realizar estos análisis o que los ha realizado la misma empresa. Tras consultar la Plataforma de Contratación del Estado, se ha podido verificar que en ambas ciudades la empresa adjudicataria de los contratos fue la misma, ACCESIA~\parencite{contrato_albacete_2021,contrato_algeciras_2025}. Los expedientes se recogen en la tabla~C.3 del anexo~C.
 
 \subsection{Resultados del análisis exploratorio}
 
@@ -96,14 +96,14 @@ Además, la clase de Algeciras la asigna la empresa y la de Albacete la calcula 
 
 Para poder distinguir de qué manera diferente afecta cada dimensión a cada tipo de diversidad, se va a utilizar el marco \gls{DALCO}, definido en la norma UNE 170001-1 \parencite{une_170001_1_2007}.
 
-Este marco contiene los requisitos que se deben cumplir en cada acción para completar la accesibilidad universal en el entorno. Sus cuatro acciones son la deambulación (desplazarse de un sitio a otro), la aprehensión (coger o asir alguna cosa), la localización (averiguar el lugar preciso en el que está algo o alguien) y la comunicación (intercambiar la información necesaria para el desarrollo de una actividad), y se detallan en la tabla~B.15 del anexo~B.
+Este marco contiene los requisitos que se deben cumplir en cada acción para completar la accesibilidad universal en el entorno. Sus cuatro acciones son la deambulación (desplazarse de un sitio a otro), la aprehensión (coger o asir alguna cosa), la localización (averiguar el lugar preciso en el que está algo o alguien) y la comunicación (intercambiar la información necesaria para el desarrollo de una actividad), y se detallan en la tabla~C.4 del anexo~C.
 
 \subsection{Qué se espera que pese más en cada dimensión y requisito}
 \label{subsec:peso-esperado}
 
-Teniendo en cuenta los requisitos y las acciones DALCO, se puede inferir qué características de cada dimensión tienen más importancia para cada perfil. Por ejemplo, el \glslink{avisador-acustico}{avisador acústico} de los semáforos es más importante para una persona ciega que para otros perfiles de diversidad, y la pendiente de un vado importa más a una persona en silla de ruedas. La tabla~B.16 del anexo~B muestra, para cada característica definida en la sección~\ref{sec:caracteristicas} a partir de la Orden TMA/851/2021~\parencite{mitma_orden_tma851_2021}, el grado de importancia que tiene en cada una de las diversidades funcionales.
+Teniendo en cuenta los requisitos y las acciones DALCO, se puede inferir qué características de cada dimensión tienen más importancia para cada perfil. Por ejemplo, el \glslink{avisador-acustico}{avisador acústico} de los semáforos es más importante para una persona ciega que para otros perfiles de diversidad, y la pendiente de un vado importa más a una persona en silla de ruedas. La tabla~C.5 del anexo~C muestra, para cada característica definida en la sección~\ref{sec:caracteristicas} a partir de la Orden TMA/851/2021~\parencite{mitma_orden_tma851_2021}, el grado de importancia que tiene en cada una de las diversidades funcionales.
 
-Se trata de una clasificación propia, intuyendo el grado de importancia de cada característica, por lo que podría ser recomendable que fuera revisada por una persona especialista en accesibilidad. Esta importancia esperada se contrastará con la importancia obtenida en los modelos entrenados para cada perfil (H6). Como el conjunto unificado agrupa los cinco perfiles de la tabla~B.16 en tres (sección~\ref{subsec:arq-unificacion-datos}), la comparación se realiza a nivel de esos tres perfiles: funcional agrupa silla de ruedas y movilidad reducida, sensorial agrupa visual e hipoacusia, y cognitiva se mantiene. La tabla~\ref{tab:peso-dimensiones} resume el resultado por dimensión.
+Se trata de una clasificación propia, intuyendo el grado de importancia de cada característica, por lo que podría ser recomendable que fuera revisada por una persona especialista en accesibilidad. Esta importancia esperada se contrastará con la importancia obtenida en los modelos entrenados para cada perfil (H6). Como el conjunto unificado agrupa los cinco perfiles de la tabla~C.5 en tres (sección~\ref{subsec:arq-unificacion-datos}), la comparación se realiza a nivel de esos tres perfiles: funcional agrupa silla de ruedas y movilidad reducida, sensorial agrupa visual e hipoacusia, y cognitiva se mantiene. La tabla~\ref{tab:peso-dimensiones} resume el resultado por dimensión.
 
 % =====================================================================
 \section{Datos cartográficos públicos}
@@ -137,7 +137,7 @@ El visor de Albacete tiene la posibilidad de exportar los datos en formato \gls{
     \bottomrule
   \end{tabularx}
   \notatabla{Requisitos «sí» en todas las columnas de cada perfil, sobre el total de la dimensión. En negrita, más de la mitad.}
-  \fuente{elaboración propia a partir de la tabla~B.16 del anexo~B.}
+  \fuente{elaboración propia a partir de la tabla~C.5 del anexo~C.}
 \end{table}
 
 Estas geometrías se han incorporado al análisis exploratorio de los datos. En Albacete, la mayoría de tramos y calles del conjunto de datos inicial tienen geometría disponible (12 calles no la tienen). En Algeciras solo 285 de las 506 calles (el 56\,\%) tienen geometría en el KML, y las 221 restantes se pueden completar con OpenStreetMap (sección~\ref{subsec:arq-limpieza-transformacion}).
@@ -194,13 +194,13 @@ Idealmente, el grado se podrá calcular empíricamente con modelos de visión co
     Iluminación & 0\,\% & 15\,\% & 30\,\% & Los niveles y la uniformidad solo serían estimables con imágenes nocturnas. \\
     \bottomrule
   \end{tabularx}
-  \notatabla{Porcentaje medio de los requisitos de cada dimensión, redondeado a múltiplos de 5. Estimación subjetiva del autor. El detalle por requisito está en la tabla~B.17 del anexo~B.}
+  \notatabla{Porcentaje medio de los requisitos de cada dimensión, redondeado a múltiplos de 5. Estimación subjetiva del autor. El detalle por requisito está en la tabla~C.6 del anexo~C.}
   \fuente{elaboración propia.}
 \end{table}
 
-El detalle de cada requisito se recoge en la tabla~B.17 del anexo~B. Transporte, que solo existe en Albacete, no se incluye porque no se describe en la sección~\ref{sec:caracteristicas}.
+El detalle de cada requisito se recoge en la tabla~C.6 del anexo~C. Transporte, que solo existe en Albacete, no se incluye porque no se describe en la sección~\ref{sec:caracteristicas}.
 
-Según esta estimación, \textbf{ninguna dimensión se puede obtener por completo} a partir de imágenes, aunque algunas se quedan bastante cerca. Ningún requisito llega al 100\,\% desde ambos tipos de imagen, salvo las isletas de refugio, por los problemas que pueden presentar las imágenes, como la vegetación u otros obstáculos que oculten la escena (tabla~B.17 del anexo~B).
+Según esta estimación, \textbf{ninguna dimensión se puede obtener por completo} a partir de imágenes, aunque algunas se quedan bastante cerca. Ningún requisito llega al 100\,\% desde ambos tipos de imagen, salvo las isletas de refugio, por los problemas que pueden presentar las imágenes, como la vegetación u otros obstáculos que oculten la escena (tabla~C.6 del anexo~C).
 
 La dimensión más viable es la anchura, sobre todo a pie de calle (95\,\%; desde el aire, 45\,\%). El porcentaje aéreo es bajo porque incluye la altura libre de paso, que solo se aprecia a nivel de calle; la anchura libre de paso, por sí sola, alcanza el 90\,\% en ambos casos. Desde el aire, lo más alto son los cruces (70\,\%), el mobiliario (65\,\%) y la anchura (45\,\%). A pie de calle, tras la anchura, destacan el mobiliario (80\,\%), la señalización (50\,\%) y los cruces (50\,\%).
 

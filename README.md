@@ -51,15 +51,15 @@ Para compilar la memoria en LaTeX y trabajar con los ficheros fuente, necesitas:
 
 ### Generar los PDF de la memoria y los anexos
 
-El trabajo se entrega en 4 PDF: la memoria y los anexos A, B y C, cada uno en su fichero (`TFM_Anexo_A.tex`, `TFM_Anexo_B.tex` y `TFM_Anexo_C.tex`).
+El trabajo se entrega en 5 PDF: la memoria y los anexos A, B, C y D, cada uno en su fichero (`TFM_Anexo_A.tex`, `TFM_Anexo_B.tex`, `TFM_Anexo_C.tex` y `TFM_Anexo_D.tex`).
 
 ```bash
 # Clonar el repositorio
 git clone <URL_DEL_REPOSITORIO>
 cd tfm-victor-pariente-ciencia-de-datos-uoc
 
-# Compilar los 4 PDF (en este orden: cada uno lee las referencias del anterior)
-latexmk -pdf TFM_Victor_Pariente_Gonzalez.tex TFM_Anexo_A.tex TFM_Anexo_B.tex TFM_Anexo_C.tex
+# Compilar los 5 PDF (en este orden: cada uno lee las referencias del anterior)
+latexmk -pdf TFM_Victor_Pariente_Gonzalez.tex TFM_Anexo_A.tex TFM_Anexo_B.tex TFM_Anexo_C.tex TFM_Anexo_D.tex
 ```
 
 Los PDF generados estarán en `build/`:
@@ -69,7 +69,8 @@ Los PDF generados estarán en `build/`:
 | Memoria | `build/TFM_Victor_Pariente_Gonzalez.pdf` | Capítulos 1 a 7 |
 | Anexo A | `build/TFM_Anexo_A.pdf` | Repositorios, gestión del proyecto, metodología de ingeniería de software, y planificación y riesgos |
 | Anexo B | `build/TFM_Anexo_B.pdf` | Material complementario: requisitos, figuras y métricas del capítulo 6, e impacto en sostenibilidad |
-| Anexo C | `build/TFM_Anexo_C.pdf` | Uso de inteligencia artificial generativa y *skill* de auditoría |
+| Anexo C | `build/TFM_Anexo_C.pdf` | Material complementario de los capítulos 2 y 3: marco normativo, tablas de datos y de viabilidad, y tablas de la revisión del estado del arte |
+| Anexo D | `build/TFM_Anexo_D.pdf` | Uso de inteligencia artificial generativa y *skill* de auditoría |
 
 Para compilar solo uno:
 
@@ -78,9 +79,10 @@ latexmk -pdf TFM_Victor_Pariente_Gonzalez.tex   # solo la memoria
 latexmk -pdf TFM_Anexo_A.tex                     # anexo A
 latexmk -pdf TFM_Anexo_B.tex                     # anexo B
 latexmk -pdf TFM_Anexo_C.tex                    # anexo C
+latexmk -pdf TFM_Anexo_D.tex                    # anexo D
 ```
 
-Los anexos citan tablas y figuras de la memoria, y el anexo C también las de los anexos A y B. Si se compila uno solo, tienen que existir antes los ficheros auxiliares (`build/*.aux`) de los anteriores. En caso contrario, las referencias salen como «??» hasta compilarlos todos en el orden indicado.
+Los anexos citan tablas y figuras de la memoria, y el anexo D también las de los anexos A, B y C. Si se compila uno solo, tienen que existir antes los ficheros auxiliares (`build/*.aux`) de los anteriores. En caso contrario, las referencias salen como «??» hasta compilarlos todos en el orden indicado.
 
 El mismo comando lo ejecuta el *workflow* `.github/workflows/build-pdf.yml` en GitHub, y sube los 3 PDF a la *release*.
 
@@ -104,7 +106,7 @@ mkdir -p build
 ```
 .
 ├── TFM_Victor_Pariente_Gonzalez.tex         # Documento principal LaTeX
-├── TFM_Anexo_A.tex, TFM_Anexo_B.tex, TFM_Anexo_C.tex  # Anexos A, B y C (PDF aparte cada uno)
+├── TFM_Anexo_A.tex, TFM_Anexo_B.tex, TFM_Anexo_C.tex, TFM_Anexo_D.tex  # Anexos A, B, C y D (PDF aparte cada uno)
 ├── capitulos/                               # Capítulos de la memoria
 │   ├── 01-introduccion/
 │   │   ├── 01-introduccion.tex             # Capítulo: Introducción y motivación

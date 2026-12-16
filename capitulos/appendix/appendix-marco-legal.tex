@@ -302,3 +302,238 @@ Los artículos legales de cada requisito se encuentran en las tablas de la secci
     Detección de obstáculos & \cumple{no}\,0\,\% & \cumple{no}\,0\,\% & \cumple{parcial}\,10\,\% & Potencialmente, con imágenes de día y de noche. \\
 \end{longtable}
 \endgroup
+
+
+\section{Material complementario del capítulo 3}
+\label{anx:material-cap3}
+
+\subsection{Cadenas de búsqueda por sección y fuente}
+
+\begingroup
+\shorthandoff{"}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{\dimexpr(0.82\textwidth-6\tabcolsep)/2\relax} >{\raggedright\arraybackslash}p{\dimexpr(0.82\textwidth-6\tabcolsep)/2\relax}}
+  \caption{Cadenas de búsqueda por sección y fuente.}\label{tab:cadenas-busqueda}\\
+  \toprule
+  \cabeceratabla
+  \textbf{Sección} & \textbf{Web of Science (\texttt{TS=})} & \textbf{Google Scholar} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \cabeceratabla
+  \textbf{Sección} & \textbf{Web of Science (\texttt{TS=})} & \textbf{Google Scholar} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+    Evaluación de la accesibilidad (\ref{sec:eval-accesibilidad})
+      & \texttt{("sidewalk" OR "pedestrian") AND "accessibility" AND ("index" OR "assessment")}
+      \par\vspace{3pt}\texttt{"walkability" AND "audit" AND ("street view" OR "field")}
+      & \texttt{"sidewalk accessibility" assessment index}
+      \par\vspace{3pt}\texttt{"walkability index" pedestrian groups} \\ \addlinespace
+    Aprendizaje automático (\ref{sec:ml})
+      & \texttt{"machine learning" AND ("sidewalk" OR "walkability") AND "accessibility"}
+      \par\vspace{3pt}\texttt{("ordinal classification" OR "imbalanced") AND ("gradient boosting" OR "random forest")}
+      \par\vspace{3pt}\texttt{"cost-sensitive" AND "feature selection"}
+      \par\vspace{3pt}\texttt{"imbalanced classification" "macro F1" OR "balanced accuracy"}
+      & \texttt{"machine learning" "sidewalk accessibility"}
+      \par\vspace{3pt}\texttt{"tabular data" tree-based benchmark}
+      \par\vspace{3pt}\texttt{"ordinal classification" machine learning evaluation}
+      \par\vspace{3pt}\texttt{"attribute noise" classification robustness} \\ \addlinespace
+    Perfiles de usuario (\ref{sec:perfiles-arte})
+      & \texttt{"pedestrian accessibility" AND ("wheelchair" OR "visually impaired" OR "disability type")}
+      \par\vspace{3pt}\texttt{walkability AND "user groups"}
+      \par\vspace{3pt}\texttt{"multi-output" OR "multi-target"}
+      & \texttt{"pedestrian accessibility" wheelchair "visually impaired"}
+      \par\vspace{3pt}\texttt{"multi-target regression" "single-target"} \\ \addlinespace
+    Transferencia entre ciudades (\ref{sec:transferencia-ciudades})
+      & \texttt{("spatial cross-validation" OR "spatial autocorrelation") AND "machine learning"}
+      \par\vspace{3pt}\texttt{"cross-city" AND ("sidewalk" OR "street view")}
+      & \texttt{"spatial cross-validation" machine learning}
+      \par\vspace{3pt}\texttt{"cross-city" transfer urban model}
+      \par\vspace{3pt}\texttt{"grouped" holdout street segments} \\\addlinespace
+    Extracción desde datos cartográficos (\ref{sec:datos-cartograficos})
+      & \texttt{("LiDAR" OR "digital elevation model") AND ("sidewalk" OR "street") AND "slope"}
+      \par\vspace{3pt}\texttt{"sidewalk width" AND ("cadastre" OR "LiDAR" OR "GIS")}
+      & \texttt{"sidewalk slope" LiDAR}
+      \par\vspace{3pt}\texttt{"digital elevation model" sidewalk accessibility}
+      \par\vspace{3pt}\texttt{"sidewalk width" cadastre OR GIS} \\
+\end{longtable}
+\endgroup
+
+Se muestran las cadenas principales, aunque se han utilizado además variantes y combinaciones con los mismos términos, para restringir o ampliar los resultados, así como búsqueda directa en internet.
+
+\subsection{Enfoques de evaluación de la accesibilidad urbana}
+
+\begingroup
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.09\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth}}
+  \caption{Enfoques de evaluación de la accesibilidad urbana.}\label{tab:enfoques-evaluacion}\\
+  \toprule
+  \cabeceratabla \textbf{Trabajo} & \textbf{Origen de los datos} & \textbf{Qué se mide} & \textbf{Agregación} & \textbf{Escala} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \cabeceratabla \textbf{Trabajo} & \textbf{Origen de los datos} & \textbf{Qué se mide} & \textbf{Agregación} & \textbf{Escala} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+    \textcite{axelson1999} & In situ & Pendientes longitudinal y transversal frente a la normativa de EEUU (ADA) & Ninguna (cumplimiento) & No consta \\
+    \textcite{frackelton2013, guensler2015} & In situ & Existencia, condición, seguridad & Índice SQI & No consta \\
+    \textcite{saha2019} & Calle & Vados, obstáculos, superficie, falta de aceras & Votación por mayoría & Severidad por barrera \\
+    \textcite{moura2017} & In situ, calle & 17 indicadores en 7 dimensiones (anchura, pavimento, conectividad, seguridad) & Suma ponderada participativa & 0--100, clases A--E \\
+    \textcite{soaresmuller2024} & In situ & 46 microvariables (pavimento, vados, obstáculos, pendiente) & Lógica difusa, media geométrica & Sin escala global \\
+    \textcite{jahromi2024} & In situ, aérea & Anchura, pendiente, desniveles, longitud & Fuzzy-TOPSIS adaptativo & 4 niveles \\
+    \filapropia Albacete y Algeciras & In situ & Puntuación por dimensión y perfil & Media (inferida) & Puntuación con diferentes escalas (0--100, 0--5) o clases (A--C) \\
+\end{longtable}
+\endgroup
+
+\subsection{Trabajos previos de aprendizaje automático en accesibilidad}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.13\textwidth} >{\raggedright\arraybackslash}p{0.24\textwidth}}
+  \caption{Trabajos previos de aprendizaje automático en accesibilidad.}\label{tab:previos-accesibilidad}\\
+  \toprule
+  \cabeceratabla \textbf{Trabajo} & \textbf{Datos} & \textbf{Modelo} & \textbf{Métricas} & \textbf{Variable objetivo} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \cabeceratabla \textbf{Trabajo} & \textbf{Datos} & \textbf{Modelo} & \textbf{Métricas} & \textbf{Variable objetivo} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \multicolumn{5}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\notatabla{Fuente: elaboración propia.}} \\
+  \endlastfoot
+  \multicolumn{5}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Imágenes} \\
+  \textcite{smith2013} & Imágenes de calle (\textit{Caltech Lanes Dataset}, Pasadena) & \textit{Random forest} & Precisión, \textit{recall} & Presencia o ausencia de elementos de la acera \\
+  \textcite{liu2024acc} & Imágenes recortadas de calle, 33 variables & DINOv2, CLIP-ViT & Precisión, \textit{recall} & Valores físicos: ancho libre, pavimento, vados, escalones \\
+  \textcite{weld2019} & Imágenes de Street View (\textit{Project Sidewalk}) & ResNet-18 & Precisión, \textit{recall} & 4 elementos: rampas, ausencia de rampas, obstáculos, superficie \\
+  \midrule
+  \multicolumn{5}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Datos tabulares} \\
+  \textcite{dong2019} & Encuestas a 800 personas, 27 variables subjetivas & \textit{Gradient boosting} &  & Satisfacción peatonal general (subjetiva) \\
+  \textcite{li2024gsv} & 510 encuestas a estudiantes, 252 imágenes & \textit{Random forest} &  & Caminabilidad percibida (subjetiva) \\
+  \textcite{wang2026} & Tabla de 2305 muestras (sector sanitario) & \textit{Random forest} (mejor de 11) & F1, precisión, \textit{recall} &  \\
+\end{longtable}
+\endgroup
+
+\subsection{Estudios de aprendizaje automático revisados}
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} >{\raggedright\arraybackslash}p{0.16\textwidth} *{5}{>{\centering\arraybackslash}p{0.085\textwidth}}}
+  \caption{Estudios de aprendizaje automático revisados.}\label{tab:ml-revisados}\\
+  \toprule
+  \cabeceratabla \textbf{Trabajo} & \textbf{Modelo} & \textbf{Métricas} & \textbf{Ordinal} & \textbf{Desbal.} & \textbf{Import.} & \textbf{Coste} & \textbf{Fiabil.} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \cabeceratabla \textbf{Trabajo} & \textbf{Modelo} & \textbf{Métricas} & \textbf{Ordinal} & \textbf{Desbal.} & \textbf{Import.} & \textbf{Coste} & \textbf{Fiabil.} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \multicolumn{8}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\notatabla{Fuente: elaboración propia.}} \\
+  \endlastfoot
+  \multicolumn{8}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Trabajos previos en accesibilidad} \\
+  \textcite{smith2013} & \textit{Random forest} & Precisión, \textit{recall} & \cumple{no} & \cumple{si} & \cumple{si} & \cumple{no} & \cumple{no} \\
+  \textcite{liu2024acc} & DINOv2, CLIP-ViT & Precisión, \textit{recall} & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{si} \\
+  \textcite{weld2019} & ResNet-18 & Precisión, \textit{recall} & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{no} \\
+  \textcite{dong2019} & \textit{Gradient boosting} & — & \cumple{no} & \cumple{no} & \cumple{si} & \cumple{no} & \cumple{no} \\
+  \textcite{li2024gsv} & \textit{Random forest} & — & \cumple{no} & \cumple{no} & \cumple{si} & \cumple{no} & \cumple{no} \\
+  \textcite{wang2026} & \textit{Random forest} (mejor de 11) & F1, precisión, \textit{recall} & \cumple{no} & \cumple{si} & \cumple{si} & \cumple{no} & \cumple{si} \\
+  \midrule
+  \multicolumn{8}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Modelos para datos tabulares} \\
+  \textcite{knights2026} & \textit{Random forest} (mejor de 4) & Exactitud, F1 & \cumple{no} & \cumple{no} & \cumple{si} & \cumple{no} & \cumple{si} \\
+  \textcite{grinsztajn2022} & Árboles de decisión frente a \textit{deep learning} & — & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{no} \\
+  \textcite{wu2026} & XGBoost & $R^2$, RMSE & \cumple{no} & \cumple{no} & \cumple{si} & \cumple{si} & \cumple{no} \\
+  \midrule
+  \multicolumn{8}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Clases ordinales y desbalanceadas} \\
+  \textcite{jean2025} & XGBoost ordinal & MAMAE, F1 macro, exactitud balanceada & \cumple{si} & \cumple{si} & \cumple{no} & \cumple{no} & \cumple{no} \\
+  \textcite{agal2026} & LightGBM, redes neuronales acumulativas & Error absoluto medio ordinal, kappa ponderada cuadrática, F1 macro, exactitud balanceada & \cumple{si} & \cumple{si} & \cumple{si} & \cumple{no} & \cumple{si} \\
+  \textcite{naseri2022} & — & F1 macro, exactitud balanceada & \cumple{no} & \cumple{si} & \cumple{no} & \cumple{no} & \cumple{no} \\
+  \midrule
+  \multicolumn{8}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Variables con fiabilidad o coste desigual} \\
+  \textcite{nan2014} & FMCC & — & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{si} & \cumple{no} \\
+  \textcite{chen2024cost} & Selección inspirada en computación cuántica & AUC, exactitud, precisión, \textit{recall}, falsos positivos & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{si} & \cumple{no} \\
+  \textcite{liu2024haff} & HAFF & AUC, exactitud, KS, H-Measure, G-Mean & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{si} & \cumple{no} \\
+  \textcite{mohite2024} & \textit{Random forest} & $R^2$ & \cumple{no} & \cumple{no} & \cumple{si} & \cumple{si} & \cumple{no} \\
+  \textcite{duan2022} & — & — & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{no} & \cumple{si} \\
+\end{longtable}
+\endgroup
+
+\subsection{Tratamiento de los perfiles en los trabajos revisados}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tratamiento de los perfiles en los trabajos revisados.}
+  \label{tab:perfiles-previos}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}X *{4}{>{\centering\arraybackslash}p{0.075\textwidth}}}
+    \toprule
+    \cabeceratabla Trabajo & Modelo & Métricas & Pesos por grupo & Modelo por grupo & Varias salidas & Puntúa calles \\
+    \midrule
+    \textcite{moura2017} & Índice multicriterio (IAAPE) & --- & \cumple{si} & \cumple{no} & \cumple{no} & \cumple{si} \\
+    \textcite{dong2019} & GBDT e IAA & Importancia relativa de los atributos & \cumple{no} & \cumple{si} & \cumple{no} & \cumple{no} \\
+    \textcite{mastelini2019} & MOTC (\textit{random forest}) & --- & \cumple{no} & \cumple{parcial} & \cumple{si} & \cumple{no} \\
+    \textcite{lin2019} & MTBR (\textit{gradient boosting}) & RRMSE y CRRMSE & \cumple{no} & \cumple{parcial} & \cumple{si} & \cumple{no} \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{elaboración propia.}
+\end{table}
+
+\subsection{Estrategias de validación y métricas en los trabajos revisados}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Estrategias de validación y métricas en los trabajos revisados.}
+  \label{tab:validacion-previos}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.15\textwidth} >{\raggedright\arraybackslash}p{0.19\textwidth} *{3}{>{\centering\arraybackslash}p{0.105\textwidth}} >{\raggedright\arraybackslash}X}
+    \toprule
+    \cabeceratabla Trabajo & Modelo & Partición aleatoria & Validación agrupada & Entre ciudades & Métricas \\
+    \midrule
+    \textcite{wu2026} & Regresión lineal, SVR, XGBoost y \textit{random forest} & \cumple{si} & \cumple{si} & \cumple{no} & $R^2$, RMSE y MAE \\
+    \textcite{mohite2024} & \textit{Random forest regressor} & \cumple{si} & \cumple{parcial} & \cumple{no} & $R^2$ y MSE \\
+    \textcite{li2024gsv} & \textit{Random forest} (regresión) & \cumple{no} & \cumple{si} & \cumple{no} & --- \\
+    \textcite{duan2022} & Clasificación de imágenes a pie de calle & \cumple{no} & \cumple{no} & \cumple{si} & Precisión, \textit{recall} y exactitud \\
+    \textcite{weld2019} & ResNet-18 & \cumple{no} & \cumple{no} & \cumple{si} & Precisión, \textit{recall}, curvas de precisión y matriz de confusión \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{elaboración propia.}
+\end{table}
+
+\subsection{Variables obtenidas a partir de datos cartográficos}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Variables obtenidas a partir de datos cartográficos en los trabajos revisados.}
+  \label{tab:cartografia-revisados}
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{0.11\textwidth} ccc}
+    \toprule
+    \cabeceratabla Trabajo & Fuentes & Ámbito & P. long. & P. transv. & Anchura \\
+    \midrule
+    \textcite{hossain2026} & LiDAR aéreo, OSM, DC-GIS Sidewalks & EE.\,UU. & \cumple{si} & \cumple{si} & \cumple{no} \\ \addlinespace
+    \textcite{ahmadi2026} & LiDAR terrestre segmentado & Canadá & \cumple{si} & \cumple{si} & \cumple{si} \\ \addlinespace
+    \textcite{vallsclua2023} & MDT, CartoBCN & Barcelona & \cumple{si} & \cumple{no} & \cumple{si} \\ \addlinespace
+    \textcite{cetin2026} & MDT, OSM & Turquía & \cumple{si} & \cumple{no} & \cumple{no} \\ \addlinespace
+    \textcite{domingo2023} & Catastro, LiDAR & España & \cumple{no} & \cumple{no} & \cumple{no} \\ \addlinespace
+    \textcite{delacruz2026} & Catastro (datos, cartografía e imágenes de fachada) & Murcia & \cumple{no} & \cumple{no} & \cumple{no} \\
+    \midrule
+    \filapropia Este trabajo (OS2) & MDT02, Catastro, callejero & Albacete y Algeciras & \cumple{si} & \cumple{no} & \cumple{parcial} \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{elaboración propia.}
+\end{table}
