@@ -67,3 +67,43 @@ Aunque queda fuera del alcance del trabajo la clasificación de accesibilidad de
 \end{figure}
 
 En los ejemplos de visualización, cada municipio ha diseñado su propia escala de categorías y colores para representar la accesibilidad de las vías urbanas, empleando colores rojos para indicar baja accesibilidad y colores verdes para indicar alta accesibilidad.
+
+\subsection{Correspondencia entre las categorías y las columnas de los datos}
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{\dimexpr0.5\textwidth-1.7cm-2\tabcolsep\relax} >{\raggedright\arraybackslash}p{\dimexpr0.5\textwidth-1.7cm-2\tabcolsep\relax}}
+  \caption{Correspondencia entre las categorías de características y las columnas de los conjuntos de datos.}\label{tab:correspondencia-columnas}\\
+  \toprule
+  \cabeceratabla
+  \textbf{Categoría} & \textbf{Albacete} & \textbf{Algeciras} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \cabeceratabla
+  \textbf{Categoría} & \textbf{Albacete} & \textbf{Algeciras} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \multicolumn{3}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\notatabla{Fuente: elaboración propia a partir de los conjuntos de datos de Albacete y Algeciras.}}
+  \endlastfoot
+    Itinerario peatonal accesible & Dimensiones de pendiente (\texttt{PENDIENTE*}) y anchura (\texttt{ANCHURA*}). & Dimensiones de pendiente (\texttt{PUNT\_PEND\_*}) y anchura (\texttt{PUNT\_ANCH\_*}). \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Pavimentos y elementos táctiles & Dimensión de pavimento (\texttt{PAVIMENTO*}). & Dimensión de pavimento (\texttt{PUNT\_PAVI\_*}). \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Vados, pasos de peatones e isletas & Dimensión de cruces (\texttt{CRUCES*}). Las columnas \texttt{FCRSEMF*} y \texttt{FCRVADO*} son enlaces a Google Drive (fotografías). & Dimensión de cruces (\texttt{PUNT\_CRUC\_*}). \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Obras e intervenciones & No existe una dimensión de obras. Solo aparece en algunas calles que están de obras en los campos \texttt{TIPOLACT} o \texttt{PROPACT}. & No existe una dimensión de obras. Solo hay una calle que se indica que está en obras (en el campo \texttt{PROPUESTA}). \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Mobiliario urbano y terrazas & Dimensión de mobiliario (\texttt{MOBILIAR*}). Las columnas \texttt{FMOB*} son enlaces a Google Drive de fotos o informes. & Dimensión de mobiliario (\texttt{PUNT\_MOBI\_*}). \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Plataforma única & No es una dimensión de puntuación, sino una categoría de \texttt{TIPOLACT} («Plataforma»). & Solo existe con el valor «Plataforma única» de \texttt{TIPOLOGÍA}. \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Señalización e información & Dimensión de señalización (\texttt{SEÑALIZ*}). & Dimensión de señalización (\texttt{PUNT\_SEÑA\_*}). \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Iluminación y visibilidad & Dimensión de iluminación (\texttt{ILUMIN*}). & Dimensión de iluminación (\texttt{PUNT\_ILUM\_*}). \\
+\end{longtable}
+\endgroup
