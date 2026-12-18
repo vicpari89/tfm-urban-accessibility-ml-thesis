@@ -1,0 +1,169 @@
+\section{Material complementario del capítulo 6}
+\label{anx:material-cap6}
+
+Este apartado recoge, con el mismo texto y las mismas tablas que tenía el capítulo 6, el detalle de los resultados que se resumen en la memoria.
+
+\subsection{Contraste de H1, H2 y H5: casos por debajo del 80 \%, por modelo y con los hiperparámetros por defecto}
+\label{anx:res-h1h2h5}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Casos de 12 por debajo del 80\,\% del conjunto completo, por hipótesis, modelo y matriz de hiperparámetros.}
+  \label{tab:res-casos-debajo}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \cabeceratabla Hipótesis y matriz & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
+    \midrule
+    \filagrupo{5}{H1 (cartográfico y aéreo)}
+    \quad Ajustada & 9 & 1 & 3 & 2 \\
+    \quad Por defecto & 4 & 2 & 1 & 2 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    \filagrupo{5}{H2 y H5 (calle y combinado)}
+    \quad Ajustada & 3 & 0 & 0 & 1 \\
+    \quad Por defecto & 0 & 0 & 0 & 1 \\
+    \bottomrule
+  \end{tabularx}
+  \notatabla{H2 y H5 coinciden con el umbral del 50\,\%.}
+  \fuente{Elaboración propia.}
+\end{table}
+
+\textbf{Por modelo.} Una vez vistos los resultados, se ha mirado también qué pasaría con cada modelo por separado (\textit{notebook} 0.23 y ficheros \texttt{depende-*.csv}).
+
+La regresión logística queda por debajo en 9 de los 12 casos, el \textit{random forest} en 1, XGBoost en 3 y LightGBM en 2. En 5 de los 8 casos que dependen del modelo solo baja la regresión logística, en los otros 3 baja junto a algún árbol y en ninguno bajan solo los árboles.
+
+Con la regresión logística, XGBoost o LightGBM por separado, H1 depende de los casos. Con el \textit{random forest}, queda a un caso de no refutarse. Con los 3 árboles juntos, los casos no refutados son 8 en lugar de 3, 3 dependen del modelo y 1 se refuta.
+
+\textbf{Por defecto.} Con los hiperparámetros por defecto ningún caso se refuta en los 4 modelos, 6 no se refutan en ninguno y 6 dependen del modelo. El caso con más modelos por debajo es el de la estrategia mezclada con el perfil cognitiva, con 3 de los 4.
+
+\textbf{Por modelo.} Por modelos, la regresión logística queda por debajo en 3 de los 12 casos y LightGBM en 1, mientras que el \textit{random forest} y XGBoost no bajan en ninguno. Con el \textit{random forest} o con XGBoost por separado, H2 y H5 no se refutan en ningún caso. Con la regresión logística o con LightGBM por separado, siguen dependiendo de los casos.
+
+Con los 3 árboles juntos, los casos no refutados son 11 en lugar de 8 y solo 1 depende del modelo.
+
+\textbf{Por defecto.} Con los hiperparámetros por defecto, 11 de los 12 casos no se refutan en ningún modelo. Solo hay 1 caso en el que depende del modelo: entre ciudades con el perfil global (LightGBM). Los 3 casos de la regresión logística aparecen, por tanto, solo con el ajuste.
+
+\subsection{Transferencia entre ciudades (H4): cocientes}
+\label{anx:res-h4}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Valores del cociente de F1 macro, por dirección, perfil y modelo, con los hiperparámetros ajustados.}
+  \label{tab:res-h4-cocientes}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \cabeceratabla Dirección y perfil & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
+    \midrule
+    \filagrupo{5}{Albacete $\rightarrow$ Algeciras}
+    \quad Global & 0,719 & 0,579 & 0,603 & 0,761 \\
+    \quad Funcional & 0,841 & 0,579 & 0,601 & 0,565 \\
+    \quad Sensorial & 0,830 & 0,653 & 0,648 & 0,669 \\
+    \quad Cognitivo & 0,594 & 0,529 & 0,320 & 0,462 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    \filagrupo{5}{Algeciras $\rightarrow$ Albacete}
+    \quad Global & 0,829 & 0,910 & 0,324 & 0,874 \\
+    \quad Funcional & 0,962 & 0,817 & 0,404 & 0,646 \\
+    \quad Sensorial & 0,940 & 0,611 & 0,397 & 0,584 \\
+    \quad Cognitivo & 0,950 & 0,897 & 0,399 & 0,567 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
+    Casos por debajo de 0,8 (de 8) & 2 & 5 & 8 & 7 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+\subsection{Importancia por perfil (H6): estabilidad entre pliegues}
+\label{anx:res-h6}
+
+La tabla~\ref{tab:res-h6-estabilidad} contiene la estabilidad entre pliegues. Para cada medida y perfil indica el mínimo y el máximo de dimensiones en común entre las 3 primeras de los 10 pares de pliegues.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Dimensiones en común entre las 3 primeras de pares de pliegues, por medida y perfil.}
+  \label{tab:res-h6-estabilidad}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth}}
+    \toprule
+    \cabeceratabla Medida & Funcional & Sensorial & Cognitivo \\
+    \midrule
+    Permutación & 2 a 3 & 2 a 3 & 2 a 3 \\
+    Gini & 3 & 3 & 3 \\
+    SHAP & 3 & 2 a 3 & 2 a 3 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+\subsection{Umbral de viabilidad y H3}
+\label{anx:res-umbral}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dimensiones de cada conjunto de variables por umbral de viabilidad.}
+  \label{tab:res-dimensiones-umbral}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.10\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+    \toprule
+    \cabeceratabla Umbral & Cartográfico y aéreo & Calle & Combinado \\
+    \midrule
+    40\,\% & Anchura, pavimento, cruces, mobiliario & Pendiente, anchura, cruces, señalización, mobiliario & Pendiente, anchura, pavimento, cruces, señalización, mobiliario \\
+    50\,\% & Cruces, mobiliario & Anchura, cruces, señalización, mobiliario & Anchura, cruces, señalización, mobiliario \\
+    60\,\% & Cruces, mobiliario & Anchura, mobiliario & Anchura, cruces, mobiliario \\
+    75\,\% & (vacío) & Anchura, mobiliario & Anchura, mobiliario \\
+    90\,\% & (vacío) & Anchura & Anchura \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Diferencia media de F1 macro entre el combinado y el mejor de los otros dos conjuntos, por modelo y umbral.}
+  \label{tab:res-h3-umbral}
+  \small
+  \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.12\textwidth} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
+    \toprule
+    \cabeceratabla Umbral & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
+    \midrule
+    40\,\% & 0,000 & $-$0,001 & 0,008 & 0,009 \\
+    60\,\% & 0,025 & $-$0,012 & $-$0,001 & $-$0,014 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{h3-por-umbral-y-modelo.csv}.}
+\end{table}
+
+\subsection{Ruido en el test: pérdida media de la F1 macro}
+\label{anx:res-ruido}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Pérdida relativa media de la F1 macro, en porcentaje, con ruido en el test, por estrategia, modelo, conjunto y nivel de ruido.}
+  \label{tab:res-ruido-perdida}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.27\textwidth} *{6}{>{\centering\arraybackslash}X}}
+    \toprule
+    \cabeceratabla & \multicolumn{3}{c}{Cartográfico y aéreo} & \multicolumn{3}{c}{Calle} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \cabeceratabla Modelo & 0,1 & 0,25 & 0,5 & 0,1 & 0,25 & 0,5 \\
+    \midrule
+    \filagrupo{7}{Dentro de la ciudad}
+    \quad Regresión logística & 0,8 & 3,9 & 10,8 & 1,2 & 5,1 & 10,7 \\
+    \quad \textit{Random forest} & 8,0 & 13,7 & 20,8 & 5,2 & 9,9 & 16,5 \\
+    \quad XGBoost & 20,5 & 23,7 & 28,6 & 20,7 & 24,5 & 27,8 \\
+    \quad LightGBM & 12,2 & 16,4 & 22,4 & 7,8 & 12,7 & 19,6 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-7}\arrayrulecolor{black}
+    \filagrupo{7}{Mezclada}
+    \quad Regresión logística & 0,9 & 3,2 & 9,3 & 0,9 & 3,7 & 9,5 \\
+    \quad \textit{Random forest} & 6,6 & 12,8 & 20,4 & 6,6 & 13,0 & 20,6 \\
+    \quad XGBoost & 11,4 & 16,4 & 22,7 & 14,1 & 18,0 & 22,2 \\
+    \quad LightGBM & 10,2 & 16,6 & 23,3 & 8,3 & 15,7 & 22,1 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-7}\arrayrulecolor{black}
+    \filagrupo{7}{Entre ciudades}
+    \quad Regresión logística & 0,4 & 5,6 & 13,1 & 4,6 & 5,2 & 8,6 \\
+    \quad \textit{Random forest} & 1,0 & 4,0 & 13,6 & 1,3 & 8,8 & 13,9 \\
+    \quad XGBoost & $-$12,9 & $-$22,7 & $-$28,4 & $-$2,1 & $-$10,7 & $-$18,4 \\
+    \quad LightGBM & 0,0 & 1,5 & 7,8 & 0,2 & 4,0 & 4,5 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{ruido-perdida.csv}.}
+\end{table}
