@@ -1,14 +1,12 @@
 \label{cap:arquitectura}
 
-Una vez analizado el estado del arte, antes de pasar a la implementación, se debe tener claro cuál es el sistema en su conjunto. En este capítulo se analizan las fuentes de datos utilizadas, cuáles son los componentes del sistema y su relación entre ellos. Se indica el flujo que se realiza, desde la ingesta inicial de datos hasta las conclusiones inferidas tras el contraste de hipótesis. La estructura del repositorio donde se implementan estos componentes se describe en la sección~\ref{sec:dis-implementacion}.
-\\
+Este capítulo describe las fuentes de datos, los componentes del sistema y su relación, desde la ingesta hasta el contraste de hipótesis. La estructura del repositorio donde se implementan estos componentes se describe en la sección~\ref{sec:dis-implementacion}.
 
 
 \section{Visión general}
 \label{sec:arq-vision}
 
-Como en todo proyecto de ciencia de datos, el inicio de cualquier sistema está en los datos de las fuentes originales de Albacete y Algeciras, así como las geometrías de las calles. Tras la ingesta de los mismos, se necesita realizar un análisis exploratorio, y tras una limpieza y homogeneización se llega al conjunto unificado de los datos. Se representa en la figura~\ref{fig:arquitectura-ingesta}.
-\\
+El sistema parte de los datos originales de Albacete y Algeciras y de las geometrías de sus calles. Tras un análisis exploratorio, una limpieza y una homogeneización se llega al conjunto unificado de los datos (figura~\ref{fig:arquitectura-ingesta}).
 
 \begin{figure}[htbp]
   \centering
@@ -18,8 +16,7 @@ Como en todo proyecto de ciencia de datos, el inicio de cualquier sistema está 
   \fuente{Elaboración propia.}
 \end{figure}
 
-Usando el conjunto unificado, se pasa a la fase de modelado y evaluación, que consiste en la realización de los conjuntos de datos según el origen que se puedan obtener (aéreo o cartografía, a pie de calle o \textit{in situ}), una división en entrenamiento y test de los datos, para realizar el entrenamiento, su posterior evaluación, y finalmente la interpretación de los resultados. Se representa en la figura~\ref{fig:arquitectura-modelado}.
-\\
+Con el conjunto unificado se pasa al modelado y la evaluación: se crean los conjuntos de variables según su origen (aéreo o cartográfico, a pie de calle o \textit{in situ}), se dividen los datos en entrenamiento y test, y se entrenan, evalúan e interpretan los modelos (figura~\ref{fig:arquitectura-modelado}).
 
 \begin{figure}[htbp]
   \centering
@@ -29,29 +26,24 @@ Usando el conjunto unificado, se pasa a la fase de modelado y evaluación, que c
   \fuente{Elaboración propia.}
 \end{figure}
 
-Como objetivo adicional, se incluyen las fuentes cartográficas públicas, se extraen las variables útiles para el sistema, y se unifican en el conjunto unificado de los datos. Los números en los diagramas representan los componentes del sistema numerados, que se detallan a continuación.
-\\
+Como objetivo adicional, las fuentes cartográficas públicas aportan variables al conjunto unificado. Los números de los diagramas son los de los componentes que se detallan a continuación.
 
 \section{Ingesta y unificación de datos}
 \label{sec:arq-ingesta-unificacion-datos}
 
-Esta sección recoge los datos con los que trabaja el sistema, su limpieza y unificación.
-\\
-
 \begin{fichacomponente}{1}{Ingesta y unificación}{}
   Limpia los datos de cada ciudad, les añade la geometría de las calles y los unifica en un único conjunto.
   \componenteflujo{\raggedright \textit{Datasets} de Albacete y Algeciras, y geometrías de las calles y los barrios.}{\raggedright Conjunto unificado de datos (\texttt{streets\_unified.csv}).}
-  \componentedecisiones{
-    \item Implementación: \texttt{urban\_accessibility\_ml/data/pipeline.py} (\texttt{DatasetPipeline}), con módulos para cada ciudad y uno común. Los \textit{notebooks} 0.01 a 0.06 se pueden ejecutar en orden como alternativa (\texttt{make unified}).
-  }
 \end{fichacomponente}
 
 \subsection{Fuentes}
 \label{subsec:arq-fuentes-datos}
 
+Las fuentes del sistema se resumen en la tabla~\ref{tab:arq-fuentes}. Los datos de Albacete y Algeciras los facilitó el tutor y están en Zenodo, y las geometrías se han descargado de los visores de accesibilidad de cada municipio (solo las calles, no los edificios).
+
 \begingroup
 \small
-\begin{longtable}{>{\raggedright\arraybackslash}p{2.8cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.8cm-2.2cm-4.4cm-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{4.4cm}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.6cm-1.9cm-5.2cm-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{5.2cm}}
   \caption{Fuentes de datos del sistema.}\label{tab:arq-fuentes}\\
   \toprule
   \cabeceratabla Fuente & Formato & Contenido & Acceso \\
@@ -66,202 +58,87 @@ Esta sección recoge los datos con los que trabaja el sistema, su limpieza y uni
   \bottomrule
   \endlastfoot
   \filagrupo{4}{Objetivo principal}
-  Datos de Albacete & \glslink{SQL}{SQL} & 916 tramos de calle con sus puntuaciones, clase y propuesta de actuación. & Tutor \\
+  Datos de Albacete & \glslink{SQL}{SQL} & 916 tramos con puntuaciones, clase y propuesta de actuación. & Tutor \\
   \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-  Datos de Algeciras & Excel & 506 calles con sus puntuaciones, clase y propuesta de actuación. & Tutor \\
+  Datos de Algeciras & Excel & 506 calles con puntuaciones, clase y propuesta de actuación. & Tutor \\
   \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
   Geometrías de Albacete & \gls{GeoJSON} & Trazado de las calles. & Visor~\parencite{visor_albacete_accesibilidad} \\
   \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
   Geometrías de Algeciras & \gls{KML} & Trazado de las calles. & Visor~\parencite{visor_algeciras_accesibilidad} y \gls{OSM}~\parencite{openstreetmap} \\
   \filagrupo{4}{Objetivo secundario (OS2): cartografía pública}
-  \gls{PNOA}-\gls{LiDAR} & Nube de puntos & Elevación del terreno. & Centro de descargas del \gls{CNIG}~\parencite{lidar_segunda_cobertura_cnig} \\
+  \gls{PNOA}-\gls{LiDAR} & Nube de puntos & Elevación del terreno. & Descargas del \gls{CNIG}~\parencite{lidar_segunda_cobertura_cnig} \\
   \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-  MDT02 & Ráster & Modelo digital del terreno (malla de 2 m). & Centro de descargas del \gls{CNIG}~\parencite{mdt02_segunda_cobertura_cnig} \\
+  MDT02 & Ráster & Modelo digital del terreno (malla de 2 m). & Descargas del \gls{CNIG}~\parencite{mdt02_segunda_cobertura_cnig} \\
   \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
   Catastro & Vectorial & Fachadas y línea de acera. & Cartografía vectorial del Catastro \parencite{catastro_descarga_datos} \\
 \end{longtable}
 \endgroup
 \fuentelong{Elaboración propia.}
 
-En primer lugar, los archivos de datos de Albacete y Algeciras han sido facilitados por el tutor, y se han subido a Zenodo, para que estén accesibles para su descarga. En cuanto a los datos de geometrías, se ha tenido que acceder a los visores de accesibilidad de los municipios.
-\\
-
-En el caso de Albacete, el visor dispone de un apartado de descargas, en el que se puede exportar a formato \gls{GeoJSON}, mientras que en el caso del visor de Algeciras, se puede exportar en formato \gls{KML}. En ambos casos, solo se ha descargado la información relativa a las calles, pero no a los edificios.
-\\
-
-Por último, se dispone de las fuentes de cartografía pública de los organismos estatales, a partir del centro de descargas del \gls{CNIG} (\gls{PNOA}-\gls{LiDAR} y MDT02), así como de Catastro (cartografía vectorial).
-\\
-
 \subsection{Limpieza y transformación de datos}
 \label{subsec:arq-limpieza-transformacion}
 
-La limpieza y transformación de los conjuntos de datos se realiza durante el análisis exploratorio, en los \textit{notebooks} del repositorio. Después, se traslada a código, y el comando \texttt{make data} ejecuta todo el proceso (comprobación de los ficheros originales, limpieza, unificación y validación) con la clase \texttt{DatasetPipeline} (\texttt{urban\_accessibility\_ml/data/pipeline.py}). Con \texttt{make unified} se obtiene el mismo resultado ejecutando los \textit{notebooks} en orden.
-\\
+La limpieza y transformación se realiza durante el análisis exploratorio, en los \textit{notebooks} del repositorio, y después se traslada a código con la clase \texttt{DatasetPipeline} (\texttt{make data}; con \texttt{make unified} se obtiene lo mismo ejecutando los \textit{notebooks}). Los datos pasan por tres etapas, que se corresponden con las carpetas \texttt{data/raw/} (ficheros originales), \texttt{data/interim/} (tramos limpios con su geometría) y \texttt{data/processed/} (conjunto unificado que usan los modelos).
 
-Los conjuntos de datos pasan por tres etapas, que se corresponden con las carpetas del repositorio. En \texttt{data/raw/} se guardan los ficheros originales, que se dejan tal cual están al inicio. En \texttt{data/interim/} se guardan los tramos de calles limpios, junto con su geometría. Finalmente, en \texttt{data/processed/} se guarda el conjunto unificado que se usa en los modelos.
-\\
-
-\subsubsection{Limpieza de datos}
-\label{subsubsec:arq-limpieza}
-
-\begin{itemize}
-  \item \textbf{Algeciras (\textit{notebook} 0.01):} de un \textit{dataset} inicial de 610 filas, se eliminan las 104 filas de totales y de totales por barriada (quedan 506 calles) y 2 columnas vacías. Se convierten las puntuaciones y el presupuesto a numéricos, y se separan el nombre base de la calle y el número de tramo. Salida: calles limpias de Algeciras (\gls{CSV}): \texttt{algeciras\_streets\_cleaned.csv}.
-  \item \textbf{Albacete (\textit{notebook} 0.02):} se carga el volcado \gls{SQL} de 916 filas, se eliminan 34 columnas de fotografías y enlaces y la de municipio, se limitan a 100 cinco puntuaciones que lo superaban y se añaden el nombre base de la calle, el tramo y la zona. Salida: calles limpias de Albacete (\gls{CSV}): \texttt{albacete\_streets\_cleaned.csv}.
-\end{itemize}
-
-\subsubsection{Integración con geometrías}
-\label{subsubsec:arq-integracion-geometrias}
-
-\begin{itemize}
-  \item \textbf{Algeciras (\textit{notebook} 0.03):} se une el \gls{KML} por la referencia de la calle (285 de 506 calles) y se completa el resto con \gls{OSM}. Salida: calles de Algeciras con geometría (\gls{GeoJSON}): \texttt{algeciras\_streets\_geo.geojson}.
-  \item \textbf{Albacete (\textit{notebook} 0.04):} se une el \gls{GeoJSON} por la referencia de la calle (se fusionan las 14 filas repetidas y 12 calles quedan sin geometría) y se asigna el barrio a partir de las letras de la zona y el catálogo de barrios de la ciudad. Salida: calles de Albacete con geometría (\gls{GeoJSON}): \texttt{albacete\_streets\_geo.geojson}. Así como actualización de las calles limpias de Albacete.
-\end{itemize}
-
-\noindent\textit{Zonas y barrios.} En Algeciras el barrio viene en los datos (la columna \texttt{Barriada}, con 44 barriadas). En Albacete no, pero las letras de la referencia identifican 27 zonas, y comparando manualmente sus iniciales con el mapa general de barrios del ayuntamiento \parencite{cartoteca_barrios_albacete_2016} se han asignado 25 barrios. Las zonas X e Y no se han podido relacionar con ningún barrio y conservan su letra.
-
-\subsubsection{Normalización y unificación}
-\label{subsubsec:arq-normalizacion-unificacion}
-
-\begin{itemize}
-  \item \textbf{Comparación y unificación (\textit{notebook} 0.05):} se normalizan nombres, escalas, tipos de diversidad y categorías y se calculan las clases. Salida: conjunto unificado, y perfiles de Albacete (\gls{CSV}): \texttt{streets\_unified.csv} y \texttt{albacete\_profiles.csv}.
-\end{itemize}
+El análisis exploratorio limpia cada conjunto de datos (\textit{notebooks} 0.01 y 0.02), que quedan en 506 calles en Algeciras y 916 tramos en Albacete. Después los une con sus geometrías (\textit{notebooks} 0.03 y 0.04): en Algeciras se une el \gls{KML} por la referencia de la calle (285 de 506 calles) y se completa el resto con \gls{OSM}, y en Albacete se une el \gls{GeoJSON}, con 12 calles sin geometría. En Albacete, el barrio se asigna cruzando las 27 zonas de las referencias con el mapa general de barrios del ayuntamiento \parencite{cartoteca_barrios_albacete_2016}. Finalmente, se normalizan los nombres, las escalas, los tipos de diversidad y las categorías, y se calculan las clases (\textit{notebook} 0.05). El detalle de cada paso está en el anexo~A (apartado A.6.1).
 
 \subsection{Conjunto unificado de datos}
 \label{subsec:arq-unificacion-datos}
 
-Para trabajar con ambas ciudades a la vez, se unifican sus columnas en un único conjunto de datos, cuya correspondencia se muestra en la tabla~\ref{tab:columnas-unificadas}.
-
-\begingroup
-\small
-\renewcommand{\arraystretch}{1.1}
-\begin{longtable}{>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{\dimexpr(\textwidth-7.5cm-8\tabcolsep)/2\relax} >{\raggedright\arraybackslash}p{\dimexpr(\textwidth-7.5cm-8\tabcolsep)/2\relax}}
-  \caption{Columnas del conjunto de datos unificado de Albacete y Algeciras.}\label{tab:columnas-unificadas}\\
-  \toprule
-  \cabeceratabla
-  \textbf{Concepto} & \textbf{Columna unificada} & \textbf{Algeciras} & \textbf{Albacete} \\
-  \midrule
-  \endfirsthead
-  \toprule
-  \cabeceratabla
-  \textbf{Concepto} & \textbf{Columna unificada} & \textbf{Algeciras} & \textbf{Albacete} \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endfoot
-  \bottomrule
-  \multicolumn{4}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\notatabla{Fuente: elaboración propia a partir de los conjuntos de datos de Albacete y Algeciras.}}
-  \endlastfoot
-    \multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Identificación y localización} \\
-    Ciudad (nueva, para unir los datos) & \texttt{ciudad} & -- & -- \\
-    \cmidrule(lr){1-4}
-    Identificador del tramo (único dentro de cada ciudad) & \texttt{id\_tramo} & \texttt{REFERENCIA} & \texttt{REFER} \\
-    \cmidrule(lr){1-4}
-    Nombre de la calle & \texttt{nombre\_calle} & \texttt{NOMBRE} & \texttt{NOMBRE} \\
-    \cmidrule(lr){1-4}
-    Nombre de la calle sin la marca de tramo & \texttt{nombre\_calle\_base} & \texttt{NOMBRE} sin la marca de tramo & \texttt{NOMBRE} sin la marca de tramo \\
-    \cmidrule(lr){1-4}
-    Tramo de la calle (número) & \texttt{tramo} & Letra final de \texttt{REFERENCIA} o marca del nombre & Número del final de \texttt{NOMBRE} \\
-    \cmidrule(lr){1-4}
-    Barrio & \texttt{barrio} & \texttt{Barriada} & Cruzado con mapa de barrios  \\
-    \cmidrule(lr){1-4}
-    Zona & \texttt{zona} & -- & Letras de \texttt{REFER} \\
-    \midrule
-    \multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Tipología y actuación} \\
-    Tipología de la vía & \texttt{tipologia\_via} & \texttt{TIPOLOGÍA} & \texttt{TIPOLACT} \\
-    \cmidrule(lr){1-4}
-    Propuesta de actuación & \texttt{propuesta\_actuacion} & \texttt{PROPUESTA} & \texttt{PROPACT} \\
-    \cmidrule(lr){1-4}
-    Presupuesto & \texttt{presupuesto\_euros} & \texttt{PRESUPUESTO} & \texttt{PRESUP} \\
-    \midrule
-    \multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Puntuaciones y clase} \\
-    Puntuación total & \texttt{puntuacion\_total} & \texttt{PUNT\_TOTAL} & \texttt{ACCGLOBAL} \\
-    \cmidrule(lr){1-4}
-    Puntuación total de un tipo de diversidad & \texttt{puntuacion\_total\_*} & \texttt{PUNT\_TOTAL\_FU} & Media de \texttt{GLOBALSR} y \texttt{GLOBALMR} \\
-    \cmidrule(lr){1-4}
-    Puntuación global de una dimensión & \texttt{puntuacion\_*\_global} & \texttt{PUNT\_PEND\_GB} & \texttt{GLOBALPEND} \\
-    \cmidrule(lr){1-4}
-    Puntuación de una dimensión y un tipo de diversidad & \texttt{puntuacion\_*\_*} & \texttt{PUNT\_PEND\_FU} & Media de \texttt{PENDIENTESR} y \texttt{PENDIENTEMR} \\
-    \cmidrule(lr){1-4}
-    \gls{clase-accesibilidad} total & \texttt{clase\_total} & \texttt{PIC\_TOTAL} & Calculada a partir de \texttt{ACCGLOBAL} \\
-\end{longtable}
-\endgroup
-
-\medskip
-\noindent\textit{Cómo leer la tabla.}
+Para trabajar con ambas ciudades a la vez, se unifican sus columnas en un único conjunto de datos, cuya correspondencia se muestra en la tabla~A.3 del anexo~A. Al unificarlas se han tomado estas decisiones.
 \begin{itemize}
-  \item \textbf{Columnas \texttt{puntuacion\_*\_*}:} el primer comodín es una de las dimensiones (pendiente, anchura, pavimento, cruces, señalización, iluminación y mobiliario) y el segundo uno de los tipos de diversidad (funcional, sensorial y cognitiva).
-  \item \textbf{Escala:} las puntuaciones están normalizadas a la escala de 0 a 1.
   \item \textbf{Tipos de diversidad en Albacete:} para unificarlos, funcional es la media de silla de ruedas y movilidad reducida, sensorial la media de visión e hipoacusia, y cognitiva es la de diversidad cognitiva.
   \item \textbf{Transporte:} solo está puntuado en Albacete, por lo que se deja fuera del conjunto unificado.
   \item \textbf{Tramo:} identifica la parte de una calle que está dividida (por ejemplo, la letra B de Algeciras es el tramo 2), y es nulo si la calle no tiene marca de tramo.
+  \item \textbf{Clase de Albacete:} la ha añadido el autor a partir de \texttt{ACCGLOBAL}, con los mismos cortes que Algeciras sobre su escala de 0 a 100 (C por debajo de 33,3, B entre 33,3 y 66,7, y A a partir de 66,7).
 \end{itemize}
-
-\noindent\textit{Clase de accesibilidad de Albacete.} La clase de Albacete la ha añadido el autor para disponer de clases de accesibilidad en ese conjunto de datos, con los mismos cortes sobre su escala de 0 a 100 (C por debajo de 33,3, B entre 33,3 y 66,7, y A a partir de 66,7), a partir de \texttt{ACCGLOBAL}. Se ha intentado seguir un criterio común, el de Algeciras, puesto que este análisis es posterior al de Albacete y, por tanto, representa el criterio más reciente de la empresa.
 
 \section{Modelado y evaluación}
 \label{sec:arq-modelado-evaluacion}
 
-A continuación se detallan las diferentes fases involucradas en la preparación de los datos, el entrenamiento de modelos y la interpretación de los resultados.
-\\
+Los componentes del modelado se detallan a continuación, y su ubicación en el código está en la figura~A.1 del anexo~A.
 
 \begin{fichacomponente}{2}{Conjuntos de variables}{}
-  Se organizan los conjuntos de variables de entrada a partir del origen del que se podrían obtener las dimensiones: de cartografía pública e imágenes aéreas, de imágenes a pie de calle o de datos capturados \textit{in situ}.
-  \componenteflujo{Conjunto unificado (\texttt{streets\_unified.csv}) y estimación de viabilidad por dimensión (tabla~\ref{tab:viabilidad}).}{Un conjunto por origen: cartográfico y aéreo, a pie de calle, la combinación de ambos y el completo.}
-  \componentedecisiones{
-    \item Implementación: \texttt{urban\_accessibility\_ml/preprocessing/features.py}, con la correspondencia entre dimensiones y origen en \texttt{config.py}.
-    \item El transporte queda fuera, porque no está en el conjunto unificado ni en la estimación de viabilidad, por lo que no tiene origen asignado.
-    \item Justificación de las decisiones: subsecciones~\ref{subsec:ml-fiabilidad} y \ref{subsec:ml-conclusiones}.
-  }
+  Se organizan los conjuntos de variables de entrada a partir del origen del que se podrían obtener las dimensiones: de cartografía pública e imágenes aéreas, de imágenes a pie de calle o de datos capturados \textit{in situ}. El transporte queda fuera, porque no está en el conjunto unificado ni en la estimación de viabilidad.
+  \componenteflujo{\raggedright Conjunto unificado (\texttt{streets\_unified.csv}) y estimación de viabilidad por dimensión (tabla~\ref{tab:viabilidad}).}{Un conjunto por origen: cartográfico y aéreo, a pie de calle, la combinación de ambos y el completo.}
+  \componentejustificacion{Subsecciones~\ref{subsec:ml-fiabilidad} y \ref{subsec:ml-conclusiones}.}
 \end{fichacomponente}
 
 \begin{fichacomponente}{3}{División agrupada}{}
   Se dividen los tramos en entrenamiento y test, sin separar los tramos de una misma calle. En esta fase, también se definen las estrategias de validación.
-  \componenteflujo{Conjuntos de variables, con el nombre base de la calle de cada tramo (\texttt{nombre\_calle\_base}).}{Particiones de entrenamiento y test para cada estrategia de validación.}
-  \componentedecisiones{
-    \item Implementación: \texttt{urban\_accessibility\_ml/preprocessing/split.py}.
-    \item Justificación de las decisiones: subsección~\ref{subsec:validacion-conclusiones}.
-  }
+  \componenteflujo{Conjuntos de variables y nombre base de la calle (\texttt{nombre\_calle\_base}).}{Particiones de entrenamiento y test para cada estrategia de validación.}
+  \componentejustificacion{Subsección~\ref{subsec:validacion-conclusiones}.}
 \end{fichacomponente}
 
 \begin{fichacomponente}{4}{Entrenamiento}{}
   Se entrenan los modelos de clasificación con cada conjunto de variables, con un modelo para cada perfil de diversidad (funcional, sensorial y cognitiva).
   \componenteflujo{Particiones de entrenamiento de la división agrupada.}{Modelos entrenados por conjunto de variables, perfil y estrategia de validación.}
-  \componentedecisiones{
-    \item Implementación: \texttt{urban\_accessibility\_ml/modeling/train.py}.
-    \item Justificación de las decisiones: subsecciones~\ref{subsec:ml-tabular}, \ref{subsec:ml-ordinal} y \ref{subsec:perfiles-conclusiones}.
-  }
+  \componentejustificacion{Subsecciones~\ref{subsec:ml-tabular}, \ref{subsec:ml-ordinal} y \ref{subsec:perfiles-conclusiones}.}
 \end{fichacomponente}
 
 \begin{fichacomponente}{5}{Evaluación}{}
   Se calcula el rendimiento de los modelos sobre las particiones de test y se compara con el del modelo con todas las variables.
-  \componenteflujo{Modelos entrenados y particiones de test.}{Métricas por conjunto de variables, perfil y estrategia de validación. Pérdida de rendimiento frente al modelo completo.}
-  \componentedecisiones{
-    \item Implementación: \texttt{urban\_accessibility\_ml/modeling/evaluate.py}. Los resultados se guardan en \texttt{reports/}.
-    \item Justificación de las decisiones: subsecciones~\ref{subsec:ml-ordinal} y \ref{subsec:ml-fiabilidad}.
-  }
+  \componenteflujo{Modelos entrenados y particiones de test.}{Métricas por conjunto, perfil y estrategia, y pérdida de rendimiento frente al modelo completo.}
+  \componentejustificacion{Subsecciones~\ref{subsec:ml-ordinal} y \ref{subsec:ml-fiabilidad}.}
 \end{fichacomponente}
 
 \begin{fichacomponente}{6}{Interpretación}{}
   Se mide qué variables pesan más para cada perfil y se contrastan las hipótesis de investigación con los resultados de la evaluación.
-  \componenteflujo{Modelos entrenados y métricas de la evaluación.}{Importancia de las variables por perfil y resultado del contraste de cada hipótesis.}
-  \componentedecisiones{
-    \item Implementación: \texttt{urban\_accessibility\_ml/modeling/interpret.py}. Los gráficos se generan con \texttt{plots.py} en \texttt{reports/figures/}.
-    \item Justificación de las decisiones: subsecciones~\ref{subsec:ml-importancia}, \ref{subsec:ml-conclusiones} y \ref{subsec:perfiles-conclusiones}.
-  }
+  \componenteflujo{Modelos entrenados y métricas de la evaluación.}{Importancia de las variables por perfil y contraste de cada hipótesis.}
+  \componentejustificacion{Subsecciones~\ref{subsec:ml-importancia}, \ref{subsec:ml-conclusiones} y \ref{subsec:perfiles-conclusiones}.}
 \end{fichacomponente}
 
 \section{Componentes secundarios}
 \label{sec:arq-secundarios}
 
 Los componentes secundarios son objetivos de valor añadido, por lo que solo se abordarán si el calendario lo permite (subsección~\ref{subsec:objetivos-secundarios}).  La columna con la que se relacionan con las geometrías es \texttt{id\_tramo}.
-\\
 
 \begin{fichasecundaria}{OS1}{Visor de predicciones}{}
   Muestra en un mapa interactivo las predicciones de accesibilidad de los modelos entrenados.
-  \componenteflujo{Predicciones por tramo y geometrías del callejero.}{Visor \gls{GIS} con las predicciones sobre el mapa.}
+  \componenteflujo{Predicciones y geometrías del callejero.}{Visor \gls{GIS} con las predicciones sobre el mapa.}
 \end{fichasecundaria}
 
 \begin{fichasecundaria}{OS2}{Variables cartográficas}{}
-  Calcula las variables que se pueden obtener de la cartografía pública, y comprueba si confirman la estimación de viabilidad de la tabla~\ref{tab:viabilidad}. Solo para aquellos tramos con geometría disponible.
+  Calcula las variables que se pueden obtener de la cartografía pública, y comprueba si confirman la estimación de viabilidad de la tabla~C.6 del anexo~C, solo en los tramos con geometría disponible.
   \componenteflujo{Geometrías de los tramos, MDT02, cartografía vectorial del Catastro y callejero.}{Conjunto unificado con las variables cartográficas: pendiente, anchura de la vía e intersecciones.}
 \end{fichasecundaria}

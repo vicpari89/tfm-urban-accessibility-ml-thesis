@@ -72,7 +72,7 @@ Los conjuntos de datos contienen una fila por cada calle o tramo de calle, con u
 
 \noindent\textbf{Presupuesto y propuesta de actuación.} En ambos casos se indica en una variable el presupuesto en euros asignado a cada calle tras la evaluación, y una propuesta de actuación que distingue entre mejoras en la vía existente, cambio de tipología o ninguna actuación.
 
-Para trabajar con ambas ciudades a la vez, sus columnas se unifican en un único conjunto de datos (sección~\ref{subsec:arq-unificacion-datos}). Aquí se mencionan las columnas originales de cada ciudad, y su equivalencia con las unificadas está en la tabla~\ref{tab:columnas-unificadas}.
+Para trabajar con ambas ciudades a la vez, sus columnas se unifican en un único conjunto de datos (sección~\ref{subsec:arq-unificacion-datos}). Aquí se mencionan las columnas originales de cada ciudad, y su equivalencia con las unificadas está en la tabla~A.3 del anexo~A.
 
 \noindent\textbf{Clase de accesibilidad.} Algeciras tiene una clase de accesibilidad de cada calle (A, B o C, en las columnas \texttt{PIC\_*}), que no existe en Albacete, aunque se puede calcular. Por lo analizado en los datos de Algeciras, las clases salen de dividir las puntuaciones en 1/3 y 2/3 de la puntuación máxima (5): C por debajo de un tercio, B entre un tercio y dos tercios, y A a partir de dos tercios. Con estos cortes se reproduce la clase de las 506 calles que tienen puntuación total y clase (el 100\,\%). Albacete no dispone de clase de accesibilidad, por lo que el autor la ha añadido a partir de \texttt{ACCGLOBAL}, con los mismos cortes (sección~\ref{subsec:arq-unificacion-datos}).
 
