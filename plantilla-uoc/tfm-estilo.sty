@@ -647,12 +647,14 @@
 \newcommand{\componenteflujo}[2]{\par\smallskip\noindent
   \begin{tcolorbox}[enhanced, sharp corners, colback=superficie, frame hidden, boxrule=0pt,
     left=5pt, right=5pt, top=3pt, bottom=3pt, before skip=2pt, after skip=4pt, fontupper=\small, sidebyside,
-    sidebyside gap=9mm, lefthand ratio=0.5, segmentation hidden,
+    sidebyside gap=7mm, lefthand ratio=0.45, segmentation hidden,
     overlay={\node[font=\sffamily\large, text=uoc-azul] at (segmentation) {$\rightarrow$};}]
   {\sffamily\footnotesize\bfseries\color{uoc-azul}Recibe}\par\nopagebreak #1
   \tcblower
   {\sffamily\footnotesize\bfseries\color{uoc-azul}Produce}\par\nopagebreak #2
   \end{tcolorbox}}
+% Una sola línea con las subsecciones que justifican el componente (cuando no hay más decisiones)
+\newcommand{\componentejustificacion}[1]{\par\noindent{\sffamily\footnotesize\bfseries\color{uoc-azul}Justificación}\enspace{\small #1}\par\smallskip}
 % Decisiones de diseño del componente (icono de flecha, como en la síntesis)
 \newcommand{\componentedecisiones}[1]{\par\noindent{\sffamily\footnotesize\bfseries\color{uoc-azul}Decisiones de implementación}\par\nopagebreak
   \begin{itemize}[label=\tfm@icocheck, leftmargin=6mm, labelsep=2mm, topsep=2pt, itemsep=2pt]#1\end{itemize}}
