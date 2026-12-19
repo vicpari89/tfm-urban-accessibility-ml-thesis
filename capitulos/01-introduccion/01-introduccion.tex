@@ -16,7 +16,7 @@ Esta normativa obliga como mínimo a las administraciones municipales a elaborar
 
 \input{capitulos/01-introduccion/figuras/ipa-figura}
 
-A pesar de esta legislación, según los diagnósticos realizados por el IMSERSO, el estado actual de la accesibilidad de las ciudades es bastante negligente. En el año 2005, más del \textbf{16\,\% de aceras eran totalmente inaccesibles} por tener anchos inferiores a lo establecido por ley, y peor aún, más del \textbf{63\,\% de los itinerarios peatonales tenían obstáculos físicos} que dificultan la movilidad de los viandantes. Según el informe de Índice de Accesibilidad e Inclusión de la Fundación ONCE (2022), el \textbf{37\,\%} de las necesidades de accesibilidad en la vía urbana \textbf{siguen incumpliendo la ley}.
+A pesar de esta legislación, según los diagnósticos realizados por el IMSERSO, el estado actual de la accesibilidad de las ciudades es bastante negligente. En el año 2005, más del \textbf{16\,\% de aceras eran totalmente inaccesibles} por tener anchos inferiores a lo establecido por ley, y peor aún, más del \textbf{63\,\% de los itinerarios peatonales tenían obstáculos físicos} que dificultan la movilidad de los viandantes. Según el informe de Índice de Accesibilidad e Inclusión de \textcite{fundacion_once_2022}, el \textbf{37\,\%} de las necesidades de accesibilidad en la vía urbana \textbf{siguen incumpliendo la ley}.
 
 La ejecución de los planes de accesibilidad sufre de unos procedimientos excesivamente lentos y costosos, debido a que las inspecciones del equipo técnico deben hacerse de manera presencial y con materiales específicos, lo que conlleva un \textbf{coste económico elevado}, sobre todo en localidades pequeñas, una \textbf{rápida caducidad de los diagnósticos}, porque al ser tan lentos no se adaptan al crecimiento dinámico de las ciudades, y un \textbf{procesamiento lento de los datos}, que se suben a plataformas web que en algunos casos no existen.
 
@@ -40,7 +40,7 @@ El objetivo general del trabajo es el \textbf{diseño e implementación de un mo
 Se tratará de evaluar la viabilidad de clasificar la accesibilidad de las calles, a partir de un subconjunto de aquellos parámetros que se puedan obtener a partir de imágenes aéreas de alta resolución, o imágenes a pie de calle; y con qué fiabilidad.
 Además, se evaluará si parte de los parámetros se pueden obtener a partir de fuentes públicas cartográficas, sin necesidad de procesar las imágenes.
 
-A continuación se detalla una \textbf{lista de objetivos principales}, que comprenden el \textbf{\gls{MVP}} del trabajo; y una lista de objetivos secundarios de valor añadido.
+Se detalla una \textbf{lista de objetivos principales}, que comprenden el \textbf{\gls{MVP}} del trabajo; y una lista de objetivos secundarios de valor añadido.\looseness=-1
 
 \subsection{Objetivos principales (MVP)}
 
@@ -125,7 +125,7 @@ Los impactos positivos y negativos de cada uno y su mitigación se detallan en e
 
 \section{Enfoque y método seguido}
 
-Utilizando la referencia \textit{Researching Information Systems and Computing} de \textit{Oates}, y analizando la tipología del trabajo, se ha elegido como \textbf{estrategia principal} la de \textbf{investigación basada en diseño}, debido a que se va a realizar la entrega de un sistema informático con modelos de aprendizaje automático para la evaluación de accesibilidad.
+Utilizando la referencia \textit{Researching Information Systems and Computing} de \textcite{oates_2006}, y analizando la tipología del trabajo, se ha elegido como \textbf{estrategia principal} la de \textbf{investigación basada en diseño}, debido a que se va a realizar la entrega de un sistema informático con modelos de aprendizaje automático para la evaluación de accesibilidad.
 
 \subsection{Estrategia: investigación basada en diseño}
 
@@ -133,7 +133,7 @@ Las fases de la investigación basada en diseño (\textit{Design Research}) son:
 \begin{enumerate}
     \item \textbf{Identificación del problema (\textit{Awareness})}: el problema de las ciudades que no cumplen criterios de accesibilidad universal, la legislación y las buenas prácticas, los planes de actuación y las limitaciones de la verificación manual con visitas in situ.
     \item \textbf{Diseño (\textit{Suggestion})}: análisis de la literatura sobre información tabular de informes de accesibilidad, reducción de características y extracción de medidas geométricas de la cartografía pública, y propuesta de diseño con aprendizaje automático y análisis inicial de los datos de Albacete y Algeciras. Las variables que se podrían obtener de imágenes aéreas y a pie de calle no se extraen de las imágenes, sino que se simulan a partir de las dimensiones de los conjuntos de datos.
-    \item \textbf{Desarrollo (\textit{Development})}: implementación en Python de los modelos y de los artefactos web necesarios.
+    \item \textbf{Desarrollo (\textit{Development})}: implementación en Python de los modelos y de los artefactos web necesarios.\looseness=-1
     \item \textbf{Evaluación (\textit{Evaluation})}: validación cuantitativa de los modelos con los datos de ambas ciudades (\gls{ground-truth}) y respuesta a las preguntas de investigación.
     \item \textbf{Conclusión (\textit{Conclusion})}: resultados, hipótesis confirmadas o refutadas, variables recomendadas para futuros estudios de extracción de imágenes, dificultades y líneas futuras.
 \end{enumerate}

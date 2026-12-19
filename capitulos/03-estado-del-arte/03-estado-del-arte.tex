@@ -27,7 +27,7 @@ Cada sección termina con una ficha que resume lo que aporta la literatura y la 
 \section{Evaluación de la accesibilidad urbana}
 \label{sec:eval-accesibilidad}
 
-Se revisan varios artículos para conocer cómo se ha medido la accesibilidad de calles en otros trabajos publicados. Se agrupan según cómo se obtienen los datos y cómo indican la accesibilidad:
+Se revisan artículos para conocer cómo se ha medido la accesibilidad de calles en otros trabajos. Se agrupan según cómo se obtienen los datos y cómo indican la accesibilidad:\looseness=-1
 
 \subsection{Auditorías de campo}
 \label{subsec:eval-campo}
@@ -102,7 +102,7 @@ Se van a utilizar los modelos \textbf{\textit{random forest}}, \textbf{XGBoost} 
 \subsection{Clases ordinales y desbalanceadas}
 \label{subsec:ml-ordinal}
 
-En los conjuntos de datos del proyecto, la clase de accesibilidad (A, B y C) es una \textbf{\glslink{clase-ordinal}{clase ordinal}} (A es accesible, B parcialmente accesible y C incumple) y está \textbf{\glslink{desbalanceo-clases}{desbalanceada}}: solo el 2,6\,\% es clase A en Albacete y el 5,5\,\% en Algeciras, frente al 78,2\,\% y el 56,1\,\% de clase B (figura~\ref{fig:distribucion-clases}).
+En los conjuntos de datos del proyecto, la clase de accesibilidad (A, B y C) es una \textbf{\glslink{clase-ordinal}{clase ordinal}} (A es accesible, B parcialmente accesible y C incumple) y está \textbf{\glslink{desbalanceo-clases}{desbalanceada}}: solo el 2,6\,\% es clase A en Albacete y el 5,5\,\% en Algeciras, frente al 78,2\,\% y el 56,1\,\% de clase B (figura~\ref{fig:distribucion-clases}).\looseness=-1
 
 En cuanto a las \textbf{clases ordinales}, en \textcite{jean2025} se utiliza una adaptación de XGBoost para escalas clínicas, y \textcite{frank2001} convierte el problema ordinal en varios binarios que respetan el orden. En \textcite{agal2026} se utilizan redes neuronales acumulativas, para no tratar las clases ordinales como independientes. Ambos estudios utilizan métricas que penalizan los errores según la distancia entre clases: el \gls{MAMAE}, que además da el mismo peso a cada clase, en \textcite{jean2025}; y el error absoluto medio ordinal y la \glslink{kappa-ponderada}{kappa ponderada cuadrática} en \textcite{agal2026}.
 
@@ -163,7 +163,7 @@ Las métricas varían según el problema (tabla~B.10 del anexo~B), como $R^2$ y 
     \item La importancia de las variables se mide con permutación y \gls{shap}.}
   \sintesisdecision{
     \item \sintesisclave{Fuga de información} las puntuaciones totales no se usarán como variables de entrada.
-    \item \sintesisclave{Modelos} \textit{random forest}, XGBoost y LightGBM, con regresión logística base (subsección~\ref{subsec:ml-tabular}).
+    \item \sintesisclave{Modelos} \textit{random forest}, XGBoost y LightGBM, con regresión logística base (subsección~\ref{subsec:ml-tabular}).\looseness=-1
     \item \sintesisclave{Desbalanceo} ponderación de clases para compensar la baja frecuencia de la clase A, sin sobremuestreo ni submuestreo (subsección~\ref{subsec:ml-ordinal}).
     \item \sintesisclave{Clases ordinales} los modelos tratarán las clases como independientes y su orden se tendrá en cuenta en la evaluación (subsección~\ref{subsec:ml-ordinal}).
     \item \sintesisclave{Métricas} F1 macro, exactitud balanceada y kappa ponderada cuadrática (subsección~\ref{subsec:ml-ordinal}).
@@ -256,7 +256,7 @@ La tabla~B.12 del anexo~B resume la estrategia de validación y las métricas de
 \section{Extracción de variables desde datos cartográficos}
 \label{sec:datos-cartograficos}
 
-Se revisa cómo se han extraído pendientes y anchuras de las aceras con \textbf{nubes de puntos \gls{LiDAR}}, \textbf{modelos digitales del terreno} y \textbf{cartografía catastral}.
+Se revisa cómo se extraen pendientes y anchuras de las aceras con \textbf{nubes de puntos \gls{LiDAR}}, \textbf{modelos digitales del terreno} y \textbf{cartografía catastral}.\looseness=-1
 
 \subsection{LiDAR}
 Dos estudios usan nubes de puntos \gls{LiDAR}. El de \textcite{hossain2026} usó un \gls{LiDAR} aéreo público de alta densidad de EE. UU., combinado con \gls{OSM}~\parencite{openstreetmap} y con la capa DC-GIS Sidewalks, y extrajo las pendientes longitudinal y transversal y las discontinuidades verticales; la anchura no se obtuvo del \gls{LiDAR}, sino de esa capa. El de \textcite{ahmadi2026} utilizó una nube \gls{LiDAR} 3D terrestre de Canadá, y extrajo las pendientes longitudinal y transversal y la anchura de la acera.
@@ -275,7 +275,7 @@ Se ha buscado si algún estudio ha obtenido la anchura de las aceras con la cart
 
 La tabla~B.13 del anexo~B resume las variables que se obtienen en cada trabajo, además de las fuentes que se han utilizado.
 
-La \textbf{anchura de las aceras} solo se ha podido calcular con los polígonos de acera, como en la cartografía municipal de Barcelona, o con \gls{LiDAR} terrestre, como en \textcite{ahmadi2026}, que no está disponible en la cartografía pública española. El Catastro contiene las fachadas de los edificios, por lo que se podría estimar la anchura entre fachadas, pero no la anchura libre de paso, salvo en los municipios que disponen de las líneas de las aceras~\parencite{catastro_descarga_datos}.
+La \textbf{anchura de las aceras} solo se ha podido calcular con los polígonos de acera, como en la cartografía municipal de Barcelona, o con \gls{LiDAR} terrestre, como en \textcite{ahmadi2026}, que no está disponible en la cartografía pública española. El Catastro contiene las fachadas de los edificios, por lo que se podría estimar la anchura entre fachadas, pero no la anchura libre de paso, salvo en los municipios que disponen de las líneas de las aceras~\parencite{catastro_descarga_datos}.\looseness=-1
 
 La estimación de la tabla~B.6 del anexo~B coincide: pendiente longitudinal (80\,\%), cruces a partir del callejero (80\,\%), pendiente transversal (0\,\%) y anchura libre de paso (25\,\%, solo parcial). Este 25\,\% es el del requisito de anchura libre de paso, y no el de toda la dimensión anchura (15\,\% en la tabla~\ref{tab:viabilidad}), que incluye también la altura libre.
 
@@ -302,7 +302,7 @@ A diferencia de los trabajos revisados, en este trabajo:
 \begin{itemize}
   \item \sintesisclave{Variable objetivo} se clasificará la accesibilidad con una clase que se supone basada en la normativa, no con la percepción de encuestas (subsección~\ref{subsec:ml-accesibilidad}).
   \item \sintesisclave{Variables según su origen} se comparará el rendimiento con las variables agrupadas según dónde se podrían obtener. Los trabajos revisados miden la pérdida al reducir variables, no según su origen (subsección~\ref{subsec:ml-fiabilidad}).
-  \item \sintesisclave{Transferencia entre ciudades} se evaluará entre dos ciudades españolas con escalas y perfiles distintos. Los trabajos revisados etiquetan con la misma plataforma y criterio (subsección~\ref{subsec:validacion-ciudades}).
+  \item \sintesisclave{Transferencia entre ciudades} se evaluará entre dos ciudades españolas con escalas y perfiles distintos. Los trabajos revisados etiquetan con la misma plataforma y criterio (subsección~\ref{subsec:validacion-ciudades}).\looseness=-1
   \item \sintesisclave{Cartografía pública española} se comprobarán en ambas ciudades las variables obtenibles con datos públicos españoles (objetivo secundario OS2) (subsección~\ref{subsec:cartografia-conclusiones}).
 \end{itemize}
 

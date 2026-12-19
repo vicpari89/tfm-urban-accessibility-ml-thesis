@@ -1,7 +1,7 @@
 \documentclass[IB]{TFUOC}
 
 \usepackage[bibliografia,tabla]{tfm-estilo}
-\addbibresource{referencias.bib}
+\input{comun}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tabularx}
@@ -14,10 +14,10 @@
 \hypersetup{colorlinks=true, linkcolor=acc-accesible, citecolor=uoc-azul, urlcolor=uoc-azul}
 \externaldocument{build/TFM_Victor_Pariente_Gonzalez}[TFM_Victor_Pariente_Gonzalez.pdf]
 
-\title{Anexo C. Modelo de clasificación de la accesibilidad de las vías urbanas a partir de parámetros extraíbles de imágenes}
+\title{Anexo C. Modelo de clasificación de la accesibilidad de las vías urbanas a partir de variables potencialmente extraíbles de imágenes y cartografía pública}
 \titcrt{Anexo C}
 \author{Víctor Pariente González}
-\date{24 de septiembre de 2026}
+\date{\fechaentrega}
 
 \begin{document}
 
@@ -26,7 +26,7 @@
   \vspace*{3cm}
   {\Large\color{uoc-azul}\bfseries Anexo C\par}
   \vspace{1cm}
-  {\large Modelo de clasificación de la accesibilidad de las vías urbanas a partir de parámetros extraíbles de imágenes\par}
+  {\large Modelo de clasificación de la accesibilidad de las vías urbanas a partir de variables potencialmente extraíbles de imágenes y cartografía pública\par}
   \vspace{1.5cm}
   Víctor Pariente González\par
   Máster en Ciencia de Datos, UOC\par
@@ -51,6 +51,6 @@ Este anexo recoge el material de apoyo de la memoria, que son los requisitos de 
 \input{capitulos/appendix/appendix-cap5}
 \input{capitulos/appendix/appendix-cap6}
 
-\printbibliography[heading=bibintoc]
+\printbibliography[heading=bibintoc,title={Bibliografía de los anexos},category=citada,category=soloanexos,prenote=notaanexos]
 
 \end{document}

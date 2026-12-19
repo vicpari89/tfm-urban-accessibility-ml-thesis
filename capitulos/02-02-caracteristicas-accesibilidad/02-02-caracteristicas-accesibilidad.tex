@@ -33,7 +33,7 @@ Además del itinerario peatonal accesible, se analizan otras categorías, cuyos 
 
 \textbf{Señalización y elementos de información.} La normativa estatal establece requisitos específicos para la señalización y los carteles informativos, para que puedan ser detectados y leídos por todas las personas (apartado C.1.7).
 
-\textbf{Iluminación y visibilidad.} Los niveles concretos de iluminación los regula el Real Decreto 1890/2008 de eficiencia energética, y requieren medirse in situ con luxómetros (apartado C.1.8).
+\textbf{Iluminación y visibilidad.} Los niveles concretos de iluminación los regula el Real Decreto 1890/2008 de eficiencia energética~\parencite{rd_1890_2008}, y requieren medirse in situ con luxómetros (apartado C.1.8).
 
 % =====================================================================
 \section{Análisis exploratorio de los datos}
@@ -41,7 +41,7 @@ Además del itinerario peatonal accesible, se analizan otras categorías, cuyos 
 
 Para evaluar con qué datos se cuenta, se realiza un análisis exploratorio de los conjuntos de datos aportados por el tutor, de Albacete y Algeciras. Son los resultados de los análisis de accesibilidad del viario urbano (y de los edificios públicos) realizados por los equipos técnicos contratados por los ayuntamientos.
 
-En ambas ciudades se observaron patrones similares en las variables evaluadas y en la clase, por lo que se infiere una metodología común o que los realizó la misma empresa. Tras consultar la Plataforma de Contratación del Estado, se verificó que en ambas ciudades la empresa adjudicataria de los contratos fue la misma, ACCESIA~\parencite{contrato_albacete_2021,contrato_algeciras_2025}. Los expedientes se recogen en la tabla~B.3 del anexo~B.
+En ambas ciudades se observaron patrones similares en las variables evaluadas y en la clase, por lo que se infiere una metodología común o que los realizó la misma empresa. Tras consultar la Plataforma de Contratación del Estado, se verificó que en ambas ciudades la empresa adjudicataria de los contratos fue la misma, ACCESIA~\parencite{contrato_albacete_2021,contrato_algeciras_2025}. Los expedientes se recogen en la tabla~B.3 del anexo~B.\looseness=-1
 
 \subsection{Resultados del análisis exploratorio}
 
@@ -52,7 +52,7 @@ Los conjuntos de datos contienen una fila por cada calle o tramo de calle, con u
 
 \noindent\textbf{Unidad de cada fila.} En ambos conjuntos se incluye una variable con el nombre de la calle, con la puntuación por calle y algunas calles separadas por tramos. Cada calle tiene además una columna con la tipología de la vía: calle peatonal, de \gls{plataforma-unica} o de tráfico diferenciado, y otros tipos como plaza, bulevar o en obras.
 
-Las columnas de ambas ciudades se unifican en un único conjunto de datos (sección~\ref{subsec:arq-unificacion-datos}). Aquí se mencionan las originales, y su equivalencia con las unificadas está en la tabla~A.3 del anexo~A.
+Las columnas de ambas ciudades se unifican en un único conjunto de datos (sección~\ref{subsec:arq-unificacion-datos}). Aquí se mencionan las originales, y su equivalencia con las unificadas está en la tabla~A.3 del anexo~A.\looseness=-1
 
 \noindent\textbf{Clase de accesibilidad.} Algeciras tiene una clase de accesibilidad por calle (A, B o C, en las columnas \texttt{PIC\_*}), que no existe en Albacete, aunque se puede calcular. Por lo analizado, las clases salen de dividir las puntuaciones en 1/3 y 2/3 de la puntuación máxima (5): C por debajo de un tercio, B entre un tercio y dos tercios, y A a partir de dos tercios. Con estos cortes se reproduce la clase de las 506 calles que tienen puntuación total y clase (el 100\,\%). La clase de Albacete la añade el autor a partir de \texttt{ACCGLOBAL}, con los mismos cortes (sección~\ref{subsec:arq-unificacion-datos}).
 
@@ -114,7 +114,7 @@ Esta sección recoge las fuentes públicas con información cartográfica útil,
 
 Los visores permiten exportar las geometrías de las calles, en formato \gls{GeoJSON} el de Albacete y en \gls{KML} el de Algeciras. El de Albacete no incluía los barrios, y su asignación se describe en la subsección~\ref{subsec:arq-limpieza-transformacion}.
 
-Estas geometrías se incorporan al análisis exploratorio. En Albacete, la mayoría de tramos y calles tienen geometría (12 calles no la tienen). En Algeciras solo 285 de las 506 calles (el 56\,\%) tienen geometría en el KML, y las 221 restantes se pueden completar con OpenStreetMap (sección~\ref{subsec:arq-limpieza-transformacion}).
+Estas geometrías se incorporan al análisis exploratorio. En Albacete, la mayoría de tramos y calles tienen geometría (12 calles no la tienen). En Algeciras solo 285 de las 506 calles (el 56\,\%) tienen geometría en el KML, y las 221 se pueden completar con OpenStreetMap (sección~\ref{subsec:arq-limpieza-transformacion}).\looseness=-1
 
 \subsection{Fuentes cartográficas públicas}
 \label{subsec:fuentes-cartograficas}

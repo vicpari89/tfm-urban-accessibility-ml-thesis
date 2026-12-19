@@ -33,7 +33,7 @@ El sistema parte de los datos originales de Albacete y Algeciras y de las geomet
 \label{sec:arq-ingesta-unificacion-datos}
 
 \begin{fichacomponente}{1}{Ingesta y unificación}{}
-  Limpia los datos de cada ciudad, les añade la geometría de las calles y los unifica en un único conjunto.
+  Limpia los datos de cada ciudad, les añade la geometría de las calles y los unifica en un conjunto.\looseness=-1
   \componenteflujo{\raggedright \textit{Datasets} de Albacete y Algeciras, y geometrías de las calles y los barrios.}{\raggedright Conjunto unificado de datos (\texttt{streets\_unified.csv}).}
 \end{fichacomponente}
 
@@ -54,7 +54,7 @@ El análisis exploratorio limpia cada conjunto de datos (\textit{notebooks} 0.01
 
 Para trabajar con ambas ciudades a la vez, se unifican sus columnas en un único conjunto de datos, cuya correspondencia se muestra en la tabla~A.3 del anexo~A. Al unificarlas se han tomado estas decisiones:
 \begin{itemize}
-  \item \textbf{Tipos de diversidad en Albacete:} para unificarlos, funcional es la media de silla de ruedas y movilidad reducida, sensorial la media de visión e hipoacusia, y cognitiva es la de diversidad cognitiva.
+  \item \textbf{Tipos de diversidad en Albacete:} para unificarlos, funcional la media de silla de ruedas y movilidad reducida, sensorial la de visión e hipoacusia, y cognitiva la de diversidad cognitiva.\looseness=-1
   \item \textbf{Transporte:} solo está puntuado en Albacete, por lo que se deja fuera del conjunto unificado.
   \item \textbf{Tramo:} identifica la parte de una calle que está dividida (por ejemplo, la letra B de Algeciras es el tramo 2), y es nulo si la calle no tiene marca de tramo.
   \item \textbf{Clase de Albacete:} la ha añadido el autor a partir de \texttt{ACCGLOBAL}, con los mismos cortes que Algeciras sobre su escala de 0 a 100 (C por debajo de 33,3, B entre 33,3 y 66,7, y A a partir de 66,7).

@@ -44,7 +44,7 @@
   % Referencia: Apellido, I. (año) Título. ...
   \renewbibmacro*{date+extradate}{\printtext[parens]{\iffieldundef{year}{sin fecha}{\printdate}\printfield{extradate}}}
   % Títulos de artículo y capítulo entre comillas simples; obras y revistas en cursiva
-  \DeclareFieldFormat[article,inbook,incollection,inproceedings]{title}{\textquoteleft #1\textquoteright}
+  \DeclareFieldFormat[article,inbook,incollection,inproceedings,mastersthesis]{title}{\textquoteleft #1\textquoteright}
   \DeclareFieldFormat{urldate}{(Consultado: #1)}
   \DeclareFieldFormat{url}{Disponible en: \url{#1}}
   \DefineBibliographyStrings{spanish}{page={p.}, pages={pp.}}

@@ -1,7 +1,7 @@
 \documentclass[IB]{TFUOC}
 
 \usepackage[bibliografia,tabla]{tfm-estilo}
-\addbibresource{referencias.bib}
+\input{comun}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tabularx}
@@ -15,10 +15,10 @@
 \externaldocument{build/TFM_Anexo_B}[TFM_Anexo_B.pdf]
 \externaldocument{build/TFM_Anexo_C}[TFM_Anexo_C.pdf]
 
-\title{Anexo D. Uso de inteligencia artificial generativa: Modelo de clasificación de la accesibilidad de las vías urbanas a partir de parámetros extraíbles de imágenes}
+\title{Anexo D. Uso de inteligencia artificial generativa: Modelo de clasificación de la accesibilidad de las vías urbanas a partir de variables potencialmente extraíbles de imágenes y cartografía pública}
 \titcrt{Anexo D}
 \author{Víctor Pariente González}
-\date{24 de septiembre de 2026}
+\date{\fechaentrega}
 
 \begin{document}
 
@@ -27,7 +27,7 @@
   \vspace*{3cm}
   {\Large\color{uoc-azul}\bfseries Anexo D\par}
   \vspace{1cm}
-  {\large Modelo de clasificación de la accesibilidad de las vías urbanas a partir de parámetros extraíbles de imágenes\par}
+  {\large Modelo de clasificación de la accesibilidad de las vías urbanas a partir de variables potencialmente extraíbles de imágenes y cartografía pública\par}
   \vspace{1.5cm}
   Víctor Pariente González\par
   Máster en Ciencia de Datos, UOC\par
@@ -48,6 +48,6 @@ Este anexo recoge el registro de uso de la inteligencia artificial generativa y 
 \input{capitulos/appendix/appendix-generative-ai}
 \input{capitulos/appendix/appendix-skill-format}
 
-\printbibliography[heading=bibintoc]
+\printbibliography[heading=bibintoc,title={Bibliografía de los anexos},category=citada,category=soloanexos,prenote=notaanexos]
 
 \end{document}
