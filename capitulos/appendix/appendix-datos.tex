@@ -101,3 +101,44 @@ Para trabajar con ambas ciudades a la vez, se unifican sus columnas en un único
 \end{itemize}
 
 \noindent\textit{Clase de accesibilidad de Albacete.} La clase de Albacete la ha añadido el autor para disponer de clases de accesibilidad en ese conjunto de datos, con los mismos cortes sobre su escala de 0 a 100 (C por debajo de 33,3, B entre 33,3 y 66,7, y A a partir de 66,7), a partir de \texttt{ACCGLOBAL}. Se ha intentado seguir un criterio común, el de Algeciras, puesto que este análisis es posterior al de Albacete y, por tanto, representa el criterio más reciente de la empresa.
+
+\section{Productos del proyecto}\label{anx:productos}
+
+Los productos que se obtendrán tras la ejecución del proyecto se detallan a continuación, distinguiendo los entregables del MVP de los secundarios (tabla~\ref{tab:productos2}):
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-5.5cm-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.9cm}}
+\caption{Productos del proyecto.}\label{tab:productos2}\\
+\toprule
+\cabeceratabla
+    Código & Producto & Formato & WP \\
+\midrule
+\endfirsthead
+\toprule
+\cabeceratabla
+    Código & Producto & Formato & WP \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\multicolumn{4}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\notatabla{\textsuperscript{*}\,Productos secundarios: se desarrollarán si el calendario lo permite.}}
+\endlastfoot
+\multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Producto mínimo viable (MVP)} \\
+    P1 & Conjunto de datos limpio y preparado de las vías urbanas de Albacete y Algeciras, con su diccionario de datos. & Dataset & WP3.1 \\
+    P2 & Repositorio en GitHub con el código de preparación de datos, selección de características y entrenamiento de los modelos de clasificación de accesibilidad. & Código & WP3.2--3.3 \\
+    P3 & Comparativa de modelos y de conjuntos de variables (cartográficas y aéreas, a pie de calle y de campo), con evaluación de los mismos y rendimiento entre ciudades. & Resultados y código & WP3.4--3.5 \\
+    P4 & Análisis e interpretación de los resultados frente a las hipótesis, indicando qué variables sirven para poder clasificar la accesibilidad. & Informe & WP3.6 \\
+\midrule
+\multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Productos secundarios\textsuperscript{*}} \\
+    P5 & Capa de calles clasificadas integrada en el callejero municipal. & Capa GIS & WP3.7 \\
+    P6 & Visor GIS interactivo con los resultados. & Aplicación web & WP3.8 \\
+    P7 & Variables reales obtenidas de cartografía pública en Albacete y Algeciras y su comparación con la estimación. & Código e informe & WP3.9 \\
+\midrule
+\multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Entregables académicos} \\
+    P8  & Memoria del TFM. & PDF & WP4 \\
+    P9  & Presentación en vídeo. & Vídeo & WP5 \\
+\end{longtable}
+\endgroup
