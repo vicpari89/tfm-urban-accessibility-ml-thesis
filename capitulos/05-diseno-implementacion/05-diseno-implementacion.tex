@@ -25,7 +25,7 @@ Como la clase es \textit{ordinal} ($\mathrm{C} < \mathrm{B} < \mathrm{A}$), se h
 
 \textit{Relación entre perfiles.} Para ver si los perfiles son similares o no, se ha comparado la puntuación de cada dimensión en un perfil con la de los demás. La correlación es muy elevada en casi todos los casos. En Algeciras es 1 en todas las dimensiones, por lo que no se aprecia diferencia entre perfiles. En Albacete varía algo más, sobre todo en cruces, señalización e iluminación, con los más bajos entre funcional y cognitiva (0,71 y 0,84 en las dos últimas).
 
-\textit{Relación con la clase.} Se codifica como ordinal ($\mathrm{C} = 0$, $\mathrm{B} = 1$ y $\mathrm{A} = 2$) y cada perfil se compara con su propia clase (el global, con \texttt{clase\_total}). Todas tienen correlación positiva (figura~\ref{fig:corr-dimension-clase}).
+\textit{Relación con la clase.} Se codifica como ordinal ($\mathrm{C} = 0$, $\mathrm{B} = 1$ y $\mathrm{A} = 2$) y cada perfil se compara con su clase (el global, con \texttt{clase\_total}). Todas tienen correlación positiva (figura~\ref{fig:corr-dimension-clase}).\looseness=-1
 
 Destacan los cruces, la anchura y el pavimento, con valores de entre 0,55 y 0,75 según el perfil (entre 0,60 y 0,67 en el global), mientras que la pendiente y la señalización son más bajas. Se observan diferencias entre ciudades, que se detallan por perfil en el anexo~B (apartado B.5.6).
 
@@ -80,9 +80,9 @@ Como nota, el conjunto combinado coincide exactamente con el de calle, por lo qu
 \subsection{División de los datos}
 \label{subsec:dis-division}
 
-Se ha comprobado si los tramos de una misma calle son similares entre sí, así como los tramos de cada barrio. Al comparar la puntuación total de un tramo con la de otro tramo de su misma calle, la diferencia media es menor que con un tramo elegido al azar de la misma ciudad (0,104 frente a 0,130 en Albacete, y 0,144 frente a 0,160 en Algeciras). La relación es pequeña, por lo que la agrupación por calle se mantiene como precaución. La razón de fondo es metodológica (subsección~\ref{subsec:validacion-conclusiones}): evitar que tramos casi idénticos de una misma calle acaben en entrenamiento y en test.
+Se ha comprobado si los tramos de una misma calle son similares entre sí, así como los tramos de cada barrio. Al comparar la puntuación total de un tramo con la de otro tramo de su misma calle, la diferencia media es menor que con un tramo elegido al azar de la misma ciudad (0,104 frente a 0,130 en Albacete, y 0,144 frente a 0,160 en Algeciras). La relación es pequeña (en Algeciras, la diferencia entre ambas medias es de solo 0,016), por lo que la agrupación por calle se mantiene como precaución. La razón de fondo es metodológica (subsección~\ref{subsec:validacion-conclusiones}): evitar que tramos casi idénticos de una misma calle acaben en entrenamiento y en test.
 
-Se ha descartado la agrupación por barrio. Los tramos de clase A se concentran en pocos barrios (2 de los 27 de Albacete y 11 de los 44 de Algeciras), por lo que al agrupar por barrio los 24 tramos de clase A de Albacete caen en un único pliegue de test.
+Se ha descartado la agrupación por barrio. Los barrios tienen tamaños muy desiguales (entre 1 y 79 tramos por barrio en Algeciras) y los tramos de clase A se concentran en pocos barrios (2 de los 27 de Albacete y 11 de los 44 de Algeciras), por lo que al agrupar por barrio los 24 tramos de clase A de Albacete caen en un único pliegue de test, y en Algeciras hay un pliegue de test sin ninguno.
 
 Por lo tanto, la división de los datos \textbf{se agrupa por calle} (columna \texttt{nombre\_calle\_base}), de forma que todos los tramos de una calle quedan en el mismo conjunto (o bien de entrenamiento, o de test). Concuerda con la conclusión de la subsección~\ref{subsec:validacion-conclusiones} (figura~B.17 del anexo~B).
 
@@ -160,11 +160,11 @@ Se calcula la media y la desviación típica de las métricas entre pliegues, sa
 
 Para poder realizar el contraste de hipótesis, cada hipótesis se evalúa por separado con cada uno de los cuatro modelos (regresión logística, \textit{random forest}, XGBoost y LightGBM), usando su F1 macro. El modelo \textit{dummy} es solo línea base.
 
-Siguiendo los criterios de refutación de la subsección~\ref{subsec:ml-conclusiones} (hipótesis en la tabla~\ref{tab:hipotesis}, y comparaciones en la tabla~B.17 del anexo~B), se refutan las hipótesis cuando el valor de F1 macro es inferior al \textbf{80\,\%} del modelo de comparación, es decir, cuando el conjunto es claramente inferior.
+Siguiendo los criterios de refutación de la subsección~\ref{subsec:ml-conclusiones} (hipótesis en la tabla~\ref{tab:hipotesis}, y comparaciones en la tabla~B.17 del anexo~B), se refutan las hipótesis cuando el valor de F1 macro es inferior al \textbf{80\,\%} del modelo de comparación, es decir, cuando el conjunto es claramente inferior.\looseness=-1
 
 La comparación es con el mismo modelo, estrategia y perfil. El modelo de comparación en H1, H2 y H5 es el del conjunto completo, en H3 el mejor de los conjuntos cartográfico y aéreo, y de calle, y en H4 la validación dentro de la ciudad de destino.
 
-Una conclusión es \textbf{robusta} si coincide en los cuatro modelos, y si no, se indica que depende del modelo.
+Una conclusión es \textbf{robusta} si coincide en los cuatro modelos; si no, depende del modelo.\looseness=-1
 
 Las conclusiones se basan en la matriz con los hiperparámetros ajustados (sección~\ref{sec:dis-hiperparametrizacion}). La de los valores por defecto sirve de comprobación, y si una conclusión cambia, se indica.
 
@@ -179,7 +179,7 @@ H6 y H7 no se contrastan con la matriz (el criterio de H7 está en la sección~\
 \subsection{Sensibilidad al umbral de viabilidad}
 \label{subsec:dis-sensibilidad}
 
-Como el umbral del 50\,\% es subjetivo (subsección~\ref{subsec:dis-conjuntos-variables}), se ha repetido la matriz de experimentos con otros 4 umbrales (40, 60, 75 y 90\,\%). El completo no depende del umbral y no se recalcula.
+Como el umbral del 50\,\% es subjetivo (subsección~\ref{subsec:dis-conjuntos-variables}), se ha repetido la matriz de experimentos con otros 4 umbrales (40, 60, 75 y 90\,\%). El completo no depende del umbral y no se recalcula.\looseness=-1
 
 Varios umbrales dan las mismas dimensiones en algún conjunto (por ejemplo, el cartográfico y aéreo es igual con el 50 y el 60\,\%), por lo que cada conjunto distinto se calcula una vez. En total hay 8 distintos, además del completo.
 
@@ -212,14 +212,14 @@ Se ha utilizado \textbf{\gls{validacion-cruzada-anidada}} \parencite{kudasova_ne
 
 Se elige la candidata de mayor nota. Sin embargo, si otras candidatas están a menos de 0,005 de la mejor, se consideran \textbf{empatadas} y gana la más simple, porque una diferencia tan pequeña puede deberse al ruido. El \textbf{desempate} es diferente en cada modelo (anexo~B, apartado B.5.2) y se ha utilizado en 237 de los 612 ajustes, es decir, en esos casos la candidata elegida no es la de mayor nota. El ajuste se hace para cada partición y cada conjunto de variables, con el perfil global como referencia, y los valores elegidos se reutilizan en los 4 perfiles. Como calle y combinado comparten ajuste y se ajustan también los 6 conjuntos de la sensibilidad, hay 612 ajustes (17 particiones $\times$ 9 conjuntos $\times$ 4 modelos).
 
-Como la nota de la validación interna es la mejor de entre muchas candidatas, es algo optimista y solo sirve para comparar candidatas de un mismo modelo y partición, no modelos entre sí.
+Como la nota de la validación interna es la mejor de entre muchas candidatas, es optimista y solo sirve para comparar candidatas de un mismo modelo y partición, no modelos entre sí.\looseness=-1
 
 \subsection{Resultados del ajuste}
 \label{subsec:dis-resultados-ajuste}
 
-En total se han evaluado \textbf{16218 candidatas}. Como cada partición y cada conjunto se ajustan de forma independiente, los valores elegidos \textbf{varían} entre ajustes.
+En total se han evaluado \textbf{16218 candidatas}, 2448 de la regresión logística y 4590 de cada modelo de árboles (con el umbral del 50\,\% son 5406, 816 y 1530). Como cada partición y cada conjunto se ajustan de forma independiente, los valores elegidos \textbf{varían} entre ajustes.
 
-Por ejemplo, la regresión logística elige \texttt{l1} con \texttt{saga} en 83 de los 153 ajustes y \texttt{l2} con \texttt{lbfgs} en los otros 70, con un \texttt{C} que va de 0,01 a 10\,000.
+Por ejemplo, la regresión logística elige \texttt{l1} con \texttt{saga} en 83 de los 153 ajustes y \texttt{l2} con \texttt{lbfgs} en los otros 70, con un \texttt{C} que va de 0,01 a 10\,000. Aun así, algunos valores se repiten bastante: con el conjunto completo, en las particiones de Albacete el \textit{random forest} elige siempre árboles de profundidad 6 o 7, mientras que en Algeciras y en las mezcladas suele elegir 15.
 
 Para comprobar si el ajuste modifica los resultados, se ha repetido la matriz de experimentos con los hiperparámetros obtenidos y se ha comparado con la de los valores por defecto (tabla~\ref{tab:defecto-ajustado}, y con los valores completos en la tabla~B.13 del anexo~B). Se compara la \textbf{F1 macro en test}, y cada valor de la tabla es la diferencia de la media de todos los conjuntos de variables, perfiles y pliegues de esa estrategia y modelo.
 
@@ -259,7 +259,7 @@ En este apartado se mide cuánto afectaría un error al extraer las puntuaciones
 
 Para ello, se añade ruido únicamente al conjunto de test, en todas las dimensiones a la vez, tanto en el conjunto cartográfico y aéreo como en el de calle. En cambio, el modelo se entrena una vez por pliegue, sin incluir ruido alguno.
 
-El ruido que se añade es gaussiano y aditivo~\parencite{mathworld_awgn}, y su tamaño se calcula en desviaciones típicas de cada dimensión en el entrenamiento. Los valores se limitan después a entre 0 y 1. Ambos pasos se hacen con NumPy~\parencite{numpy_clip, numpy_normal}.
+El ruido que se añade es gaussiano y aditivo~\parencite{mathworld_awgn}, y su tamaño se calcula en desviaciones típicas de cada dimensión en el entrenamiento. Los valores se limitan después a entre 0 y 1. Ambos pasos se hacen con NumPy~\parencite{numpy_clip, numpy_normal}.\looseness=-1
 
 En concreto, se usan 3 niveles, de 0,1, 0,25 y 0,5 desviaciones típicas, y cada uno se repite 10 veces con \textit{seeds} fijas. Como no se ha encontrado ninguna referencia que establezca la magnitud del ruido, esta es una decisión del autor.
 
@@ -281,7 +281,7 @@ La pendiente se calcula a partir de la \gls{orden-tma-851-2021}~\parencite{mitma
 
 El artículo 5.2.f fija además la pendiente transversal máxima en el 2\,\%, pero no se puede realizar el cálculo con el MDT02 (subsección~\ref{subsec:cartografia-conclusiones}).
 
-El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel del mar. Con ella se calcula la pendiente de cada tramo, tomando un punto cada metro a lo largo de la calle. La calle se divide en trozos de 3 a 10~m, y en cada trozo la pendiente no puede pasar del límite que marca la normativa.
+El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel del mar. Con ella se calcula la pendiente de cada tramo, tomando un punto cada metro a lo largo de la calle. La calle se divide en trozos de 3 a 10~m, y la pendiente no puede pasar del límite de la normativa.\looseness=-1
 
 Un tramo no cumple si algún segmento pasa de su límite. La Orden no especifica de manera clara si la pendiente hay que mirarla por trozos o en la calle completa, por lo que en la variante «MDT02 total» (subsección~\ref{subsec:dis-h7-variantes}) se calcula también en la calle completa. Los cálculos están en los \textit{notebooks} 0.19, 0.20, 0.21 y 0.22.
 
@@ -327,13 +327,13 @@ La anchura de una acera es la distancia entre su línea y la manzana. El anális
 Para medirla se pone un punto cada metro sobre el eje del tramo y, desde cada punto, se busca a cada lado y en perpendicular la primera línea de acera y la primera manzana, hasta una distancia máxima de 20~m. Si hay línea de acera a los dos lados, el ancho es la distancia de cada línea a su manzana, y si no la hay, como pasa en las calles peatonales y de plataforma única, se mide de una manzana a otra y se considera que todo el ancho es de paso (el proceso completo está en el anexo~B, apartado B.5.7).
 
 
-Para saber si un tramo cumple se compara su anchura, una vez restada la anchura estimada del mobiliario (0,80~m, que es 1~m menos 20~cm por el posible error), con los 1,80~m que exige la Orden TMA/851/2021 (artículo 5.2). Un tramo cumple si el 90\,\% o más de sus puntos llega a 1,80~m. El margen del 10\,\% y la anchura del mobiliario son \textbf{criterios propios}, ya que la Orden no los recoge.
+Para saber si un tramo cumple se compara su anchura, una vez restada la anchura estimada del mobiliario (0,80~m, que es 1~m menos 20~cm por el posible error), con los 1,80~m que exige la Orden TMA/851/2021 (artículo 5.2). Un tramo cumple si el 90\,\% o más de sus puntos llega a 1,80~m. El margen del 10\,\% y la anchura del mobiliario son \textbf{criterios propios}.
 
-Para contrastar H7, la proporción de puntos que cumplen sustituye a las 4 puntuaciones de anchura del inventario, y es la misma en los 4 perfiles. Se sigue el esquema de la pendiente y el criterio del 80\,\%. El contraste está en el \textit{notebook} 0.26.
+Para cada tramo se guarda el número de medidas, la mediana, el mínimo y la proporción de puntos que cumplen. Para contrastar H7, esa proporción sustituye a las 4 puntuaciones de anchura del inventario, y es la misma en los 4 perfiles. Se sigue el esquema de la pendiente y el criterio del 80\,\%. El contraste está en el \textit{notebook} 0.26.
 
 \sintesisdecision{
   \item \sintesisclave{Alcance} la pendiente, calculada con el MDT02 en Albacete (904 de 916 tramos) y la anchura con el Catastro.
-  \item \sintesisclave{Variantes} las de la subsección~\ref{subsec:dis-h7-variantes}, con los 4 modelos, los 4 perfiles y los 5 pliegues.
+  \item \sintesisclave{Variantes} las de la subsección~\ref{subsec:dis-h7-variantes}.
   \item \sintesisclave{Refutación} la F1 macro con el MDT02 es inferior al 80\,\% de la original, en 16 casos (4 modelos por 4 perfiles), con el conjunto completo y con el cartográfico y aéreo. Tras ver los resultados se añadió que el MDT02 no mejore la F1 macro del conjunto cartográfico y aéreo al añadirlo, como hace la original (subsección~\ref{subsec:res-contraste-h7}).}
 
 \section{Implementación y reproducibilidad}
@@ -343,4 +343,4 @@ Se ha utilizado la plantilla Cookiecutter Data Science, versión 2 \parencite{dr
 
 La estructura completa del repositorio está en la figura~A.1 del anexo~A, y las carpetas de datos y los \textit{notebooks} de limpieza en la subsección~\ref{subsec:arq-limpieza-transformacion}.
 
-Para que los resultados se puedan reproducir, se usa una \textit{seed} fija (42) tanto en la división de los datos como en los modelos, y el código de datos, preprocesado y modelado tiene pruebas unitarias. Las órdenes principales se lanzan con \texttt{make} (la lista está en el anexo~A). Los datos originales están en Zenodo (\texttt{scripts/\allowbreak download\_\allowbreak raw.py}) y los \textit{notebooks} se publican con GitHub Pages.
+Para que los resultados se puedan reproducir, se usa una \textit{seed} fija (42) tanto en la división de los datos como en los modelos, y el código de datos, preprocesado y modelado tiene pruebas unitarias. Las órdenes principales se lanzan con \texttt{make} (la lista está en el anexo~A). Los datos originales están en Zenodo (\texttt{scripts/\allowbreak download\_\allowbreak raw.py}) y los \textit{notebooks} se publican con GitHub Pages.\looseness=-1
