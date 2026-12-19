@@ -1,7 +1,7 @@
 \section{Material complementario del capítulo 6}
 \label{anx:material-cap6}
 
-Este apartado recoge, con el mismo texto y las mismas tablas que tenía el capítulo 6, el detalle de los resultados que se resumen en la memoria.
+Este apartado recoge el detalle de los resultados que resume el capítulo 6, con sus tablas, figuras y textos complementarios.
 
 \subsection{Contraste de H1, H2 y H5: casos por debajo del 80 \%, por modelo y con los hiperparámetros por defecto}
 \label{anx:res-h1h2h5}
@@ -222,3 +222,139 @@ La tabla~\ref{tab:res-h6-estabilidad} contiene la estabilidad entre pliegues. Pa
   \end{tabularx}
   \fuente{Elaboración propia a partir de \texttt{ruido-reparto-casos.csv} y \texttt{ruido-cambios.csv}. Los valores con el nivel 0,001 y el detalle por modelo salen de los ficheros de la carpeta \texttt{nivel-minimo}.}
 \end{table}
+
+
+\section{Material trasladado del capítulo 6}
+\label{anx:material-trasladado-cap6}
+
+Este apartado recoge las figuras, tablas y textos que se han trasladado del capítulo 6 de la memoria, con el mismo contenido que tenían allí.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/f1_porcentaje_del_completo.png}
+  \caption{F1 macro media de cada conjunto de variables como porcentaje de la del conjunto completo, por modelo y matriz de hiperparámetros, con el umbral del 50\,\%.}
+  \label{fig:anexo-porcentaje-completo}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Posición de las dimensiones con peso esperado alto, por medida.}
+  \label{tab:anexo-h6-esperada}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth}}
+    \toprule
+    \cabeceratabla Perfil y dimensión & Permutación & Gini & SHAP \\
+    \midrule
+    Funcional, pendiente & 6 & 5 & 4 \\
+    Sensorial, iluminación & 7 & 7 & 7 \\
+    Cognitivo, iluminación & 4 & 5 & 5 \\
+    \bottomrule
+  \end{tabularx}
+  \notatabla{Una dimensión está entre las 3 primeras si ocupa la posición 1, 2 o 3.}
+  \fuente{Elaboración propia.}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/h3_mejora_combinado_por_caso.png}
+  \caption{Número de modelos (de 4) en los que el conjunto combinado mejora al mejor de los otros dos, por estrategia y perfil, con los umbrales del 40 y el 60\,\%.}
+  \label{fig:anexo-h3-mejora}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Tramos de Albacete por puntuación de pendiente original y del MDT02.}
+  \label{tab:anexo-h7-matriz}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth}}
+    \toprule
+    \cabeceratabla Pendiente original & MDT02 = 0,1 & MDT02 = 1,0 & Total \\
+    \midrule
+    0,1 & 2 (67\,\%) & 1 (33\,\%) & 3 \\
+    0,5 & 57 (26\,\%) & 160 (74\,\%) & 217 \\
+    1,0 & 97 (14\,\%) & 587 (86\,\%) & 684 \\
+    \midrule
+    Total & 156 (17\,\%) & 748 (83\,\%) & 904 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{h7-matriz-pendiente.csv}.}
+\end{table}
+
+
+\subsection{Comprobación con el criterio alternativo de importancia esperada}
+\label{anx:res-h6-alternativo}
+
+Este apartado complementa la subsección~\ref{subsec:res-h6-esperada} de la memoria.
+
+\textbf{Comprobación.} A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el perfil cognitiva. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el perfil cognitiva.
+
+\subsection{Conjuntos de variables por umbral}
+\label{anx:res-conjuntos-umbral}
+
+Este apartado complementa la sección~\ref{sec:res-sensibilidad-umbral} de la memoria.
+
+La tabla~\ref{tab:res-dimensiones-umbral} muestra las dimensiones de cada conjunto para cada umbral.
+
+El conjunto cartográfico y aéreo queda vacío desde el 75\,\%. Con el 50 y el 60\,\% es idéntico, y el de calle también lo es con el 60 y el 75\,\%. Es decir, hay umbrales que repiten el conjunto de otro, como el 60\,\% en el cartográfico y aéreo y el 75\,\% en calle.
+
+El combinado coincide con el de calle con el 50, el 75 y el 90\,\%.
+
+\subsection{Reparto de H1, H2 y H5 por umbral}
+\label{anx:res-reparto-umbral}
+
+Este apartado complementa la subsección~\ref{subsec:res-robustez-umbral} de la memoria, que contiene la figura~\ref{fig:res-reparto-umbral}.
+
+\textbf{H1} (cartográfico y aéreo). Solo se puede contrastar con el 40, el 50 y el 60\,\%. Con el 40\,\% no hay ningún caso refutado (8 no refutados y 4 dependen del modelo), y con el 50 y el 60\,\%, que comparten conjuntos de dimensiones, aparece 1 refutado (3 no refutados y 8 dependen del modelo). Con el 75 y el 90\,\% el conjunto de dimensiones está vacío.
+
+\textbf{H2} (calle). Con el 40 y el 50\,\% hay 8 casos no refutados y 4 que dependen del modelo. Con el 60 y el 75\,\%, que comparten conjuntos de dimensiones, hay 2 refutados; mientras que con el 90\,\% se refutan 8 de los 12.
+
+\textbf{H5} (combinado). No hay ningún refutado con el 40, el 50 y el 60\,\% (9, 8 y 5 no refutados, respectivamente). Con el 75 y el 90\,\% el reparto coincide con el de H2, porque el combinado coincide con calle.
+
+El detalle por caso de cada hipótesis se muestra en las figuras~\ref{fig:anexo-robustez-umbral-h1}, \ref{fig:anexo-robustez-umbral-h2} y~\ref{fig:anexo-robustez-umbral-h5}.
+
+\subsection{Análisis de XGBoost con ruido de 0,001}
+\label{anx:res-ruido-xgboost}
+
+Este apartado complementa la sección~\ref{sec:res-ruido} de la memoria.
+
+\textbf{XGBoost.} Como se ha comprobado que XGBoost es el que más pierde con el nivel 0,1 dentro de la ciudad y con la mezclada, y que entre ciudades su F1 macro sube, se decidió repetir el análisis con un nivel mucho más pequeño de 0,001 desviaciones típicas.
+
+Con ese nivel, XGBoost ya pierde F1 macro dentro de la ciudad y con la mezclada. La tabla~\ref{tab:res-ruido-xgboost} muestra su pérdida con el nivel 0,001 y con el 0,1 (valor menor y mayor según el perfil y el conjunto).
+
+Con el nivel 0,001, XGBoost pierde más que los otros tres modelos dentro de la ciudad y con la mezclada, en todos los perfiles y conjuntos. Los otros tres pierden como mucho el 7,7\,\% dentro de la ciudad y el 0,6\,\% con la mezclada. Los valores de cada modelo, perfil y conjunto están en la tabla~\ref{tab:anexo-ruido-nivel-minimo}.
+
+Esto es coherente con que las reglas de XGBoost usen umbrales que coinciden o son muy similares a los valores de las puntuaciones, que son pocos y discretos. Aun así, no se ha demostrado que esa sea la causa.
+
+Entre ciudades, con el nivel 0,001 la pérdida de XGBoost fluctúa entre el $-$0,5 y el 3,3\,\%, según el perfil y el conjunto. Es negativa en unos y positiva en otros, a diferencia de dentro de la ciudad y de la mezclada, donde es positiva en todos.
+
+\subsection{Datos complementarios de la anchura y del ruido}
+\label{anx:res-complementarios}
+
+Este apartado complementa la subsección~\ref{subsec:res-h7-anchura} y la sección~\ref{sec:res-ruido} de la memoria.
+
+El que mejor sale es el tráfico diferenciado, donde se ha podido calcular el ancho con las líneas de acera, aunque la correlación es débil (0,24). El coeficiente empeora en las plataformas únicas (0,13) y todavía más en las peatonales, donde es negativo ($-$0,15).
+
+De los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\% en los 7, y LightGBM solo en 1.
+
+\subsection{Figuras trasladadas del capítulo 5}
+\label{anx:figuras-cap5}
+
+Este apartado recoge dos figuras del capítulo 5, la correlación entre dimensiones de la subsección~\ref{subsec:dis-correlaciones} y la diferencia entre tramos de la subsección~\ref{subsec:dis-division}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\linewidth]{capitulos/05-diseno-implementacion/figuras/correlacion_dimensiones_global.png}
+  \caption{Correlación de Spearman entre las puntuaciones de las dimensiones, perfil global.}
+  \label{fig:corr-dimensiones-global}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.65\linewidth]{capitulos/05-diseno-implementacion/figuras/diferencia_misma_calle_vs_azar.png}
+  \caption{Diferencia de puntuación total entre tramos de la misma calle y entre tramos al azar.}
+  \label{fig:split-misma-calle}
+  \fuente{Elaboración propia.}
+\end{figure}

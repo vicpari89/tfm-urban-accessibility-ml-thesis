@@ -8,9 +8,7 @@ En este capítulo se indican los pasos seguidos a la hora de elaborar el diseño
 \subsection{Variable objetivo y variables de entrada}
 \label{subsec:dis-variables}
 
-La \textbf{\gls{variable-objetivo}} del modelo es la \textbf{clase de accesibilidad}, una variable ordinal que puede tomar como valores A, B y C, de mayor a menor accesibilidad.
-
-Existen cuatro variables objetivo, una por cada perfil de diversidad (funcional, sensorial y cognitiva) y una global, en el conjunto unificado de datos (tabla~A.3 del anexo~A): \texttt{clase\_total}, \texttt{clase\_funcional}, \texttt{clase\_sensorial} y \texttt{clase\_cognitiva}.
+La \textbf{\gls{variable-objetivo}} del modelo es la \textbf{clase de accesibilidad}, una variable ordinal con valores A, B y C, de mayor a menor accesibilidad. Existen cuatro variables objetivo, una por cada perfil de diversidad (funcional, sensorial y cognitiva) y una global, en el conjunto unificado de datos (tabla~A.3 del anexo~A): \texttt{clase\_total}, \texttt{clase\_funcional}, \texttt{clase\_sensorial} y \texttt{clase\_cognitiva}.
 
 En cuanto a las variables de entrada, se van a utilizar las \textbf{28 puntuaciones por dimensión}, \texttt{puntuacion\_*\_*}, una por cada combinación de las 7 dimensiones (pendiente, anchura, pavimento, cruces, señalización, iluminación y mobiliario) y las 4 puntuaciones: la global y las de los 3 perfiles de diversidad (funcional, sensorial y cognitiva). Por ejemplo, \texttt{puntuacion\_pendiente\_global} o \texttt{puntuacion\_cruces\_sensorial}.
 
@@ -21,30 +19,18 @@ Quedan fuera las cuatro puntuaciones totales (\texttt{puntuacion\_\allowbreak to
 
 Se han analizado las correlaciones del conjunto de datos unificado para estudiar la relación entre las dimensiones, si los perfiles son similares y la de cada dimensión con la clase.
 
-Como la clase es \textit{ordinal} ($\mathrm{C} < \mathrm{B} < \mathrm{A}$), se ha decidido utilizar el \textbf{coeficiente de rangos de Spearman} en lugar del de Pearson \parencite{minitab_pearson_spearman}. Los valores cercanos a $1$ indican una correlación positiva, mientras que los cercanos a $0$ indican falta de correlación. De igual manera, los cercanos a $-1$ indican correlación negativa.
+Como la clase es \textit{ordinal} ($\mathrm{C} < \mathrm{B} < \mathrm{A}$), se ha decidido utilizar el \textbf{coeficiente de rangos de Spearman} en lugar del de Pearson \parencite{minitab_pearson_spearman}.
 
-\textit{Relación entre dimensiones.} En el perfil global (figura~\ref{fig:corr-dimensiones-global}) se ha comprobado que en ambas ciudades las dimensiones más relacionadas son el pavimento y la anchura con los cruces, destacando especialmente en Albacete (pavimento-cruces con 0,80 y anchura-cruces con 0,74). También destacan allí pavimento con mobiliario (0,78), anchura con pavimento (0,70) y cruces con mobiliario (0,69).
+\textit{Relación entre dimensiones.} En el perfil global (figura~B.16 del anexo~B) se ha comprobado que en ambas ciudades las dimensiones más relacionadas son el pavimento y la anchura con los cruces, destacando especialmente en Albacete (pavimento-cruces con 0,80 y anchura-cruces con 0,74). En Algeciras la correlación es menor. En ambas ciudades la correlación de la pendiente con el resto de dimensiones es la más baja, llegando a 0,00 con la iluminación en Albacete.
 
-En Algeciras la correlación es menor: pavimento-cruces (0,65) y anchura-pavimento (0,59). En ambas ciudades la correlación de la pendiente con el resto de dimensiones es la más baja, llegando a 0,00 con la iluminación en Albacete. Estas correlaciones se repiten en los tres perfiles, sin diferencias en Algeciras y con diferencias muy limitadas en Albacete.
-
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.5\linewidth]{capitulos/05-diseno-implementacion/figuras/correlacion_dimensiones_global.png}
-  \caption{Correlación de Spearman entre las puntuaciones de las dimensiones, perfil global.}
-  \label{fig:corr-dimensiones-global}
-  \fuente{Elaboración propia.}
-\end{figure}
-
-\textit{Relación entre perfiles.} Para ver si los perfiles son similares o no, se ha comparado la puntuación de cada dimensión en un perfil con la de los demás. Una correlación cercana a 1 indicaría que los perfiles aportan casi la misma información.
-
-La correlación es muy elevada en casi todos los casos. En Algeciras es 1 en todas las dimensiones, por lo que no se aprecia diferencia entre perfiles. En Albacete varía algo más, sobre todo en cruces, señalización e iluminación, con los más bajos entre funcional y cognitiva (0,71 y 0,84 en las dos últimas).
+\textit{Relación entre perfiles.} Para ver si los perfiles son similares o no, se ha comparado la puntuación de cada dimensión en un perfil con la de los demás. La correlación es muy elevada en casi todos los casos. En Algeciras es 1 en todas las dimensiones, por lo que no se aprecia diferencia entre perfiles. En Albacete varía algo más, sobre todo en cruces, señalización e iluminación, con los más bajos entre funcional y cognitiva (0,71 y 0,84 en las dos últimas).
 
 \textit{Relación con la clase.} Se codifica como ordinal ($\mathrm{C} = 0$, $\mathrm{B} = 1$ y $\mathrm{A} = 2$) y cada perfil se compara con su propia clase (el global, con \texttt{clase\_total}). Todas tienen correlación positiva (figura~\ref{fig:corr-dimension-clase}).
 
-Destacan los cruces, la anchura y el pavimento, con valores de entre 0,55 y 0,75 según el perfil (entre 0,60 y 0,67 en el global), mientras que la pendiente y la señalización son más bajas. Se observan diferencias entre ciudades, que se detallan por perfil en el anexo~B (apartado B.5.6). Por ejemplo, en el perfil cognitiva, en Algeciras el orden es cruces (0,75), pavimento (0,62) y anchura (0,59), y las más bajas son la pendiente (0,25) y la señalización (0,44).
+Destacan los cruces, la anchura y el pavimento, con valores de entre 0,55 y 0,75 según el perfil (entre 0,60 y 0,67 en el global), mientras que la pendiente y la señalización son más bajas. Se observan diferencias entre ciudades, que se detallan por perfil en el anexo~B (apartado B.5.6).
 
 
-\begin{figure}[htbp]
+\begin{figure}[!t]
   \centering
   \includegraphics[width=0.85\linewidth]{capitulos/05-diseno-implementacion/figuras/correlacion_dimension_clase.png}
   \caption{Correlación de Spearman entre cada dimensión y la clase, por perfil y ciudad.}
@@ -52,20 +38,14 @@ Destacan los cruces, la anchura y el pavimento, con valores de entre 0,55 y 0,75
   \fuente{Elaboración propia.}
 \end{figure}
 
-\textbf{Ninguna dimensión explica la clase por sí sola}, puesto que ninguna se acerca a 1, y la dimensión de la pendiente es la más diferente respecto a las demás.
-
-\textit{Puntuaciones totales.} Se ha comprobado que, en los cuatro perfiles y en las dos ciudades, cada clase se obtiene exactamente a partir de los tercios de su puntuación total ($\mathrm{C}$ por debajo de $1/3$, $\mathrm{B}$ hasta $2/3$ y $\mathrm{A}$ desde $2/3$).
-
-Además, el total está más correlacionado con la clase que cualquier dimensión por separado (0,88 frente a 0,67 de los cruces en el perfil global de Algeciras). Por eso no se usa como variable de entrada (subsección~\ref{subsec:dis-variables}). Si se usara, el modelo solo tendría que aprender de ella.
+\textit{Puntuaciones totales.} Se ha comprobado que, en los cuatro perfiles y en las dos ciudades, cada clase se obtiene exactamente a partir de los tercios de su puntuación total ($\mathrm{C}$ por debajo de $1/3$, $\mathrm{B}$ hasta $2/3$ y $\mathrm{A}$ desde $2/3$). Además, el total está más correlacionado con la clase que cualquier dimensión por separado (0,88 frente a 0,67 de los cruces en el perfil global de Algeciras). Por eso no se usa como variable de entrada (subsección~\ref{subsec:dis-variables}).
 
 \subsection{Conjuntos de variables}
 \label{subsec:dis-conjuntos-variables}
 
 Se han organizado los \textbf{conjuntos de variables} según el origen del que se podrían obtener las dimensiones. Una dimensión se incluye en un conjunto si su viabilidad estimada para esa fuente (tabla~\ref{tab:viabilidad}) es de al menos el \textbf{50\,\%}.
 
-Se ha elegido este umbral porque, si al menos la mitad de las características de una dimensión se pueden obtener de esa fuente, se considera suficiente para evaluarla. Un umbral más exigente, como el 75\,\%, dejaría vacío el conjunto cartográfico y aéreo. Es un umbral subjetivo, ya que la viabilidad se ha estimado según criterios del autor.
-
-Además, poder observar parte de una dimensión no garantiza obtener su puntuación completa, ya que una fuente puede recoger solo algunas de sus características (la pendiente, por ejemplo). Por ello se utiliza como criterio exploratorio, y se prueba con otros umbrales en la subsección~\ref{subsec:dis-sensibilidad}, con los resultados en el capítulo de resultados.
+Se ha elegido este umbral porque, si al menos la mitad de las características de una dimensión se pueden obtener de esa fuente, se considera suficiente para evaluarla. Un umbral más exigente, como el 75\,\%, dejaría vacío el conjunto cartográfico y aéreo. Es un umbral subjetivo, ya que la viabilidad se ha estimado según criterios del autor. Poder observar parte de una dimensión no garantiza obtener su puntuación completa, por lo que es un criterio exploratorio, que se prueba con otros umbrales en la subsección~\ref{subsec:dis-sensibilidad}.
 
 Se han definido cuatro conjuntos diferentes: \textbf{cartográfico y aéreo}, \textbf{calle}, \textbf{combinado} y \textbf{completo}. El cartográfico y aéreo reúne las dimensiones obtenibles de cartografía pública o de imágenes aéreas; el de calle, las que se pueden obtener a partir de imágenes a pie de calle; el combinado, las que se obtienen de cualquiera de las tres fuentes de imagen o cartografía; y el completo incluye todas las dimensiones. La tabla~\ref{tab:conjuntos-variables} las detalla.
 
@@ -90,17 +70,9 @@ Se han definido cuatro conjuntos diferentes: \textbf{cartográfico y aéreo}, \t
   \fuente{Elaboración propia.}
 \end{table}
 
-Para cartográfico y aéreo se incluyen las dimensiones cruces y mobiliario; para calle y combinado, anchura, cruces, señalización y mobiliario. La pendiente no entra en el conjunto cartográfico y aéreo porque su puntuación incluye la transversal y la del vado, no estimables con cartografía.
+La pendiente no entra en el conjunto cartográfico y aéreo porque su puntuación incluye la transversal y la del vado, no estimables con cartografía.
 
 Como nota, el conjunto combinado coincide exactamente con el de calle, por lo que no se podría contrastar la hipótesis H3, ya que no aporta dimensiones nuevas respecto al de calle.
-
-\sintesisdecision{
-  \item \sintesisclave{Variables objetivo} \texttt{clase\_total}, \texttt{clase\_funcional}, \texttt{clase\_sensorial} y \texttt{clase\_cognitiva}.
-  \item \sintesisclave{Variables de entrada} las 28 puntuaciones \texttt{puntuacion\_*\_*}, sin las cuatro puntuaciones totales.
-  \item \sintesisclave{Dimensiones y perfiles} las más correladas son pavimento, cruces y anchura, y la pendiente la que menos; los perfiles ordenan las calles casi igual.
-  \item \sintesisclave{Clase} ninguna dimensión la explica sola, los totales quedan fuera de la entrada.
-  \item \sintesisclave{Conjuntos de variables} cartográfico y aéreo, a pie de calle, combinado y completo; una dimensión se incluye si su viabilidad estimada para esa fuente es de al menos el 50\,\%.
-}
 
 \section{División de los datos y métricas}
 \label{sec:dis-division-metricas}
@@ -108,25 +80,15 @@ Como nota, el conjunto combinado coincide exactamente con el de calle, por lo qu
 \subsection{División de los datos}
 \label{subsec:dis-division}
 
-Se ha comprobado si los tramos de una misma calle son similares entre sí, así como los tramos de cada barrio. Al comparar la puntuación total de un tramo con la de otro tramo de su misma calle, la diferencia media es menor que con un tramo elegido al azar de la misma ciudad (0,104 frente a 0,130 en Albacete, y 0,144 frente a 0,160 en Algeciras). La relación es pequeña (en Algeciras, la diferencia entre ambas medias es de solo 0,016), por lo que la agrupación por calle se mantiene como precaución. La razón de fondo es metodológica (subsección~\ref{subsec:validacion-conclusiones}): evitar que tramos casi idénticos de una misma calle acaben en entrenamiento y en test.
+Se ha comprobado si los tramos de una misma calle son similares entre sí, así como los tramos de cada barrio. Al comparar la puntuación total de un tramo con la de otro tramo de su misma calle, la diferencia media es menor que con un tramo elegido al azar de la misma ciudad (0,104 frente a 0,130 en Albacete, y 0,144 frente a 0,160 en Algeciras). La relación es pequeña, por lo que la agrupación por calle se mantiene como precaución. La razón de fondo es metodológica (subsección~\ref{subsec:validacion-conclusiones}): evitar que tramos casi idénticos de una misma calle acaben en entrenamiento y en test.
 
-Se ha evaluado también la agrupación por barrio, pero se ha descartado. Los barrios tienen tamaños muy desiguales (entre 1 y 79 tramos por barrio en Algeciras) y los tramos de clase A se concentran en pocos de ellos (2 de los 27 barrios de Albacete y 11 de los 44 de Algeciras). Como consecuencia, al agrupar por barrio los 24 tramos de clase A de Albacete caen en un único pliegue de test, y en Algeciras hay un pliegue de test sin ninguno.
+Se ha descartado la agrupación por barrio. Los tramos de clase A se concentran en pocos barrios (2 de los 27 de Albacete y 11 de los 44 de Algeciras), por lo que al agrupar por barrio los 24 tramos de clase A de Albacete caen en un único pliegue de test.
 
-Por lo tanto, la división de los datos \textbf{se agrupa por calle} (columna \texttt{nombre\_calle\_base}), de forma que todos los tramos de una calle quedan en el mismo conjunto (o bien de entrenamiento, o de test). Concuerda con la conclusión de la subsección~\ref{subsec:validacion-conclusiones} (figura~\ref{fig:split-misma-calle}).
+Por lo tanto, la división de los datos \textbf{se agrupa por calle} (columna \texttt{nombre\_calle\_base}), de forma que todos los tramos de una calle quedan en el mismo conjunto (o bien de entrenamiento, o de test). Concuerda con la conclusión de la subsección~\ref{subsec:validacion-conclusiones} (figura~B.17 del anexo~B).
 
-\begin{figure}[htbp]
-  \centering
-  \includegraphics[width=0.65\linewidth]{capitulos/05-diseno-implementacion/figuras/diferencia_misma_calle_vs_azar.png}
-  \caption{Diferencia de puntuación total entre tramos de la misma calle y entre tramos al azar.}
-  \label{fig:split-misma-calle}
-  \fuente{Elaboración propia.}
-\end{figure}
+Para evaluar los modelos se va a utilizar \textbf{\gls{validacion-cruzada}} con 5 \textbf{\glspl{pliegue}} (\textit{folds}), y cada pliegue actúa como test una vez.
 
-Para evaluar los modelos se va a utilizar \textbf{\gls{validacion-cruzada}}: el conjunto de datos se divide en varios subconjuntos disjuntos, denominados \textbf{\glspl{pliegue}} (\textit{folds}). En cada iteración, uno de los pliegues se reserva para test y los restantes se usan para entrenamiento, de forma que cada pliegue actúa como test una vez. Se han establecido 5 pliegues.
-
-El conjunto de datos es bastante desbalanceado, y la clase A es muy minoritaria (24 tramos en Albacete y 28 en Algeciras). Es necesario que los pliegues se hagan teniendo en cuenta esto, para evitar pliegues con muy pocos tramos de clase A (o ninguno).
-
-Como se busca tener pliegues con una proporción parecida de tramos de clase A, B y C a la del conjunto de datos completo, se ha decidido utilizar \texttt{StratifiedGroupKFold} de scikit-learn \parencite{sklearn_metrics}. Permite realizar la agrupación por calle, y además reparte las clases de manera proporcional (\gls{estratificacion}), en base a la \texttt{clase\_total}. Se estratifica siempre con esta clase, también para los modelos de cada perfil de diversidad, para que todos los modelos usen los mismos pliegues y la comparación entre ellos sea justa. Se ha establecido una \gls{semilla} (\textit{seed}) fija con valor 42, para poder reproducir la división.
+El conjunto de datos es bastante desbalanceado, y la clase A es muy minoritaria (24 tramos en Albacete y 28 en Algeciras). Es necesario que los pliegues se hagan teniendo en cuenta esto, para evitar pliegues con muy pocos tramos de clase A (o ninguno). Como se busca tener pliegues con una proporción parecida de tramos de clase A, B y C a la del conjunto de datos completo, se ha decidido utilizar \texttt{StratifiedGroupKFold} de scikit-learn \parencite{sklearn_metrics}. Permite realizar la agrupación por calle, y además reparte las clases de manera proporcional (\gls{estratificacion}), en base a la \texttt{clase\_total}. Se estratifica siempre con esta clase, también para los modelos de cada perfil de diversidad, para que todos los modelos usen los mismos pliegues y la comparación entre ellos sea justa. Se ha establecido una \gls{semilla} (\textit{seed}) fija con valor 42, para poder reproducir la división.
 
 La estratificación es aproximada, porque las calles no se pueden partir: con la agrupación por calle, algunos pliegues de test tienen solo 2 tramos de clase A (en ambas ciudades). Por ello, se informará de la variabilidad de las métricas entre pliegues, y no solo de su media.
 
@@ -156,20 +118,13 @@ Se contemplan tres estrategias de división: \textbf{dentro de cada ciudad}, \te
 
 Se utilizan tres métricas, todas de scikit-learn \parencite{sklearn_metrics}.
 
-La \textbf{\glslink{f1-macro}{F1 macro}} (\textit{macro F1}; \texttt{f1\_\allowbreak score} con \texttt{average=\allowbreak "macro"}) es la media de la F1 de cada una de las 3 clases (C, B y A), dando el mismo peso a cada clase.
+La \textbf{\glslink{f1-macro}{F1 macro}} (\textit{macro F1}) es la media de la F1 de cada una de las 3 clases (C, B y A), dando el mismo peso a cada clase.
 
-La \textbf{\glslink{exactitud-balanceada}{exactitud balanceada}} (\textit{balanced accuracy}; \texttt{balanced\_\allowbreak accuracy\_\allowbreak score}) es la media de la proporción de tramos que se acierta en cada clase, de manera que cada clase cuenta igual.
+La \textbf{\glslink{exactitud-balanceada}{exactitud balanceada}} (\textit{balanced accuracy}) es la media de la proporción de tramos que se acierta en cada clase, de manera que cada clase cuenta igual.
 
-La \textbf{\glslink{kappa-ponderada}{kappa ponderada cuadrática}} (\textit{quadratic weighted kappa}; \texttt{cohen\_\allowbreak kappa\_\allowbreak score} con \texttt{weights=\allowbreak "quadratic"}) compara la clase real con la predicha, descontando los aciertos que se esperarían por azar \parencite{cohen1968}. Los errores que predicen una clase más lejana en cuanto al orden penalizan más, es decir, confundir A con C penaliza más que confundir A con B.
+La \textbf{\glslink{kappa-ponderada}{kappa ponderada cuadrática}} (\textit{quadratic weighted kappa}) compara la clase real con la predicha, descontando los aciertos que se esperarían por azar \parencite{cohen1968}.
 
 No se utiliza la exactitud (\textit{accuracy}) porque favorece a la clase mayoritaria: en Albacete, predecir siempre B daría un 78,2\,\%. La justificación de las métricas está en la subsección~\ref{subsec:ml-ordinal}.
-
-\sintesisdecision{
-  \item \sintesisclave{Agrupación} por calle (\texttt{nombre\_calle\_base}), no por barrio.
-  \item \sintesisclave{Validación} cruzada con \texttt{StratifiedGroupKFold}, 5 pliegues, estratificada con \texttt{clase\_total}, \textit{seed} 42.
-  \item \sintesisclave{Estrategias} dentro de cada ciudad, entre ciudades y mezclada.
-  \item \sintesisclave{Métricas} F1 macro, exactitud balanceada y kappa ponderada cuadrática.
-}
 
 \section{Modelos y experimentos}
 \label{sec:dis-modelos-experimentos}
@@ -188,47 +143,37 @@ Se utilizan tres modelos basados en árboles, con la interfaz de scikit-learn: \
 
 Las clases se tratan como independientes, aunque se codifican en orden ($\mathrm{C} = 0$, $\mathrm{B} = 1$ y $\mathrm{A} = 2$), y se entrena un modelo por combinación de conjunto, perfil y partición.
 
-En cuanto a la configuración base, los tres modelos se han creado con 300 árboles (\mbox{\texttt{n\_estimators=300}}), con todos los procesadores disponibles en paralelo durante el entrenamiento (\texttt{n\_jobs=\allowbreak -1}), así como con el mismo \textit{seed} que en la división de datos. El resto de \glspl{hiperparametro} se dejan por defecto, y su ajuste se describe en la sección~\ref{sec:dis-hiperparametrizacion}.
+En cuanto a la configuración base, los tres modelos se han creado con 300 árboles (\mbox{\texttt{n\_estimators=300}}), y con el mismo \textit{seed} que en la división de datos. El resto de \glspl{hiperparametro} se dejan por defecto, y su ajuste se describe en la sección~\ref{sec:dis-hiperparametrizacion}.
 
-Como se había indicado en la subsección~\ref{subsec:ml-ordinal}, se realiza una \textbf{ponderación de clases} para tratar el desbalanceo de las clases minoritarias. Concretamente, en \textit{random forest} y LightGBM se usa el parámetro \texttt{class\_\allowbreak weight=\allowbreak "balanced"}, así como en la regresión logística.
-
-Sin embargo, en XGBoost no existe ese parámetro, por lo que se utiliza el método \mbox{\texttt{compute\_sample\_weight}} de scikit-learn pasando como argumento \texttt{sample\_weight} los pesos inversamente proporcionales a la frecuencia de cada clase, en los tramos de entrenamiento.
+Como se había indicado en la subsección~\ref{subsec:ml-ordinal}, se realiza una \textbf{ponderación de clases} para tratar el desbalanceo de las clases minoritarias. Concretamente, en \textit{random forest} y LightGBM se usa el parámetro \texttt{class\_\allowbreak weight=\allowbreak "balanced"}, así como en la regresión logística. En XGBoost, que no tiene ese parámetro, se pasan pesos equivalentes con \texttt{sample\_weight}.
 
 \subsection{Matriz de experimentos}
 \label{subsec:dis-matriz-experimentos}
 
 Se ha definido un \textbf{experimento} como la combinación del conjunto de variables, partición de los datos, perfil y modelo. Se realiza uno por cada combinación.
 
-Los modelos son los base descritos antes, con los valores por defecto. En la sección~\ref{sec:dis-hiperparametrizacion} se ajustan los hiperparámetros y se repite la matriz.
+Los modelos son los base, con los valores por defecto. En la sección~\ref{sec:dis-hiperparametrizacion} se ajustan los hiperparámetros y se repite la matriz. En cada experimento se entrena el modelo en los tramos de la partición de entrenamiento, se predice en los de test y se calculan las tres métricas seleccionadas (subsección~\ref{subsec:dis-metricas}).
 
-En cada experimento se entrena el modelo en los tramos de la partición de entrenamiento, se predice en los de test y se calculan las tres métricas seleccionadas (subsección~\ref{subsec:dis-metricas}).
+Con todos los experimentos se genera la \textbf{matriz de experimentos}, descrita en la tabla~B.16 del anexo~B.
 
-Una vez se terminan todos los experimentos con todas las combinaciones posibles, se genera la \textbf{matriz de experimentos}, descrita en la tabla~B.16 del anexo~B.
-
-Se calcula, para cada estrategia de división, la media y la desviación típica de las métricas entre pliegues en las estrategias dentro de cada ciudad y mezclada, pero no en la transferencia entre ciudades, que no tiene pliegues (subsección~\ref{subsec:dis-division}).
-
-Con el umbral del 50\,\%, el conjunto combinado tiene las mismas dimensiones que el de calle (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que los resultados son idénticos, aunque se han comprobado.
+Se calcula la media y la desviación típica de las métricas entre pliegues, salvo entre ciudades, que no tiene pliegues (subsección~\ref{subsec:dis-division}).
 
 Para poder realizar el contraste de hipótesis, cada hipótesis se evalúa por separado con cada uno de los cuatro modelos (regresión logística, \textit{random forest}, XGBoost y LightGBM), usando su F1 macro. El modelo \textit{dummy} es solo línea base.
 
 Siguiendo los criterios de refutación de la subsección~\ref{subsec:ml-conclusiones} (hipótesis en la tabla~\ref{tab:hipotesis}, y comparaciones en la tabla~B.17 del anexo~B), se refutan las hipótesis cuando el valor de F1 macro es inferior al \textbf{80\,\%} del modelo de comparación, es decir, cuando el conjunto es claramente inferior.
 
-La comparación se hace con el mismo modelo, la misma estrategia y el mismo perfil. El modelo de comparación en H1, H2 y H5 es el del conjunto completo, en H3 el mejor de los conjuntos cartográfico y aéreo, y de calle, y en H4 la validación dentro de la ciudad de destino.
+La comparación es con el mismo modelo, estrategia y perfil. El modelo de comparación en H1, H2 y H5 es el del conjunto completo, en H3 el mejor de los conjuntos cartográfico y aéreo, y de calle, y en H4 la validación dentro de la ciudad de destino.
 
-Una conclusión se considera \textbf{robusta} si coincide en los cuatro modelos. Si cambia según el modelo, se indica que depende del modelo.
+Una conclusión es \textbf{robusta} si coincide en los cuatro modelos, y si no, se indica que depende del modelo.
 
 Las conclusiones se basan en la matriz con los hiperparámetros ajustados (sección~\ref{sec:dis-hiperparametrizacion}). La de los valores por defecto sirve de comprobación, y si una conclusión cambia, se indica.
 
 No se elige ningún modelo según el resultado en el test. Se ha comprobado que la validación interna no señala un único modelo (anexo~B, apartado B.5.5; \textit{notebook} 0.13).
 
-Las hipótesis H6 y H7 no se contrastan con la matriz y no aparecen en la tabla~B.17 del anexo~B.
-
-La regla de H6 se fija antes de calcular la importancia. Se comparan por pares los perfiles funcional, sensorial y cognitiva (3 pares), contando las dimensiones que tienen en común entre las 3 más importantes de cada uno. H6 se refuta si en los 3 pares comparten 2 o más dimensiones, no se refuta si comparten 1 o menos y depende en el resto (subsección~\ref{subsec:res-h6-contraste}).
+H6 y H7 no se contrastan con la matriz (el criterio de H7 está en la sección~\ref{sec:dis-h7}). La regla de H6 se fija antes de calcular la importancia. Se comparan los 3 pares de perfiles (funcional, sensorial y cognitiva), contando las dimensiones comunes entre las 3 más importantes de cada uno. H6 se refuta si en los 3 pares comparten 2 o más, no se refuta si comparten 1 o menos y depende en el resto (subsección~\ref{subsec:res-h6-contraste}).
 
 \sintesisdecision{
-  \item \sintesisclave{Modelos de referencia} \textit{dummy} (clase más frecuente) y regresión logística balanceada.
-  \item \sintesisclave{Modelos de árboles} \textit{random forest}, XGBoost y LightGBM, con 300 árboles y con las clases balanceadas. Son modelos base, con los valores por defecto.
-  \item \sintesisclave{Matriz de experimentos} 17 particiones, 4 conjuntos de variables, 4 perfiles y 5 modelos (1360 experimentos), comparados con la F1 macro de cada uno de los cuatro modelos, y una conclusión es robusta si coincide en todos. No se elige ningún modelo según el test. Las conclusiones se basan en la matriz con los hiperparámetros ajustados (sección~\ref{sec:dis-hiperparametrizacion}), y la de valores por defecto, de comprobación.
+  \item \sintesisclave{Matriz de experimentos} 17 particiones, 4 conjuntos de variables, 4 perfiles y 5 modelos (1360 experimentos), comparados con la F1 macro de cada uno de los cuatro modelos, y una conclusión es robusta si coincide en todos. No se elige ningún modelo según el test.
 }
 
 \subsection{Sensibilidad al umbral de viabilidad}
@@ -238,14 +183,12 @@ Como el umbral del 50\,\% es subjetivo (subsección~\ref{subsec:dis-conjuntos-va
 
 Varios umbrales dan las mismas dimensiones en algún conjunto (por ejemplo, el cartográfico y aéreo es igual con el 50 y el 60\,\%), por lo que cada conjunto distinto se calcula una vez. En total hay 8 distintos, además del completo.
 
-Cada conjunto distinto utiliza su propio ajuste de hiperparámetros (sección~\ref{sec:dis-hiperparametrizacion}). Los resultados se presentan en el capítulo de resultados.
+Cada conjunto distinto utiliza su propio ajuste de hiperparámetros (sección~\ref{sec:dis-hiperparametrizacion}).
 
 \section{Hiperparametrización}
 \label{sec:dis-hiperparametrizacion}
 
-Un \textbf{hiperparámetro} es un valor que se decide \emph{antes} de entrenar y que el modelo no aprende de los datos, como por ejemplo la profundidad máxima de los árboles. \textbf{Ajustar} es elegir esos valores probando varias combinaciones y quedarse con la que mejor funciona con datos distintos de los de entrenamiento. Si se puntuara cada combinación con los mismos datos con los que se entrenó, ganaría la que más memoriza (\gls{sobreajuste}) y no la que mejor generaliza.
-
-Por ello el orden es este, y el test de una partición \textbf{nunca se utiliza} para elegir hiperparámetros:
+Un \textbf{hiperparámetro} es un valor que se decide \emph{antes} de entrenar y que el modelo no aprende de los datos, como la profundidad máxima de los árboles. \textbf{Ajustar} es elegir esos valores probando varias combinaciones con datos distintos de los de entrenamiento, porque si no ganaría la que más memoriza (\gls{sobreajuste}). El orden es este, y el test de una partición \textbf{nunca se utiliza} para elegir hiperparámetros:
 
 \begin{enumerate}
   \item \textbf{Ajustar:} se prueban las combinaciones solo con el entrenamiento de la partición, dividido en pliegues internos (subsección~\ref{subsec:dis-validacion-interna}).
@@ -253,9 +196,7 @@ Por ello el orden es este, y el test de una partición \textbf{nunca se utiliza}
   \item \textbf{Evaluar:} se puntúa ese modelo una sola vez con el test.
 \end{enumerate}
 
-El ajuste es independiente en cada una de las 17 particiones (tabla~B.16 del anexo~B) y conjunto.
-
-Se ajustan los cuatro modelos del estado del arte (subsección~\ref{subsec:ml-conclusiones}): regresión logística, \textit{random forest}, XGBoost y LightGBM.
+El ajuste es independiente en cada una de las 17 particiones (tabla~B.16 del anexo~B) y conjunto. Se ajustan los cuatro modelos del estado del arte (subsección~\ref{subsec:ml-conclusiones}): regresión logística, \textit{random forest}, XGBoost y LightGBM.
 
 \subsection{Espacios de búsqueda}
 \label{subsec:dis-espacios-busqueda}
@@ -267,24 +208,20 @@ El tamaño mínimo de las hojas tiene un tope bajo (10 en el \textit{random fore
 \subsection{Validación interna y desempate}
 \label{subsec:dis-validacion-interna}
 
-Se ha utilizado \textbf{\gls{validacion-cruzada-anidada}} \parencite{kudasova_nested_cv} para puntuar cada candidata, es decir, una \textbf{validación interna} dentro de cada partición de entrenamiento, en la que los tramos se dividen internamente en 3 pliegues utilizando \texttt{StratifiedGroupKFold}, igual que en la división de los datos (subsección~\ref{subsec:dis-division}). Se utilizan las mismas condiciones: una calle siempre queda en el mismo pliegue y el reparto de clases es similar.
-
-Cada candidata se entrena con 2 de los pliegues y se puntúa con el tercero, que no se ha utilizado en ese entrenamiento, usando la F1 macro. Esto se repite hasta que cada pliegue ha sido el de validación una vez (3 entrenamientos en total), y la nota de la candidata es la media de las F1 macro. Todas las candidatas de un modelo se prueban sobre los mismos pliegues.
+Se ha utilizado \textbf{\gls{validacion-cruzada-anidada}} \parencite{kudasova_nested_cv} para puntuar cada candidata, es decir, una \textbf{validación interna} dentro de cada partición de entrenamiento, con 3 pliegues de \texttt{StratifiedGroupKFold} (una calle siempre queda en el mismo pliegue y el reparto de clases es similar, como en la subsección~\ref{subsec:dis-division}). Cada candidata se entrena con 2 pliegues y se puntúa con el tercero usando la F1 macro, y su nota es la media de los 3 entrenamientos. Todas las candidatas de un modelo se prueban sobre los mismos pliegues.
 
 Se elige la candidata de mayor nota. Sin embargo, si otras candidatas están a menos de 0,005 de la mejor, se consideran \textbf{empatadas} y gana la más simple, porque una diferencia tan pequeña puede deberse al ruido. El \textbf{desempate} es diferente en cada modelo (anexo~B, apartado B.5.2) y se ha utilizado en 237 de los 612 ajustes, es decir, en esos casos la candidata elegida no es la de mayor nota. El ajuste se hace para cada partición y cada conjunto de variables, con el perfil global como referencia, y los valores elegidos se reutilizan en los 4 perfiles. Como calle y combinado comparten ajuste y se ajustan también los 6 conjuntos de la sensibilidad, hay 612 ajustes (17 particiones $\times$ 9 conjuntos $\times$ 4 modelos).
 
-Hay que tener en cuenta que la nota de la validación interna es la mejor de entre muchas candidatas, por lo que es algo optimista. Por esa razón solo sirve para comparar candidatas de un mismo modelo y partición, y no para comparar unos modelos con otros, que se hace con el conjunto de test en la matriz de experimentos.
+Como la nota de la validación interna es la mejor de entre muchas candidatas, es algo optimista y solo sirve para comparar candidatas de un mismo modelo y partición, no modelos entre sí.
 
 \subsection{Resultados del ajuste}
 \label{subsec:dis-resultados-ajuste}
 
-En total se han evaluado \textbf{16218 candidatas}, 2448 de la regresión logística y 4590 de cada modelo de árboles (con el umbral del 50\,\% son 5406, 816 y 1530). Como cada partición y cada conjunto se ajustan de forma independiente, los valores elegidos \textbf{varían} entre ajustes.
+En total se han evaluado \textbf{16218 candidatas}. Como cada partición y cada conjunto se ajustan de forma independiente, los valores elegidos \textbf{varían} entre ajustes.
 
-Por ejemplo, la regresión logística elige \texttt{l1} con \texttt{saga} en 83 de los 153 ajustes y \texttt{l2} con \texttt{lbfgs} en los otros 70, con un \texttt{C} que va de 0,01 a 10\,000. Aun así, algunos valores se repiten bastante: con el conjunto completo, en las particiones de Albacete el \textit{random forest} elige siempre árboles de profundidad 6 o 7, mientras que en Algeciras y en las mezcladas suele elegir 15.
+Por ejemplo, la regresión logística elige \texttt{l1} con \texttt{saga} en 83 de los 153 ajustes y \texttt{l2} con \texttt{lbfgs} en los otros 70, con un \texttt{C} que va de 0,01 a 10\,000.
 
 Para comprobar si el ajuste modifica los resultados, se ha repetido la matriz de experimentos con los hiperparámetros obtenidos y se ha comparado con la de los valores por defecto (tabla~\ref{tab:defecto-ajustado}, y con los valores completos en la tabla~B.13 del anexo~B). Se compara la \textbf{F1 macro en test}, y cada valor de la tabla es la diferencia de la media de todos los conjuntos de variables, perfiles y pliegues de esa estrategia y modelo.
-
-Como el ajuste solo usa los datos de entrenamiento, el test sigue sin usarse para elegir nada.
 
 \begin{table}[htbp]
   \centering
@@ -308,41 +245,12 @@ La \textbf{regresión logística} es la que más mejora, sobre todo dentro de ca
 
 En cambio, en los \textbf{modelos de árboles} no se aprecian mejoras y, en algunos casos, empeoran un poco; la mayor caída es la de XGBoost entre ciudades (de 0,446 a 0,429). Una posible explicación es que los valores por defecto de los árboles ya funcionaban bien con estos datos, pero no es la única, y la subsección~\ref{subsec:dis-robustez-ajuste} la contrasta.
 
-También se ha comparado la diferencia por conjunto de variables y con las otras dos métricas (anexo~B, apartado B.5.3). La mejora de la regresión logística depende del conjunto, ya que es grande en el completo (+0,115) y muy pequeña en el cartográfico y aéreo (+0,019), y se reduce en la exactitud balanceada. En los de árboles no hay mejoras apreciables en ninguna métrica.
+También se ha comparado la diferencia por conjunto de variables y con las otras dos métricas (anexo~B, apartado B.5.3). En los de árboles no hay mejoras apreciables en ninguna métrica.
 
 \subsection{Robustez del ajuste en los modelos de árboles}
 \label{subsec:dis-robustez-ajuste}
 
-En los árboles el ajuste no mejora los valores por defecto, y hay dos explicaciones:
-\begin{itemize}
-  \item \textbf{La búsqueda se queda corta:} solo 30 candidatas al azar, quizá ninguna buena.
-  \item \textbf{La validación interna es ruidosa:} la clase A tiene muy pocos tramos (24 en Albacete y 28 en Algeciras), así que cada pliegue interno tiene muy pocos y la F1 macro varía mucho de un pliegue a otro. La candidata ganadora puede ser la que mejor ha salido por casualidad.
-\end{itemize}
-
-Las dos explicaciones llevan a conclusiones distintas. Si la búsqueda se queda corta, probar más candidatas ayudaría, pero si la validación es ruidosa, no.
-
-Para comprobarlo se ha repetido el ajuste de hiperparámetros de los árboles de dos maneras, y se ha comparado con el ajuste principal (\textbf{A}):
-\begin{itemize}
-  \item \textbf{B:} cambia el \textit{seed} (pliegues internos y candidatas). Si el resultado cambia mucho, apunta a la validación ruidosa.
-  \item \textbf{C:} se prueban 100 candidatas en lugar de 30. Si el test no mejora, probar pocas no era el problema.
-\end{itemize}
-
-La regresión logística no se repite, porque su rejilla es siempre la misma.
-
-La tabla~B.15 del anexo~B muestra la F1 macro media en test de cada variante, que es la media de todas las estrategias, conjuntos de variables, perfiles y pliegues.
-
-El test solo se utiliza para comprobar si el ajuste ayuda, pero no para elegir hiperparámetros ni qué variante se usa. El ajuste principal (A) se mantiene fijado de antemano.
-
-Ninguna variante supera a los valores por defecto. Con 100 candidatas (C) el test no mejora, así que la búsqueda no parece quedarse corta con las 30 iniciales.
-
-Al cambiar solo el \textit{seed} (B), la diferencia absoluta media de F1 macro con A es de entre 0,008 y 0,010 en cada experimento, similar a la que hay entre el ajuste A y los valores por defecto (entre 0,007 y 0,016). Con 100 candidatas (C), la F1 macro interna sube y la del test baja. Esto es coherente con que la validación interna sea ruidosa, aunque no lo demuestra. El detalle y la repetición de la sensibilidad al umbral están en el anexo~B (apartado B.5.4).
-
-Se ha decidido \textbf{no utilizar \gls{optuna}}, un optimizador de hiperparámetros. Haría una búsqueda guiada \parencite{radecic_2026} hacia las candidatas con mejor F1 macro interna, pero si esta es ruidosa, como se sospecha, podría no ser útil. No se ha probado que no ayude, pero con los datos obtenidos, no hay motivo para esperar una mejora significativa.
-
-\sintesisdecision{
-  \item \sintesisclave{Hiperparametrización} \gls{busqueda-rejilla} (\texttt{GridSearchCV}) para la regresión logística y \gls{busqueda-aleatoria} de 30 candidatas para los modelos de árboles, con validación cruzada interna de 3 pliegues agrupados por calle, para cada partición y conjunto de variables y solo con los datos de entrenamiento. En caso de empate (menos de 0,005 de F1 macro) se elige la más simple.
-  \item \sintesisclave{Efecto} el ajuste mejora la regresión logística, sobre todo con el conjunto completo, pero apenas modifica el resultado de los modelos de árboles.
-  \item \sintesisclave{Árboles} se mantienen ajustados con el procedimiento principal (A) y no se usa un optimizador adicional, como se justifica en la subsección~\ref{subsec:dis-robustez-ajuste}.}
+En los árboles el ajuste no mejora los valores por defecto. Para ver si la causa es que la búsqueda se queda corta (30 candidatas) o que la validación interna es ruidosa, se ha repetido el ajuste con otro \textit{seed} (B) y con 100 candidatas (C). Ninguna variante supera a los valores por defecto, así que la búsqueda no parece quedarse corta, y el resultado es coherente con que la validación interna sea ruidosa, aunque no lo demuestra. El ajuste principal (A) se mantiene, fijado de antemano, y no se utiliza \gls{optuna}, que guiaría la búsqueda con esa misma validación. El detalle está en el anexo~B (apartado B.5.4).
 
 \section{Sensibilidad a errores de extracción}
 \label{sec:dis-ruido}
@@ -351,13 +259,13 @@ En este apartado se mide cuánto afectaría un error al extraer las puntuaciones
 
 Para ello, se añade ruido únicamente al conjunto de test, en todas las dimensiones a la vez, tanto en el conjunto cartográfico y aéreo como en el de calle. En cambio, el modelo se entrena una vez por pliegue, sin incluir ruido alguno.
 
-El ruido que se añade es gaussiano y aditivo~\parencite{mathworld_awgn}, y su tamaño se calcula en desviaciones típicas de cada dimensión en el entrenamiento. Una vez añadido el ruido, los valores que quedan por debajo de 0 se limitan a 0 y los que superan 1 se limitan a 1, para que las puntuaciones sigan entre 0 y 1. Ambos pasos se hacen con NumPy~\parencite{numpy_clip, numpy_normal}.
+El ruido que se añade es gaussiano y aditivo~\parencite{mathworld_awgn}, y su tamaño se calcula en desviaciones típicas de cada dimensión en el entrenamiento. Los valores se limitan después a entre 0 y 1. Ambos pasos se hacen con NumPy~\parencite{numpy_clip, numpy_normal}.
 
-En concreto, se usan 3 niveles, de 0,1, 0,25 y 0,5 desviaciones típicas, y cada uno se repite 10 veces con \textit{seeds} fijas. Como no se ha encontrado ninguna referencia que establezca la magnitud del ruido, esta es una decisión del autor. En \textcite{knights2026} se aplican perturbaciones pequeñas, variable a variable, para calcular la sensibilidad y no para simular errores de medida.
+En concreto, se usan 3 niveles, de 0,1, 0,25 y 0,5 desviaciones típicas, y cada uno se repite 10 veces con \textit{seeds} fijas. Como no se ha encontrado ninguna referencia que establezca la magnitud del ruido, esta es una decisión del autor.
 
 Con cada nivel se calcula la pérdida relativa de la F1 macro frente al mismo conjunto sin ruido. Además, se aplica el mismo criterio del 80\,\% de las hipótesis H1, H2 y H5, que compara la F1 macro con ruido con la del conjunto completo sin ruido, para ver cuántos casos cambian.
 
-Este análisis se hace con el umbral de viabilidad del 50\,\%. Con ese umbral el conjunto combinado coincide con el de calle. Los resultados se presentan en la sección~\ref{sec:res-ruido}.
+Los resultados se presentan en la sección~\ref{sec:res-ruido}.
 
 \section{Sustitución de variables cartográficas (OS2 y H7)}
 \label{sec:dis-h7}
@@ -373,11 +281,11 @@ La pendiente se calcula a partir de la \gls{orden-tma-851-2021}~\parencite{mitma
 
 El artículo 5.2.f fija además la pendiente transversal máxima en el 2\,\%, pero no se puede realizar el cálculo con el MDT02 (subsección~\ref{subsec:cartografia-conclusiones}).
 
-El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel del mar. Con ella se calcula la pendiente de cada tramo, tomando un punto cada metro a lo largo de la calle. La calle se divide en trozos de 3 a 10~m, y en cada trozo la pendiente no puede pasar del límite que marca la normativa. Como una rampa no mide más de 9~m (artículo 14.2.b), para los trozos de hasta 9~m se usan los límites de las rampas, y para los de 10~m o más, el del itinerario. Así, los límites son del 10\,\% para 3~m, del 8\,\% de 4 a 9~m (artículo 14.2.c) y del 6\,\% para 10~m o más (artículo 5.2.g).
+El MDT02 da la \textbf{\gls{cota}}, que es la altura del terreno sobre el nivel del mar. Con ella se calcula la pendiente de cada tramo, tomando un punto cada metro a lo largo de la calle. La calle se divide en trozos de 3 a 10~m, y en cada trozo la pendiente no puede pasar del límite que marca la normativa.
 
-Un tramo no cumple si algún segmento pasa del límite que le toca, según el número de metros del segmento. La Orden no especifica de manera clara si la pendiente hay que mirarla por trozos o en la calle completa, por lo que en la variante «MDT02 total» (subsección~\ref{subsec:dis-h7-variantes}) se calcula también en la calle completa. Se han realizado los cálculos en el \textit{notebook} 0.19. La comparación con la pendiente original está en el 0.20, la sustitución de la pendiente en el 0.21 y la pendiente de la calle entera en el 0.22.
+Un tramo no cumple si algún segmento pasa de su límite. La Orden no especifica de manera clara si la pendiente hay que mirarla por trozos o en la calle completa, por lo que en la variante «MDT02 total» (subsección~\ref{subsec:dis-h7-variantes}) se calcula también en la calle completa. Los cálculos están en los \textit{notebooks} 0.19, 0.20, 0.21 y 0.22.
 
-Con ese resultado se obtiene el valor de la pendiente. Al tramo que cumple se le da 1,0 y al que no cumple se le da 0,1. Por tanto, la pendiente del MDT02 solo tiene 2 valores, mientras que la original tiene 3 (0,1, 0,5 y 1,0).
+Al tramo que cumple se le da 1,0 y al que no cumple se le da 0,1. Por tanto, la pendiente del MDT02 solo tiene 2 valores, mientras que la original tiene 3 (0,1, 0,5 y 1,0).
 
 \subsection{Variantes de pendiente}
 \label{subsec:dis-h7-variantes}
@@ -419,16 +327,13 @@ La anchura de una acera es la distancia entre su línea y la manzana. El anális
 Para medirla se pone un punto cada metro sobre el eje del tramo y, desde cada punto, se busca a cada lado y en perpendicular la primera línea de acera y la primera manzana, hasta una distancia máxima de 20~m. Si hay línea de acera a los dos lados, el ancho es la distancia de cada línea a su manzana, y si no la hay, como pasa en las calles peatonales y de plataforma única, se mide de una manzana a otra y se considera que todo el ancho es de paso (el proceso completo está en el anexo~B, apartado B.5.7).
 
 
-Para saber si un tramo cumple se compara su anchura con los 1,80~m que exige la Orden TMA/851/2021 (artículo 5.2). Pero lo que se calcula es el ancho de la acera, y lo que importa es el ancho libre de paso, ya que el mobiliario ocupa parte de ella. Por eso, a cada medida se le resta la anchura estimada del mobiliario (0,80~m, que es 1~m menos 20~cm por el posible error).
+Para saber si un tramo cumple se compara su anchura, una vez restada la anchura estimada del mobiliario (0,80~m, que es 1~m menos 20~cm por el posible error), con los 1,80~m que exige la Orden TMA/851/2021 (artículo 5.2). Un tramo cumple si el 90\,\% o más de sus puntos llega a 1,80~m. El margen del 10\,\% y la anchura del mobiliario son \textbf{criterios propios}, ya que la Orden no los recoge.
 
-Una vez restado el mobiliario, un tramo cumple si el 90\,\% o más de sus puntos llega a 1,80~m. El margen del 10\,\% y la anchura del mobiliario son \textbf{criterios propios}, ya que la Orden no los recoge. Para cada tramo se guarda el número de medidas, la mediana, el mínimo y la proporción de puntos que cumplen.
-
-Para contrastar H7, esa proporción sustituye a las 4 puntuaciones de anchura del inventario, y es la misma en los 4 perfiles. Se sigue el esquema de la pendiente y el criterio del 80\,\%. El contraste está en el \textit{notebook} 0.26.
+Para contrastar H7, la proporción de puntos que cumplen sustituye a las 4 puntuaciones de anchura del inventario, y es la misma en los 4 perfiles. Se sigue el esquema de la pendiente y el criterio del 80\,\%. El contraste está en el \textit{notebook} 0.26.
 
 \sintesisdecision{
   \item \sintesisclave{Alcance} la pendiente, calculada con el MDT02 en Albacete (904 de 916 tramos) y la anchura con el Catastro.
-  \item \sintesisclave{Normativa} Orden TMA/851/2021, con trozos de 3 a 10 metros y límites del 10\,\% (3 m), 8\,\% (de 4 a 9 m) y 6\,\% (10 m o más). Cumple si ningún trozo pasa su límite (1,0) y si no, 0,1.
-  \item \sintesisclave{Variantes} original, MDT02 (cumple o no la normativa por segmentos), sin pendiente y MDT02 total (desnivel de la calle entera entre su longitud), con los 4 modelos, los 4 perfiles y los 5 pliegues.
+  \item \sintesisclave{Variantes} las de la subsección~\ref{subsec:dis-h7-variantes}, con los 4 modelos, los 4 perfiles y los 5 pliegues.
   \item \sintesisclave{Refutación} la F1 macro con el MDT02 es inferior al 80\,\% de la original, en 16 casos (4 modelos por 4 perfiles), con el conjunto completo y con el cartográfico y aéreo. Tras ver los resultados se añadió que el MDT02 no mejore la F1 macro del conjunto cartográfico y aéreo al añadirlo, como hace la original (subsección~\ref{subsec:res-contraste-h7}).}
 
 \section{Implementación y reproducibilidad}
@@ -436,9 +341,6 @@ Para contrastar H7, esa proporción sustituye a las 4 puntuaciones de anchura de
 
 Se ha utilizado la plantilla Cookiecutter Data Science, versión 2 \parencite{drivendata_2024}, para estructurar el proyecto de una manera estándar, separando los datos, el código, los \textit{notebooks} y los informes. El entorno se gestiona con uv (\texttt{pyproject.toml}), el estilo con ruff, las pruebas con pytest y la documentación con mkdocs.
 
-La estructura completa del repositorio está en la figura~A.1 del anexo~A, y las carpetas de datos y los \textit{notebooks} de limpieza en la subsección~\ref{subsec:arq-limpieza-transformacion}. No debe confundirse la carpeta \texttt{data/} de la raíz, que contiene los ficheros de datos (sin versionar), con \texttt{urban\_accessibility\_ml/data/}, que contiene el código del flujo de datos.
+La estructura completa del repositorio está en la figura~A.1 del anexo~A, y las carpetas de datos y los \textit{notebooks} de limpieza en la subsección~\ref{subsec:arq-limpieza-transformacion}.
 
-Para que los resultados se puedan reproducir, se usa una \textit{seed} fija (42) tanto en la división de los datos como en los modelos, y el código de datos, preprocesado y modelado tiene pruebas unitarias. Las órdenes principales se lanzan con \texttt{make}: \texttt{make data} construye el conjunto unificado, \texttt{make experiments} ejecuta la matriz de experimentos y \texttt{make test} las pruebas (la lista completa está en el anexo~A). Los datos originales están en Zenodo (\texttt{scripts/\allowbreak download\_\allowbreak raw.py}) y los \textit{notebooks} se publican con GitHub Pages.
-
-\sintesisdecision{
-  \item \sintesisclave{Implementación} estructura Cookiecutter Data Science, entorno con uv, pruebas con pytest y \textit{seed} fija (42).}
+Para que los resultados se puedan reproducir, se usa una \textit{seed} fija (42) tanto en la división de los datos como en los modelos, y el código de datos, preprocesado y modelado tiene pruebas unitarias. Las órdenes principales se lanzan con \texttt{make} (la lista está en el anexo~A). Los datos originales están en Zenodo (\texttt{scripts/\allowbreak download\_\allowbreak raw.py}) y los \textit{notebooks} se publican con GitHub Pages.
