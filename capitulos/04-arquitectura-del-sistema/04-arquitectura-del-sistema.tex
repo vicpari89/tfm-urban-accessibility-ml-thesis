@@ -6,27 +6,28 @@ Este capítulo describe las fuentes de datos, los componentes del sistema y su r
 \section{Visión general}
 \label{sec:arq-vision}
 
-El sistema parte de los datos originales de Albacete y Algeciras y de las geometrías de sus calles. Tras un análisis exploratorio, una limpieza y una homogeneización se llega al conjunto unificado de los datos (figura~\ref{fig:arquitectura-ingesta}).
+El sistema parte de los datos originales de Albacete y Algeciras y de las geometrías de sus calles, y llega hasta el contraste de hipótesis. La figura~\ref{fig:arquitectura-ingesta} muestra la ingesta y unificación de los datos, y la figura~\ref{fig:arquitectura-modelado} el modelado y la evaluación.
 
-\begin{figure}[htbp]
+\begin{figure}[!t]
   \centering
-  \resizebox{\linewidth}{!}{\input{capitulos/04-arquitectura-del-sistema/figuras/DiagramaArquitectura-ingesta.tex}}
-  \caption{Arquitectura del sistema (1/2): ingesta y unificación de los datos.}
-  \label{fig:arquitectura-ingesta}
+  \begin{subfigure}[t]{0.9\linewidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{capitulos/04-arquitectura-del-sistema/figuras/DiagramaArquitectura-ingesta.tex}}
+    \caption{Ingesta y unificación de los datos.}
+    \label{fig:arquitectura-ingesta}
+  \end{subfigure}
+
+  \medskip
+  \begin{subfigure}[t]{0.9\linewidth}
+    \centering
+    \resizebox{\linewidth}{!}{\input{capitulos/04-arquitectura-del-sistema/figuras/DiagramaArquitectura-modelado.tex}}
+    \caption{Modelado, evaluación y objetivos secundarios.}
+    \label{fig:arquitectura-modelado}
+  \end{subfigure}
+  \caption{Arquitectura del sistema. Las líneas discontinuas corresponden a los objetivos secundarios.}
+  \label{fig:arquitectura}
   \fuente{Elaboración propia.}
 \end{figure}
-
-Con el conjunto unificado se pasa al modelado y la evaluación: se crean los conjuntos de variables según su origen (aéreo o cartográfico, a pie de calle o \textit{in situ}), se dividen los datos en entrenamiento y test, y se entrenan, evalúan e interpretan los modelos (figura~\ref{fig:arquitectura-modelado}).
-
-\begin{figure}[htbp]
-  \centering
-  \resizebox{\linewidth}{!}{\input{capitulos/04-arquitectura-del-sistema/figuras/DiagramaArquitectura-modelado.tex}}
-  \caption{Arquitectura del sistema (2/2): modelado, evaluación y objetivos secundarios. Las líneas discontinuas corresponden a los objetivos secundarios.}
-  \label{fig:arquitectura-modelado}
-  \fuente{Elaboración propia.}
-\end{figure}
-
-Como objetivo adicional, las fuentes cartográficas públicas aportan variables al conjunto unificado. Los números de los diagramas son los de los componentes que se detallan a continuación.
 
 \section{Ingesta y unificación de datos}
 \label{sec:arq-ingesta-unificacion-datos}
@@ -39,41 +40,7 @@ Como objetivo adicional, las fuentes cartográficas públicas aportan variables 
 \subsection{Fuentes}
 \label{subsec:arq-fuentes-datos}
 
-Las fuentes del sistema se resumen en la tabla~\ref{tab:arq-fuentes}. Los datos de Albacete y Algeciras los facilitó el tutor y están en Zenodo, y las geometrías se han descargado de los visores de accesibilidad de cada municipio (solo las calles, no los edificios).
-
-\begingroup
-\small
-\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-2.6cm-1.9cm-5.2cm-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{5.2cm}}
-  \caption{Fuentes de datos del sistema.}\label{tab:arq-fuentes}\\
-  \toprule
-  \cabeceratabla Fuente & Formato & Contenido & Acceso \\
-  \midrule
-  \endfirsthead
-  \toprule
-  \cabeceratabla Fuente & Formato & Contenido & Acceso \\
-  \midrule
-  \endhead
-  \bottomrule
-  \endfoot
-  \bottomrule
-  \endlastfoot
-  \filagrupo{4}{Objetivo principal}
-  Datos de Albacete & \glslink{SQL}{SQL} & 916 tramos con puntuaciones, clase y propuesta de actuación. & Tutor \\
-  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-  Datos de Algeciras & Excel & 506 calles con puntuaciones, clase y propuesta de actuación. & Tutor \\
-  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-  Geometrías de Albacete & \gls{GeoJSON} & Trazado de las calles. & Visor~\parencite{visor_albacete_accesibilidad} \\
-  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-  Geometrías de Algeciras & \gls{KML} & Trazado de las calles. & Visor~\parencite{visor_algeciras_accesibilidad} y \gls{OSM}~\parencite{openstreetmap} \\
-  \filagrupo{4}{Objetivo secundario (OS2): cartografía pública}
-  \gls{PNOA}-\gls{LiDAR} & Nube de puntos & Elevación del terreno. & Descargas del \gls{CNIG}~\parencite{lidar_segunda_cobertura_cnig} \\
-  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-  MDT02 & Ráster & Modelo digital del terreno (malla de 2 m). & Descargas del \gls{CNIG}~\parencite{mdt02_segunda_cobertura_cnig} \\
-  \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
-  Catastro & Vectorial & Fachadas y línea de acera. & Cartografía vectorial del Catastro \parencite{catastro_descarga_datos} \\
-\end{longtable}
-\endgroup
-\fuentelong{Elaboración propia.}
+Los datos de Albacete (916 tramos, en formato \glslink{SQL}{SQL}) y de Algeciras (506 calles, en Excel) los facilitó el tutor y están en Zenodo, con las puntuaciones, la clase y la propuesta de actuación de cada uno. Las geometrías se han descargado de los visores de accesibilidad de cada municipio (solo las calles, no los edificios), en formato \gls{GeoJSON} en Albacete~\parencite{visor_albacete_accesibilidad} y \gls{KML} en Algeciras~\parencite{visor_algeciras_accesibilidad}, que se completa con \gls{OSM}~\parencite{openstreetmap}. Para el objetivo secundario (OS2) se usan además el \gls{PNOA}-\gls{LiDAR} y el MDT02, con malla de 2 m, de las descargas del \gls{CNIG}~\parencite{lidar_segunda_cobertura_cnig, mdt02_segunda_cobertura_cnig}, y la cartografía vectorial del Catastro, con las fachadas y la línea de acera~\parencite{catastro_descarga_datos}.
 
 \subsection{Limpieza y transformación de datos}
 \label{subsec:arq-limpieza-transformacion}
@@ -131,14 +98,8 @@ Los componentes del modelado se detallan a continuación, y su ubicación en el 
 \section{Componentes secundarios}
 \label{sec:arq-secundarios}
 
-Los componentes secundarios son objetivos de valor añadido, por lo que solo se abordarán si el calendario lo permite (subsección~\ref{subsec:objetivos-secundarios}).  La columna con la que se relacionan con las geometrías es \texttt{id\_tramo}.
+Los componentes secundarios corresponden a los objetivos secundarios de valor añadido (subsección~\ref{subsec:objetivos-secundarios}). La columna con la que se relacionan con las geometrías es \texttt{id\_tramo}.
 
-\begin{fichasecundaria}{OS1}{Visor de predicciones}{}
-  Muestra en un mapa interactivo las predicciones de accesibilidad de los modelos entrenados.
-  \componenteflujo{Predicciones y geometrías del callejero.}{Visor \gls{GIS} con las predicciones sobre el mapa.}
-\end{fichasecundaria}
+El \textbf{visor de predicciones (OS1)} mostraría las predicciones de los modelos entrenados sobre un mapa interactivo, con las geometrías de las calles. No se ha desarrollado.
 
-\begin{fichasecundaria}{OS2}{Variables cartográficas}{}
-  Calcula las variables que se pueden obtener de la cartografía pública, y comprueba si confirman la estimación de viabilidad de la tabla~C.6 del anexo~C, solo en los tramos con geometría disponible.
-  \componenteflujo{Geometrías de los tramos, MDT02, cartografía vectorial del Catastro y callejero.}{Conjunto unificado con las variables cartográficas: pendiente, anchura de la vía e intersecciones.}
-\end{fichasecundaria}
+Las \textbf{variables cartográficas (OS2)} se han calculado con los datos de la subsección~\ref{subsec:arq-fuentes-datos}, solo en Albacete, que tiene más tramos con geometría (904 de 916): la pendiente con el MDT02 y la anchura con la cartografía vectorial del Catastro. Sirven para comprobar la estimación de viabilidad de la tabla~C.6 del anexo~C (sección~\ref{sec:dis-h7}).
