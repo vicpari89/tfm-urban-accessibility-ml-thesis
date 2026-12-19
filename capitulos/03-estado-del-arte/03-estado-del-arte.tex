@@ -6,7 +6,7 @@
 % ---------------------------------------------------------------------
 \section{Metodología de la revisión}
 \label{sec:metodo-revision}
-Para contrastar las hipótesis y abordar los objetivos, se revisa en la literatura científica:
+Para contrastar las hipótesis y abordar los objetivos, esta revisión de la literatura responde a cinco preguntas:
 \begin{itemize}
   \item \textbf{¿Cómo se mide la accesibilidad de una calle?} Indicadores usados y su obtención a partir de imágenes (OP1, OP2, OP3, H1, H2).
   \item \textbf{¿Qué modelos usar y cómo saber qué variables importan?} Modelos, métricas y medidas de importancia con datos tabulares (OP2, OP3, OP4, OP6, H1--H3, H5).
@@ -15,13 +15,13 @@ Para contrastar las hipótesis y abordar los objetivos, se revisa en la literatu
   \item \textbf{¿Qué se puede obtener de la cartografía pública?} Trabajos que han obtenido la pendiente y la anchura de las aceras con cartografía pública (OS2, H1, H7).
 \end{itemize}
 
-Las siguientes secciones responden a estas preguntas. Para cada pregunta se ha definido una o varias cadenas de búsqueda, que se muestran en la tabla~C.7 del anexo~C y se han consultado en tres fuentes complementarias.
+Las siguientes secciones responden a estas preguntas. Para cada pregunta se ha definido una o varias cadenas de búsqueda, que se muestran en la tabla~B.7 del anexo~B y se han consultado en tres fuentes complementarias.
 
 \noindent\textbf{Fuentes de información y estrategia de búsqueda.} Se usan Google Scholar, de cobertura muy amplia, Web of Science, con acceso mediante la cuenta de la universidad y artículos con revisión por pares, y la biblioteca de la UOC, para localizar trabajos y memorias similares. Se busca en inglés, por ser el idioma más común en la literatura científica, y en español, sobre todo en la biblioteca de la UOC.
 
 \noindent\textbf{Criterios de selección.} Tras leer títulos y resúmenes, se han seleccionado los trabajos relacionados con alguna de las 5 preguntas de investigación (aunque se hayan localizado por otra cadena), que son artículos científicos, trabajos universitarios o preprints relevantes y describen el método seguido y sus conclusiones. Los seleccionados (entre 2 y 6 por pregunta) se han leído con ayuda de NotebookLM, con una ficha resumen de la aportación a cada pregunta.
 
-Cada sección termina con una ficha que resume lo que aporta la literatura y la decisión que se toma para este trabajo. En su cabecera se indican los objetivos (sección~\ref{sec:objetivos}) y las hipótesis (tabla~\ref{tab:hipotesis}) con los que se relaciona la pregunta. Algunos detalles de los estudios revisados, que se resumen en el texto, se recogen en el anexo~C (apartado C.2.9).
+Cada sección termina con una ficha que resume lo que aporta la literatura y la decisión que se toma para este trabajo. En su cabecera se indican los objetivos (sección~\ref{sec:objetivos}) y las hipótesis (tabla~\ref{tab:hipotesis}) con los que se relaciona la pregunta. Algunos detalles de los estudios revisados, que se resumen en el texto, se recogen en el anexo~B (apartado B.2.9).
 
 % ---------------------------------------------------------------------
 \section{Evaluación de la accesibilidad urbana}
@@ -57,7 +57,7 @@ En el estudio de \textcite{soaresmuller2024}, se realizó una auditoría in situ
 
 A diferencia de estos métodos, en Albacete y Algeciras la puntuación de cada dimensión ya viene dada, y se desconoce cómo se ha calculado (sección~\ref{sec:limitaciones-datos}).
 
-La tabla~C.8 del anexo~C resume los enfoques revisados.
+La tabla~B.8 del anexo~B resume los enfoques revisados.
 
 \subsection{Conclusiones}
 \label{subsec:eval-conclusiones}
@@ -80,7 +80,7 @@ Se revisa la literatura sobre aprendizaje automático aplicado a la accesibilida
 \subsection{Trabajos previos en accesibilidad}
 \label{subsec:ml-accesibilidad}
 
-Los trabajos previos se agrupan según el tipo de datos: \textbf{imágenes} y \textbf{datos tabulares}. La tabla~C.9 del anexo~C los resume, con los datos, el modelo, las métricas y la variable objetivo.
+Los trabajos previos se agrupan según el tipo de datos: \textbf{imágenes} y \textbf{datos tabulares}. La tabla~B.9 del anexo~B los resume, con los datos, el modelo, las métricas y la variable objetivo.
 
 En primer lugar, hay trabajos que usan \textbf{imágenes} para medir la presencia de elementos físicos de las aceras. \textcite{smith2013} utilizan imágenes a pie de calle de Pasadena en un modelo \glslink{random-forest}{\textit{random forest}}; \textcite{liu2024acc} entrenan modelos de visión computacional para estimar 33 variables físicas; y \textcite{weld2019} usan \textit{deep learning} sobre imágenes de Street View del \textit{Project Sidewalk} (sección~\ref{subsec:eval-virtual}) para detectar cuatro elementos. No estiman la accesibilidad ni comprueban la normativa, pero suponen un paso previo a este proyecto, ya que permiten valorar si es viable estimarla a partir de variables extraídas de imágenes.
 
@@ -137,7 +137,7 @@ Se utilizará el \textbf{índice de Gini} como orientación inicial en los model
 
 Se revisan estudios sobre variables con distinto coste, porque se busca reducir las variables in situ, las más costosas, y con distinta fiabilidad, porque en imágenes algunas son imprecisas.
 
-En cuanto al \textbf{coste desigual}, \textcite{nan2014}, \textcite{chen2024cost} y \textcite{liu2024haff} seleccionan las variables según su coste de adquisición, como también hace \textcite{bolon2014}. Se describen en el anexo~C (apartado C.2.8), y los dos últimos son del ámbito financiero. Otros miden la precisión perdida al reducir variables, como \textcite{mohite2024} (importancia en \textit{random forest}, $R^2$) o \textcite{wu2026} (sensibilidad por subconjuntos).
+En cuanto al \textbf{coste desigual}, \textcite{nan2014}, \textcite{chen2024cost} y \textcite{liu2024haff} seleccionan las variables según su coste de adquisición, como también hace \textcite{bolon2014}. Se describen en el anexo~B (apartado B.2.8), y los dos últimos son del ámbito financiero. Otros miden la precisión perdida al reducir variables, como \textcite{mohite2024} (importancia en \textit{random forest}, $R^2$) o \textcite{wu2026} (sensibilidad por subconjuntos).
 
 En cuanto a la \textbf{fiabilidad}, \textcite{duan2022} compara aceras validadas manualmente con datos ruidosos de \textit{crowdsourcing} y concluye que cuantos más datos sucios, peor es el modelo. \textcite{wang2026} desaconseja por la misma razón el sobremuestreo sintético, \textcite{agal2026} sugiere índices compuestos para atenuar el ruido, y \textcite{knights2026} usa la varianza del rango (\textbf{\textit{VarRank}}) y evalúa la sensibilidad con pequeñas perturbaciones locales. \textcite{zhu2004} comparan el ruido en la clase y en los atributos. Se incluyen porque puede haber oclusión por vegetación en imágenes aéreas o errores de cota en los \glslink{MDT}{modelos digitales del terreno}.
 
@@ -153,7 +153,7 @@ A diferencia de \textcite{knights2026}, que perturba las variables para calcular
 \subsection{Conclusiones}
 \label{subsec:ml-conclusiones}
 
-Las métricas varían según el problema (tabla~C.10 del anexo~C), como $R^2$ y \gls{RMSE} en regresión.
+Las métricas varían según el problema (tabla~B.10 del anexo~B), como $R^2$ y \gls{RMSE} en regresión.
 
 \begin{fichasintesis}{2}{¿Qué modelos usar y cómo saber qué variables importan?}{sec:ml}{OP2, OP3, OP4, OP6, H1--H3, H5}
   \sintesisliteratura{
@@ -196,14 +196,14 @@ En \textcite{dong2019} se analiza la percepción de la infraestructura peatonal 
 \subsection{Modelo único con varias salidas por grupo}
 \label{subsec:perfiles-multisalida}
 
-Otra alternativa es la de \textcite{mastelini2019}, que propone un \textbf{único modelo} que prediga la clase para cada grupo a la vez (denominado \textit{multi-target} o \textit{multi-output}), con el método \gls{MOTC}. \textcite{lin2019} presenta un enfoque similar con el método \gls{MTBR}, una versión extendida de \textit{gradient boosting} con varias salidas. Ambos estudios se describen en el anexo~C (apartado C.2.8).
+Otra alternativa es la de \textcite{mastelini2019}, que propone un \textbf{único modelo} que prediga la clase para cada grupo a la vez (denominado \textit{multi-target} o \textit{multi-output}), con el método \gls{MOTC}. \textcite{lin2019} presenta un enfoque similar con el método \gls{MTBR}, una versión extendida de \textit{gradient boosting} con varias salidas. Ambos estudios se describen en el anexo~B (apartado B.2.8).
 
 Ambos estudios son de regresión, con variable objetivo continua, y no de clases ordinales como este proyecto.
 
 \subsection{Conclusiones}
 \label{subsec:perfiles-conclusiones}
 
-La tabla~C.11 del anexo~C resume cómo lo trata cada uno.
+La tabla~B.11 del anexo~B resume cómo lo trata cada uno.
 
 \begin{fichasintesis}{3}{¿Cómo se tiene en cuenta que la accesibilidad cambia según la persona?}{sec:perfiles-arte}{OP1, OP4, OP6, H6}
   \sintesisliteratura{
@@ -211,7 +211,7 @@ La tabla~C.11 del anexo~C resume cómo lo trata cada uno.
     \item Hay tres formas de incorporar los grupos: pesos diferentes por variable, un modelo por grupo, o un único modelo con varias salidas (solo comprobado en regresión).}
   \sintesisdecision{
     \item \sintesisclave{Enfoque} un modelo para cada perfil funcional, ya que no se conocen los pesos de cada variable y el modelo con varias salidas solo se ha probado en regresión.
-    \item \sintesisclave{Comparación} qué variables pesan más en cada perfil, contrastado con la importancia esperada de la tabla~C.5 del anexo~C.}
+    \item \sintesisclave{Comparación} qué variables pesan más en cada perfil, contrastado con la importancia esperada de la tabla~B.5 del anexo~B.}
 \end{fichasintesis}
 
 \section{Transferencia de modelos entre ciudades}
@@ -242,7 +242,7 @@ En \textcite{weld2019} se aplicó la técnica \textbf{\textit{cross-city general
 \subsection{Conclusiones}
 \label{subsec:validacion-conclusiones}
 
-La tabla~C.12 del anexo~C resume la estrategia de validación y las métricas de cada trabajo.
+La tabla~B.12 del anexo~B resume la estrategia de validación y las métricas de cada trabajo.
 
 \begin{fichasintesis}{4}{¿Cómo comprobar que un modelo funciona en otra ciudad?}{sec:transferencia-ciudades}{OP5, H4}
   \sintesisliteratura{
@@ -273,11 +273,11 @@ Se ha buscado si algún estudio ha obtenido la anchura de las aceras con la cart
 \subsection{Conclusiones}
 \label{subsec:cartografia-conclusiones}
 
-La tabla~C.13 del anexo~C resume las variables que se obtienen en cada trabajo, además de las fuentes que se han utilizado.
+La tabla~B.13 del anexo~B resume las variables que se obtienen en cada trabajo, además de las fuentes que se han utilizado.
 
 La \textbf{anchura de las aceras} solo se ha podido calcular con los polígonos de acera, como en la cartografía municipal de Barcelona, o con \gls{LiDAR} terrestre, como en \textcite{ahmadi2026}, que no está disponible en la cartografía pública española. El Catastro contiene las fachadas de los edificios, por lo que se podría estimar la anchura entre fachadas, pero no la anchura libre de paso, salvo en los municipios que disponen de las líneas de las aceras~\parencite{catastro_descarga_datos}.
 
-La estimación de la tabla~C.6 del anexo~C coincide: pendiente longitudinal (80\,\%), cruces a partir del callejero (80\,\%), pendiente transversal (0\,\%) y anchura libre de paso (25\,\%, solo parcial). Este 25\,\% es el del requisito de anchura libre de paso, y no el de toda la dimensión anchura (15\,\% en la tabla~\ref{tab:viabilidad}), que incluye también la altura libre.
+La estimación de la tabla~B.6 del anexo~B coincide: pendiente longitudinal (80\,\%), cruces a partir del callejero (80\,\%), pendiente transversal (0\,\%) y anchura libre de paso (25\,\%, solo parcial). Este 25\,\% es el del requisito de anchura libre de paso, y no el de toda la dimensión anchura (15\,\% en la tabla~\ref{tab:viabilidad}), que incluye también la altura libre.
 
 \begin{fichasintesis}{5}{¿Qué se puede obtener de la cartografía pública?}{sec:datos-cartograficos}{OS2, H1, H7}
   \sintesisliteratura{
@@ -286,7 +286,7 @@ La estimación de la tabla~C.6 del anexo~C coincide: pendiente longitudinal (80\
     \item No se ha encontrado ningún estudio que obtenga la anchura con el Catastro en España.}
   \sintesisdecision{
     \item \sintesisclave{Fuentes} MDT02 para la pendiente longitudinal, cartografía vectorial del Catastro para la anchura entre fachadas y callejero para los cruces.
-    \item \sintesisclave{Pendiente transversal} no se obtendrá de la cartografía pública, ya que requiere \gls{LiDAR} terrestre o de alta densidad, y el \gls{PNOA}-\gls{LiDAR} es solo aéreo y de menor densidad~\parencite{pnoa_lidar,pnoa_lidar_descargas} (viabilidad del 0\,\% en la tabla~C.6 del anexo~C).
+    \item \sintesisclave{Pendiente transversal} no se obtendrá de la cartografía pública, ya que requiere \gls{LiDAR} terrestre o de alta densidad, y el \gls{PNOA}-\gls{LiDAR} es solo aéreo y de menor densidad~\parencite{pnoa_lidar,pnoa_lidar_descargas} (viabilidad del 0\,\% en la tabla~B.6 del anexo~B).
     \item \sintesisclave{Obtención real} en los tramos con geometría (subsección~\ref{subsec:geometrias-visores}), como objetivo secundario (OS2) para comprobar la estimación de viabilidad de la tabla~\ref{tab:viabilidad}.}
 \end{fichasintesis}
 

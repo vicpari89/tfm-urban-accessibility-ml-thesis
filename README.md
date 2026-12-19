@@ -68,8 +68,8 @@ Los PDF generados estarán en `build/`:
 |---|---|---|
 | Memoria | `build/TFM_Victor_Pariente_Gonzalez.pdf` | Capítulos 1 a 7 |
 | Anexo A | `build/TFM_Anexo_A.pdf` | Repositorios, gestión del proyecto, metodología de ingeniería de software, y planificación y riesgos |
-| Anexo B | `build/TFM_Anexo_B.pdf` | Material complementario: requisitos, figuras y métricas del capítulo 6, e impacto en sostenibilidad |
-| Anexo C | `build/TFM_Anexo_C.pdf` | Material complementario de los capítulos 2 y 3: marco normativo, tablas de datos y de viabilidad, y tablas de la revisión del estado del arte |
+| Anexo B | `build/TFM_Anexo_B.pdf` | Material complementario de los capítulos 2 y 3: marco normativo, tablas de datos y de viabilidad, y tablas de la revisión del estado del arte |
+| Anexo C | `build/TFM_Anexo_C.pdf` | Material complementario: requisitos, figuras y métricas del capítulo 6, e impacto en sostenibilidad |
 | Anexo D | `build/TFM_Anexo_D.pdf` | Uso de inteligencia artificial generativa y *skill* de auditoría |
 
 Para compilar solo uno:
