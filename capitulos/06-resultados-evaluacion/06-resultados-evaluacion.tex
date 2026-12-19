@@ -323,7 +323,7 @@ La pendiente longitudinal se ha podido calcular con el MDT02 en 904 de los 916 t
 \subsection{Resultados con la pendiente}
 \label{subsec:res-h7-completo}
 
-La figura~\ref{fig:res-h7-variantes} muestra la F1 macro de cada variante de la pendiente con los 2 conjuntos de variables, para cada modelo y como media de los 4 perfiles. La regresión logística es la que tiene la F1 más baja en todas las variantes, entre 0,692 y 0,849, mientras que los modelos de árboles están siempre entre 0,930 y 0,991 y cambian poco entre variantes.
+La figura~\ref{fig:res-h7-variantes} muestra la F1 macro de cada variante de la pendiente con los 2 conjuntos de variables, para cada modelo y como media de los 4 perfiles. La regresión logística es la que tiene la F1 más baja en todas las variantes, mientras que los modelos de árboles cambian poco entre ellas.
 
 \begin{figure}[!htbp]
   \centering
@@ -333,7 +333,7 @@ La figura~\ref{fig:res-h7-variantes} muestra la F1 macro de cada variante de la 
   \fuente{Elaboración propia.}
 \end{figure}
 
-\textbf{Conjunto completo.} Al sustituir la pendiente original por la del MDT02, la F1 macro baja de 0,954 a 0,940, con un cociente de 0,986. Ninguno de los 16 casos, que son cada modelo con cada perfil, baja del 80\,\%. Sin ninguna pendiente el resultado es casi el mismo, y la F1 cambia como mucho 0,007 por perfil. Esto sugiere que la pendiente pesa poco en el conjunto completo, lo que es coherente con la sección~\ref{sec:res-importancia}, donde nunca está entre las 3 más importantes de ningún perfil. Por ello, con el conjunto completo no se puede valorar bien si el MDT02 bastaría como única fuente.
+\textbf{Conjunto completo.} Al sustituir la pendiente original por la del MDT02, la F1 macro baja de 0,954 a 0,940, con un cociente de 0,986 (por perfil, de 0,977 en el cognitivo a 0,995 en el funcional). Ninguno de los 16 casos, que son cada modelo con cada perfil, baja del 80\,\%, y los más bajos son los de la regresión logística de los perfiles cognitivo y sensorial, con 0,931 y 0,930. Sin ninguna pendiente el resultado es casi el mismo, y la F1 cambia como mucho 0,007 por perfil. Esto sugiere que la pendiente pesa poco en el conjunto completo, lo que es coherente con la sección~\ref{sec:res-importancia}, donde nunca está entre las 3 más importantes de ningún perfil. Por ello, con el conjunto completo no se puede valorar bien si el MDT02 bastaría como única fuente.
 
 \textbf{Conjunto cartográfico y aéreo.} Aquí la pendiente influye mucho más. Con el umbral del 50\,\% este conjunto solo tiene los cruces y el mobiliario (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que no incluye ninguna pendiente, y su F1 macro es 0,886. El cociente con el MDT02 frente a la original es 0,961, y el más bajo es el de la regresión logística del perfil sensorial (0,892), por encima del 80\,\%. Las F1 macro al añadir cada pendiente están en la tabla~\ref{tab:res-h7-anadir}.
 

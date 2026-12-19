@@ -1,15 +1,25 @@
+\begingroup % ajustes locales del capítulo 3 (se restauran al final)
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.85}
+\clubpenalty=150 \widowpenalty=150
 \label{cap:estado-arte}
 
 % ---------------------------------------------------------------------
 \section{Metodología de la revisión}
 \label{sec:metodo-revision}
-Las siguientes secciones responden a las preguntas planteadas en la sección~\ref{sec:sintesis-marco}. Para cada pregunta se ha definido una o varias cadenas de búsqueda, que se muestran en la tabla~C.7 del anexo~C y se han consultado en tres fuentes complementarias.
+Para contrastar las hipótesis y abordar los objetivos, se revisa en la literatura científica:
+\begin{itemize}
+  \item \textbf{¿Cómo se mide la accesibilidad de una calle?} Indicadores usados y su obtención a partir de imágenes (OP1, OP2, OP3, H1, H2).
+  \item \textbf{¿Qué modelos usar y cómo saber qué variables importan?} Modelos, métricas y medidas de importancia con datos tabulares (OP2, OP3, OP4, OP6, H1--H3, H5).
+  \item \textbf{¿Cómo se tiene en cuenta que la accesibilidad cambia según la persona?} Tratamiento de los perfiles de diversidad funcional (OP1, OP4, OP6, H6).
+  \item \textbf{¿Cómo comprobar que un modelo funciona en otra ciudad?} Evaluación de la transferencia entre ciudades y dentro de una misma ciudad (OP5, H4).
+  \item \textbf{¿Qué se puede obtener de la cartografía pública?} Trabajos que han obtenido la pendiente y la anchura de las aceras con cartografía pública (OS2, H1, H7).
+\end{itemize}
 
-\noindent\textbf{Fuentes de información.} Google Scholar, de cobertura muy amplia, es útil para encontrar trabajos similares a los seleccionados. Web of Science, con acceso privado mediante la cuenta de la universidad, permite buscar en artículos verificados, con revisión por pares. La biblioteca de la UOC se usa para localizar trabajos y memorias académicas similares.
+Las siguientes secciones responden a estas preguntas. Para cada pregunta se ha definido una o varias cadenas de búsqueda, que se muestran en la tabla~C.7 del anexo~C y se han consultado en tres fuentes complementarias.
 
-\noindent\textbf{Estrategia de búsqueda.} Las búsquedas se realizan en inglés, por ser el idioma más común en la literatura científica, y también en español, sobre todo en la biblioteca de la UOC como complemento.
+\noindent\textbf{Fuentes de información y estrategia de búsqueda.} Se usan Google Scholar, de cobertura muy amplia, Web of Science, con acceso mediante la cuenta de la universidad y artículos con revisión por pares, y la biblioteca de la UOC, para localizar trabajos y memorias similares. Se busca en inglés, por ser el idioma más común en la literatura científica, y en español, sobre todo en la biblioteca de la UOC.
 
-\noindent\textbf{Criterios de selección.} Una vez leídos los títulos y resúmenes, se han seleccionado los trabajos relacionados con alguna de las 5 preguntas de investigación (aunque se hayan localizado por una cadena de otra categoría), que son artículos científicos, trabajos universitarios o preprints relevantes, y que describen el método científico seguido y sus conclusiones. Los seleccionados (entre 2 y 6 por pregunta) se han leído en profundidad, con ayuda de NotebookLM, y se ha realizado una ficha resumen con la aportación a cada pregunta.
+\noindent\textbf{Criterios de selección.} Tras leer títulos y resúmenes, se han seleccionado los trabajos relacionados con alguna de las 5 preguntas de investigación (aunque se hayan localizado por otra cadena), que son artículos científicos, trabajos universitarios o preprints relevantes y describen el método seguido y sus conclusiones. Los seleccionados (entre 2 y 6 por pregunta) se han leído con ayuda de NotebookLM, con una ficha resumen de la aportación a cada pregunta.
 
 Cada sección termina con una ficha que resume lo que aporta la literatura y la decisión que se toma para este trabajo. En su cabecera se indican los objetivos (sección~\ref{sec:objetivos}) y las hipótesis (tabla~\ref{tab:hipotesis}) con los que se relaciona la pregunta. Algunos detalles de los estudios revisados, que se resumen en el texto, se recogen en el anexo~C (apartado C.2.9).
 
@@ -21,7 +31,7 @@ Se revisan varios artículos para conocer cómo se ha medido la accesibilidad de
 
 \subsection{Auditorías de campo}
 \label{subsec:eval-campo}
-En primer lugar, el protocolo \textit{Sidewalk Assessment Process}~\parencite{axelson1999} inspecciona in situ las características de las vías y las compara con los requisitos de la legislación de Estados Unidos (denominada \gls{ADA}). Los estudios de Georgia Tech~\parencite{frackelton2013, guensler2015} desarrollaron la aplicación de Android SideWalk Sentry para tomar datos de accesibilidad de las calles de Atlanta, con los que se calculaba un \textbf{\gls{SQI}} que se combinaba con el cumplimiento de la normativa ADA y la calibración de expertos/as.
+En primer lugar, el protocolo \textit{Sidewalk Assessment Process}~\parencite{axelson1999} inspecciona in situ las características de las vías y las compara con los requisitos de la legislación de Estados Unidos (denominada \gls{ADA}). Los estudios de Georgia Tech~\parencite{frackelton2013, guensler2015} desarrollaron la aplicación de Android SideWalk Sentry para tomar datos de accesibilidad en Atlanta, con los que se calculaba un \textbf{\gls{SQI}} combinado con la normativa ADA.
 
 De forma similar, en Albacete y Algeciras los equipos técnicos inspeccionaron las calles \textit{in situ} y compararon sus características con la Orden TMA/851/2021 (sección~\ref{sec:analisis-exploratorio}), aplicando un algoritmo de puntuación que se desconoce (sección~\ref{sec:limitaciones-datos}).
 
@@ -36,14 +46,14 @@ Es interesante para este trabajo, puesto que valida que sería potencialmente po
 \subsection{Índices ponderados por perfil}
 \label{subsec:eval-ponderados}
 
-El trabajo más cercano a los conjuntos de datos de Albacete y Algeciras es el de \textcite{moura2017}, sobre la ciudad de Lisboa. Su herramienta IAAPE evalúa cómo de fácil es que la ciudadanía se desplace por sus calles, con 17 indicadores agrupados en 7 dimensiones, mediante inspecciones de campo, análisis geográfico y encuestas. Utilizaron una métrica denominada \glslink{caminabilidad}{\textit{Walkability Score}}, del 0 al 100, siendo una suma ponderada por pesos, con 5 categorías (de la A a la E), divididas en grupos de 20 en 20 puntos.
+El trabajo más cercano a los conjuntos de datos de Albacete y Algeciras es el de \textcite{moura2017}, sobre la ciudad de Lisboa. Su herramienta IAAPE evalúa cómo de fácil es que la ciudadanía se desplace por sus calles, con 17 indicadores agrupados en 7 dimensiones. Utilizaron una métrica denominada \glslink{caminabilidad}{\textit{Walkability Score}}, del 0 al 100, siendo una suma ponderada por pesos, con 5 categorías (de la A a la E), en grupos de 20 en 20 puntos.
 
 Entre las conclusiones de las y los autores, para medir la accesibilidad se necesita diferenciar por perfiles, porque cada grupo funcional tiene unas prioridades diferentes.
 
 \subsection{Métodos difusos multicriterio}
 \label{subsec:eval-difusos}
 
-En el estudio de \textcite{soaresmuller2024}, se realizó una auditoría in situ en el centro de la ciudad de Santa María, en Brasil, con valores cualitativos (sí, parcialmente, no cumple). Se aplicó la técnica de \textbf{números difusos triangulares (\glslink{logica-difusa}{\textit{fuzzy models}})}, que genera mapas de gradiente continuo en SIG y demuestra que la continuidad es muy importante (cualquier obstáculo penaliza). En el estudio de \textcite{jahromi2024}, centrado en personas en silla de ruedas, se tomaron datos in situ y a partir de imágenes aéreas, y se aplicó un método \textbf{\gls{fuzzy-topsis} adaptativo}, que incorpora la fatiga, con un índice de accesibilidad de cuatro niveles.
+En el estudio de \textcite{soaresmuller2024}, se realizó una auditoría in situ en el centro de la ciudad de Santa María, en Brasil. Se aplicó la técnica de \textbf{números difusos triangulares (\glslink{logica-difusa}{\textit{fuzzy models}})}, que demuestra que la continuidad es muy importante (cualquier obstáculo penaliza). En el estudio de \textcite{jahromi2024}, centrado en personas en silla de ruedas, se tomaron datos in situ y a partir de imágenes aéreas, y se aplicó un método \textbf{\gls{fuzzy-topsis} adaptativo}, con un índice de accesibilidad de cuatro niveles.
 
 A diferencia de estos métodos, en Albacete y Algeciras la puntuación de cada dimensión ya viene dada, y se desconoce cómo se ha calculado (sección~\ref{sec:limitaciones-datos}).
 
@@ -52,11 +62,10 @@ La tabla~C.8 del anexo~C resume los enfoques revisados.
 \subsection{Conclusiones}
 \label{subsec:eval-conclusiones}
 
-\needspace{6\baselineskip}
 \begin{fichasintesis}{1}{¿Cómo se mide la accesibilidad de una calle?}{sec:eval-accesibilidad}{OP1, OP2, OP3, H1, H2}
   \sintesisliteratura{
-    \item Los artículos analizados utilizan dimensiones y medidas similares a las de Albacete y Algeciras (pendiente, anchura, desniveles, vados, obstáculos), pero cada trabajo compila los datos y puntúa de forma distinta.
-    \item La mayoría usa \textbf{datos recogidos in situ}; algunos usan imágenes, pero ninguno de los trabajos revisados comprueba si bastarían para inferir la accesibilidad.
+    \item Los artículos utilizan dimensiones y medidas similares a las de Albacete y Algeciras (pendiente, anchura, desniveles, vados, obstáculos), pero cada trabajo puntúa los datos de forma distinta.
+    \item La mayoría usa \textbf{datos recogidos in situ}; algunos usan imágenes, pero ninguno comprueba si bastarían para inferir la accesibilidad.
     \item Ninguno de los trabajos de esta sección entrena modelos de clasificación.}
   \sintesisdecision{
     \item \sintesisclave{Variable objetivo} la clase de accesibilidad A--C.
@@ -66,48 +75,45 @@ La tabla~C.8 del anexo~C resume los enfoques revisados.
 \section{Aprendizaje automático para clasificar la accesibilidad}
 \label{sec:ml}
 
-En esta sección se revisa la literatura sobre aprendizaje automático aplicado a la accesibilidad de las calles urbanas y las métricas para evaluar los modelos, con trabajos sobre datos tabulares, clases ordinales y desbalanceadas, e importancia de las variables.
+Se revisa la literatura sobre aprendizaje automático aplicado a la accesibilidad de las calles urbanas y las métricas para evaluar los modelos, con datos tabulares, clases ordinales y desbalanceadas, e importancia de las variables.
 
 \subsection{Trabajos previos en accesibilidad}
 \label{subsec:ml-accesibilidad}
 
-Los trabajos previos se agrupan según el tipo de datos que utilizan: \textbf{imágenes} y \textbf{datos tabulares}. La tabla~C.9 del anexo~C resume los de ambos grupos, con los datos, el modelo, las métricas y la variable objetivo de cada uno.
+Los trabajos previos se agrupan según el tipo de datos: \textbf{imágenes} y \textbf{datos tabulares}. La tabla~C.9 del anexo~C los resume, con los datos, el modelo, las métricas y la variable objetivo.
 
-En primer lugar, hay trabajos que usan \textbf{imágenes} para medir la ausencia o presencia de elementos físicos de las aceras. \textcite{smith2013} utilizan imágenes a pie de calle de Pasadena en un modelo \glslink{random-forest}{\textit{random forest}}; \textcite{liu2024acc} entrenan modelos de visión computacional como DINOv2 o CLIP-ViT para estimar 33 variables físicas de las aceras; y \textcite{weld2019} usan el modelo de \textit{deep learning} ResNet-18 sobre imágenes de Street View del \textit{Project Sidewalk} (sección~\ref{subsec:eval-virtual}) para detectar cuatro elementos. Se centran en obtener variables físicas a partir de imágenes, pero no realizan estimaciones de accesibilidad, ni comprueban si cumplen la normativa. Por lo tanto, suponen un paso previo a este proyecto, ya que permiten valorar si es viable estimar la accesibilidad a partir de las variables extraídas de las imágenes.
+En primer lugar, hay trabajos que usan \textbf{imágenes} para medir la presencia de elementos físicos de las aceras. \textcite{smith2013} utilizan imágenes a pie de calle de Pasadena en un modelo \glslink{random-forest}{\textit{random forest}}; \textcite{liu2024acc} entrenan modelos de visión computacional para estimar 33 variables físicas; y \textcite{weld2019} usan \textit{deep learning} sobre imágenes de Street View del \textit{Project Sidewalk} (sección~\ref{subsec:eval-virtual}) para detectar cuatro elementos. No estiman la accesibilidad ni comprueban la normativa, pero suponen un paso previo a este proyecto, ya que permiten valorar si es viable estimarla a partir de variables extraídas de imágenes.
 
-Los trabajos sobre \textbf{datos tabulares} se han utilizado principalmente para variables subjetivas de encuestas o percepción. \textcite{dong2019} usan \glslink{arbol-decision}{árboles de decisión} y \glslink{gradient-boosting}{\textit{gradient boosting}} para predecir la satisfacción peatonal general, y \textcite{li2024gsv} un modelo de \textit{random forest} sobre la caminabilidad percibida, a partir de encuestas. Se incluye también el trabajo de \textcite{wang2026}, del sector sanitario, que compara 11 modelos sobre datos tabulares y obtiene el mejor resultado con \textit{random forest}.
+Los trabajos sobre \textbf{datos tabulares} se han utilizado principalmente para variables subjetivas de encuestas o percepción. \textcite{dong2019} usan \glslink{arbol-decision}{árboles de decisión} y \glslink{gradient-boosting}{\textit{gradient boosting}} para predecir la satisfacción peatonal general, y \textcite{li2024gsv} un modelo de \textit{random forest} sobre la caminabilidad percibida. Se incluye también \textcite{wang2026}, del sector sanitario, que compara 11 modelos y obtiene el mejor resultado con \textit{random forest}.
 
 \tituloconclusion{Conclusión}
-En los estudios de \textcite{dong2019} y \textcite{li2024gsv}, la variable objetivo es \textbf{subjetiva}, al obtenerse de encuestas a personas usuarias; a diferencia de los datos de Albacete y Algeciras, que se supone que otorgan puntuaciones a partir de los requisitos de la normativa. En este proyecto se combinan datos tabulares con una variable de accesibilidad \textbf{objetiva}.
+En \textcite{dong2019} y \textcite{li2024gsv} la variable objetivo es \textbf{subjetiva}, obtenida de encuestas, y en este proyecto \textbf{objetiva}, al ser una clase que se supone basada en la normativa.
 
 \subsection{Modelos para datos tabulares}
 \label{subsec:ml-tabular}
 
-Se han revisado varios trabajos sobre datos en formato tabular, como los de este proyecto, en los que destacan los modelos de \textbf{árboles de decisión}. En \textcite{knights2026} se comparan \glslink{regresion-logistica}{regresión logística}, \textit{random forest}, \textit{gradient boosting} y una red neuronal, y \textit{random forest} obtiene la mejor exactitud y F1. Aunque no es un estudio de accesibilidad, se ha incluido porque el número de observaciones (600) es similar al de este trabajo (916 en Albacete y 506 en Algeciras). En \textcite{grinsztajn2022} se estudiaron 45 conjuntos de datos tabulares y se determinó que los árboles de decisión eran más adecuados que el \textit{deep learning}, en línea con \textcite{shwartzziv2022}.
+En los datos tabulares, como los de este proyecto, destacan los modelos de \textbf{árboles de decisión}. En \textcite{knights2026} se comparan \glslink{regresion-logistica}{regresión logística}, \textit{random forest}, \textit{gradient boosting} y una red neuronal, y \textit{random forest} obtiene la mejor exactitud y F1. Aunque no es un estudio de accesibilidad, se incluye porque su número de observaciones (600) es similar al de este trabajo (916 en Albacete y 506 en Algeciras). En \textcite{grinsztajn2022} se estudiaron 45 conjuntos de datos tabulares y se determinó que los árboles de decisión eran más adecuados que el \textit{deep learning}, en línea con \textcite{shwartzziv2022}.
 
-Destacan los árboles basados en \textbf{\textit{gradient boosting}}, como XGBoost~\parencite{chen2016} y LightGBM. En \textcite{wu2026}, XGBoost tuvo mejores resultados que \textit{random forest}, \gls{SVR} o la regresión lineal, con 5060 observaciones de ruido de tráfico; y también en \textcite{jean2025}, que se detalla en la siguiente sección. LightGBM fue el mejor de los modelos de árboles en \textcite{agal2026}, con 100\,000 registros. El mejor modelo fue uno de \textit{deep learning} ordinal, pero la diferencia en F1 macro es mínima (0,842 de LightGBM contra 0,846).
+Destacan los árboles basados en \textbf{\textit{gradient boosting}}, como XGBoost~\parencite{chen2016} y LightGBM. En \textcite{wu2026}, XGBoost tuvo mejores resultados que \textit{random forest}, \gls{SVR} o la regresión lineal, con 5060 observaciones de ruido de tráfico. LightGBM fue el mejor de los modelos de árboles en \textcite{agal2026}, con 100\,000 registros. El mejor modelo fue uno de \textit{deep learning} ordinal, pero la diferencia en F1 macro es mínima (0,842 de LightGBM contra 0,846).
 
 \tituloconclusion{Conclusión}
-Como conclusión, en este trabajo se van a utilizar los modelos \textbf{\textit{random forest}}, \textbf{XGBoost} y \textbf{LightGBM}, por obtener los mejores resultados entre los modelos de árboles en los estudios analizados \parencite{knights2026, wu2026, agal2026}, así como la \textbf{\glslink{regresion-logistica}{regresión logística}} como referencia base, como en \textcite{knights2026}. A partir de las conclusiones de \textcite{grinsztajn2022} y del resto de estudios, no se utilizará \textit{deep learning}.
+Se van a utilizar los modelos \textbf{\textit{random forest}}, \textbf{XGBoost} y \textbf{LightGBM}, por obtener los mejores resultados entre los de árboles \parencite{knights2026, wu2026, agal2026}, y la \textbf{\glslink{regresion-logistica}{regresión logística}} como referencia base, como en \textcite{knights2026}. A partir de \textcite{grinsztajn2022} y del resto de estudios, no se utilizará \textit{deep learning}.
 
 \subsection{Clases ordinales y desbalanceadas}
 \label{subsec:ml-ordinal}
 
-En los conjuntos de datos del proyecto, existe una clase de accesibilidad (A, B y C), que se trata de una \textbf{\glslink{clase-ordinal}{clase ordinal}}, puesto que son etiquetas que están en orden (A es accesible, B es parcialmente accesible, mientras que C incumple); además, las clases están \textbf{\glslink{desbalanceo-clases}{desbalanceadas}} en ambos conjuntos de datos: solo el 2,6\,\% tiene clase A en Albacete, o el 5,5\,\% en Algeciras; mientras que la mayoría de datos se encuentran en la clase B, 78,2\,\% en Albacete y 56,1\,\% en Algeciras (figura~\ref{fig:distribucion-clases}).
+En los conjuntos de datos del proyecto, la clase de accesibilidad (A, B y C) es una \textbf{\glslink{clase-ordinal}{clase ordinal}} (A es accesible, B parcialmente accesible y C incumple) y está \textbf{\glslink{desbalanceo-clases}{desbalanceada}}: solo el 2,6\,\% es clase A en Albacete y el 5,5\,\% en Algeciras, frente al 78,2\,\% y el 56,1\,\% de clase B (figura~\ref{fig:distribucion-clases}).
 
-En cuanto a las \textbf{clases ordinales}, en \textcite{jean2025} se utiliza una adaptación de XGBoost para escalas clínicas, con una función de pérdida de error cuadrático, y \textcite{frank2001} convierte el problema ordinal en varios problemas binarios que respetan el orden. En \textcite{agal2026} se utilizan redes neuronales acumulativas, para no tratar las clases ordinales como independientes. Ambos estudios utilizan métricas que penalizan los errores según la distancia entre clases: el \gls{MAMAE}, que además da el mismo peso a cada clase, en \textcite{jean2025}; y el error absoluto medio ordinal y la \glslink{kappa-ponderada}{kappa ponderada cuadrática} en \textcite{agal2026}.
+En cuanto a las \textbf{clases ordinales}, en \textcite{jean2025} se utiliza una adaptación de XGBoost para escalas clínicas, y \textcite{frank2001} convierte el problema ordinal en varios binarios que respetan el orden. En \textcite{agal2026} se utilizan redes neuronales acumulativas, para no tratar las clases ordinales como independientes. Ambos estudios utilizan métricas que penalizan los errores según la distancia entre clases: el \gls{MAMAE}, que además da el mismo peso a cada clase, en \textcite{jean2025}; y el error absoluto medio ordinal y la \glslink{kappa-ponderada}{kappa ponderada cuadrática} en \textcite{agal2026}.
 
 Los estudios sobre \textbf{desbalanceo de clases} utilizan principalmente dos técnicas: el \textbf{\glslink{aprendizaje-sensible-coste}{aprendizaje sensible al coste}}, que se aplica mediante la \glslink{ponderacion-clases}{ponderación de clases}~\parencite{wang2026, agal2026}, y el \textbf{\glslink{submuestreo}{submuestreo}}~\parencite{smith2013}, que reduce el número de observaciones de las clases dominantes. Las métricas que se han utilizado se eligieron porque no favorecen a la clase con mayor frecuencia: F1, \glslink{f1-macro}{F1 macro} y \glslink{exactitud-balanceada}{exactitud balanceada}~\parencite{jean2025, naseri2022}.
 
 \tituloconclusion{Conclusión}
-Una vez analizados los estudios, en este proyecto se utilizará el \textbf{\glslink{aprendizaje-sensible-coste}{aprendizaje sensible al coste}} mediante la \textbf{ponderación de clases}, que modifica la función de pérdida para tratar el desbalanceo de clases existente en el conjunto de datos. De esta manera, se compensará la baja frecuencia de la clase A sin perder información por submuestreo, que no se aplicará debido al bajo número de tramos con accesibilidad de clase A (24 tramos en Albacete y 28 en Algeciras), como muestra la figura~\ref{fig:ponderacion-submuestreo}.
+Se utilizará el \textbf{\glslink{aprendizaje-sensible-coste}{aprendizaje sensible al coste}} mediante la \textbf{ponderación de clases}, que modifica la función de pérdida. No se aplicará submuestreo, por el bajo número de tramos de clase A (24 en Albacete y 28 en Algeciras), como muestra la figura~\ref{fig:ponderacion-submuestreo}.
 
 \input{capitulos/03-estado-del-arte/figuras/ponderacion-submuestreo}
 
-En cuanto a las métricas, no se utilizará la exactitud, ya que un modelo que asignara siempre la clase B acertaría el 78,2\,\% de los tramos de Albacete. En su lugar, se utilizarán la \textbf{F1 macro} y la \textbf{exactitud balanceada}, que a diferencia de la exactitud, no favorecen a la clase con mayor frecuencia; y la \textbf{kappa ponderada cuadrática}, que penaliza los errores según la distancia entre clases.
-
-Como se descartó el uso de \textit{deep learning} en la subsección~\ref{subsec:ml-tabular}, no se utilizarán las redes neuronales acumulativas de \textcite{agal2026}.
-Por tanto, los modelos de árboles tratarán las clases como independientes, aunque ordinales, y su orden se tendrá en cuenta en la evaluación.
+En cuanto a las métricas, no se utilizará la exactitud, ya que un modelo que asignara siempre la clase B acertaría el 78,2\,\% de los tramos de Albacete. Se utilizarán la \textbf{F1 macro} y la \textbf{exactitud balanceada}, que no favorecen a la clase mayoritaria, y la \textbf{kappa ponderada cuadrática}, que penaliza los errores según la distancia entre clases.
 
 \subsection{Importancia de las variables}
 \label{subsec:ml-importancia}
@@ -121,23 +127,22 @@ Es parte de este proyecto identificar qué variables tienen más peso a la hora 
   \item \textbf{Indicador de consenso combinado}, en \textcite{knights2026}. Combina SHAP, la permutación y la sensibilidad local en un solo indicador.
 \end{itemize}
 
-Las técnicas responden a preguntas distintas. El índice de Gini es propio de los árboles de decisión e indica qué variables son más útiles durante el entrenamiento, pero no cuánto empeora el modelo sin ellas. La permutación sí lo mide, sirve también para modelos que no son árboles y puede calcularse sobre el conjunto de prueba, y los valores SHAP indican si una variable empuja un tramo hacia una clase u otra. Además, que una variable tenga poca importancia no implica que haya que eliminarla, algo que se analiza en la sección~\ref{subsec:ml-fiabilidad}.
+El índice de Gini indica qué variables ayudan a entrenar, la permutación cuánto empeora el modelo sin ellas y los valores SHAP hacia qué clase empuja cada una. Poca importancia no implica eliminar una variable (sección~\ref{subsec:ml-fiabilidad}).
 
 \tituloconclusion{Conclusión}
-En relación al proyecto, se utilizará el \textbf{índice de Gini} como una orientación inicial, cuando los modelos sean de árbol de decisión; así como la \textbf{importancia por permutación} y los \textbf{valores SHAP}, como en \textcite{agal2026}. Esto servirá para comprobar cuáles de las variables que solo se pueden tomar in situ aportan menos al modelo.
-Así se podrá responder a la hipótesis H5 (tabla~\ref{tab:hipotesis}), entrenando el modelo sin las dimensiones in situ para ver si sigue siendo suficiente.
+Se utilizará el \textbf{índice de Gini} como orientación inicial en los modelos de árbol, y la \textbf{importancia por permutación} y los \textbf{valores SHAP}, como en \textcite{agal2026}. Servirán para ver qué variables que solo se toman in situ aportan menos y responder a la hipótesis H5 (tabla~\ref{tab:hipotesis}), entrenando sin las dimensiones in situ.
 
 \subsection{Variables con fiabilidad o coste desigual}
 \label{subsec:ml-fiabilidad}
 
-Se revisan los estudios sobre variables con distinto coste, porque este trabajo busca reducir las variables recogidas in situ, que son las más costosas, y con distinta fiabilidad, porque en las imágenes algunas pueden obtenerse con imprecisión.
+Se revisan estudios sobre variables con distinto coste, porque se busca reducir las variables in situ, las más costosas, y con distinta fiabilidad, porque en imágenes algunas son imprecisas.
 
-En cuanto al \textbf{coste desigual}, \textcite{nan2014}, \textcite{chen2024cost} y \textcite{liu2024haff} seleccionan las variables según su coste de adquisición, como también hace \textcite{bolon2014}. Se describen en el anexo~C (apartado C.2.8), y los dos últimos son del ámbito financiero, donde el coste es monetario por variable. Otros estudios miden cuánta precisión se pierde al reducir variables, como \textcite{mohite2024}, con la importancia de cada variable en un modelo \textit{random forest} ($R^2$), o \textcite{wu2026}, con un análisis de sensibilidad por subconjuntos.
+En cuanto al \textbf{coste desigual}, \textcite{nan2014}, \textcite{chen2024cost} y \textcite{liu2024haff} seleccionan las variables según su coste de adquisición, como también hace \textcite{bolon2014}. Se describen en el anexo~C (apartado C.2.8), y los dos últimos son del ámbito financiero. Otros miden la precisión perdida al reducir variables, como \textcite{mohite2024} (importancia en \textit{random forest}, $R^2$) o \textcite{wu2026} (sensibilidad por subconjuntos).
 
-En cuanto a la \textbf{fiabilidad}, \textcite{duan2022} compara aceras validadas manualmente con datos ruidosos de \textit{crowdsourcing} (experimento 1) y concluye que cuantos más datos sucios, peor es el modelo. \textcite{wang2026} desaconseja por la misma razón el sobremuestreo sintético, \textcite{agal2026} sugiere índices compuestos para atenuar el ruido, y \textcite{knights2026} usa la varianza del rango (\textbf{\textit{VarRank}}) y evalúa la sensibilidad con pequeñas perturbaciones locales. \textcite{zhu2004} comparan el ruido en la clase con el ruido en los atributos. Se incluyen porque aquí puede haber oclusión por vegetación en imágenes aéreas o errores de cota en los \glslink{MDT}{modelos digitales del terreno}.
+En cuanto a la \textbf{fiabilidad}, \textcite{duan2022} compara aceras validadas manualmente con datos ruidosos de \textit{crowdsourcing} y concluye que cuantos más datos sucios, peor es el modelo. \textcite{wang2026} desaconseja por la misma razón el sobremuestreo sintético, \textcite{agal2026} sugiere índices compuestos para atenuar el ruido, y \textcite{knights2026} usa la varianza del rango (\textbf{\textit{VarRank}}) y evalúa la sensibilidad con pequeñas perturbaciones locales. \textcite{zhu2004} comparan el ruido en la clase y en los atributos. Se incluyen porque puede haber oclusión por vegetación en imágenes aéreas o errores de cota en los \glslink{MDT}{modelos digitales del terreno}.
 
 \tituloconclusion{Conclusión}
-A diferencia de los estudios financieros, donde cada variable tiene un coste propio, en este trabajo el coste se debe al desplazamiento del equipo técnico, por lo que si hay una sola variable in situ que recoger, el equipo se tendría que desplazar igualmente. Por lo tanto, no se aplicarán a este trabajo las \textbf{técnicas de selección} de \textcite{chen2024cost} o \textcite{liu2024haff}.
+A diferencia de los estudios financieros, donde cada variable tiene un coste propio, en este trabajo el coste se debe al desplazamiento del equipo técnico, por lo que si hay una sola variable in situ que recoger, el equipo se tendría que desplazar igualmente. Por ello, no se aplicarán las \textbf{técnicas de selección} de \textcite{chen2024cost} o \textcite{liu2024haff}.
 
 En su lugar, se crearán grupos de dimensiones según su origen (tabla~\ref{tab:viabilidad}), y se medirá la pérdida de rendimiento en cada uno de ellos frente al modelo con todas las dimensiones, de manera similar a \textcite{mohite2024} y \textcite{wu2026}.
 
@@ -145,19 +150,16 @@ En cuanto a la fiabilidad, no se aplicarán técnicas de \textbf{sobremuestreo},
 
 A diferencia de \textcite{knights2026}, que perturba las variables para calcular la sensibilidad del modelo, se introducirá \textbf{ruido} en las dimensiones que se pueden obtener a partir de imágenes o cartografía, para evaluar cuánto afectaría al modelo un error en su extracción.
 
-En este proyecto no se extraen datos de imágenes aéreas ni a pie de calle, sino que se ha estimado qué variables se podrían obtener (véase la tabla~\ref{tab:viabilidad}). Por tanto, los resultados del modelo serán el máximo rendimiento alcanzable con esas variables.
-
 \subsection{Conclusiones}
 \label{subsec:ml-conclusiones}
 
-Las métricas varían según el tipo de problema (véase la tabla~C.10 del anexo~C). Para la regresión se usa $R^2$ y \gls{RMSE}; para la clasificación el AUC, la precisión y el \textit{recall}; en clases desbalanceadas, F1 macro o exactitud balanceada; y en las ordinales, el error absoluto medio ordinal o la kappa ponderada cuadrática. La importancia de las variables se mide con permutación y SHAP.
+Las métricas varían según el problema (tabla~C.10 del anexo~C), como $R^2$ y \gls{RMSE} en regresión.
 
-\needspace{6\baselineskip}
 \begin{fichasintesis}{2}{¿Qué modelos usar y cómo saber qué variables importan?}{sec:ml}{OP2, OP3, OP4, OP6, H1--H3, H5}
   \sintesisliteratura{
     \item Los \textbf{árboles de decisión} obtienen los mejores resultados en datos tabulares.
     \item En clases desbalanceadas se pondera cada clase y se usan métricas que las pesan por igual.
-    \item En clases ordinales se usan métricas que penalizan según la distancia entre clases, como la kappa ponderada cuadrática.
+    \item En clases ordinales se penaliza según la distancia, como en la kappa ponderada cuadrática.
     \item La importancia de las variables se mide con permutación y \gls{shap}.}
   \sintesisdecision{
     \item \sintesisclave{Fuga de información} las puntuaciones totales no se usarán como variables de entrada.
@@ -171,48 +173,41 @@ Las métricas varían según el tipo de problema (véase la tabla~C.10 del anexo
     \item \sintesisclave{Importancia} índice de Gini, permutación y \gls{shap} (subsección~\ref{subsec:ml-importancia}).}
 \end{fichasintesis}
 
+\vspace{-16pt}
 \section{Perfiles de usuario en la evaluación}
 \label{sec:perfiles-arte}
 
-Como se ha visto en el análisis exploratorio, la puntuación es distinta para cada grupo de diversidad funcional (5 grupos en Albacete y 3 en Algeciras). En esta sección se revisa cómo otras publicaciones han tratado el entrenamiento de los modelos cuando la valoración depende de un grupo de personas, con foco en la accesibilidad.
+Como se ha visto en el análisis exploratorio, la puntuación es distinta para cada grupo de diversidad funcional (5 grupos en Albacete y 3 en Algeciras). Se revisa cómo se han entrenado modelos cuando la valoración depende del grupo de personas.
 
-Se han identificado tres formas diferentes de hacerlo: \textbf{otorgar diferentes pesos} a cada variable por cada grupo, \textbf{entrenar modelos diferentes} para cada grupo y comparar los resultados, o \textbf{entrenar un único modelo} que tenga una salida diferente por cada grupo (figura~\ref{fig:perfiles-esquemas}).
+Se han identificado tres formas: \textbf{otorgar diferentes pesos} a cada variable por grupo, \textbf{entrenar modelos diferentes} para cada grupo y comparar los resultados, o \textbf{entrenar un único modelo} con una salida por grupo (figura~\ref{fig:perfiles-esquemas}).
 
 \input{capitulos/03-estado-del-arte/figuras/perf-esquemas-perfiles}
 
 \subsection{Diferentes pesos por grupo}
 \label{subsec:perfiles-pesos}
 
-En \textcite{moura2017} se computa el índice IAAPE (subsección~\ref{subsec:eval-ponderados}), que evalúa la caminabilidad en cuatro grupos de personas (personas adultas, niñas y niños, personas mayores y personas con movilidad reducida). Para cada grupo se establece \textbf{un peso para cada variable}, de forma participativa. Se identificó una \textbf{importancia distinta según el grupo}, como la seguridad vial en los cruces para las personas adultas, o la calidad del pavimento para las personas mayores, por lo que cada calle recibe una puntuación y clase diferente según el grupo.
-
-\tituloconclusion{Conclusión}
-Este trabajo de Moura et al. es similar al trabajo de esta memoria, aunque con la diferencia de que en este proyecto no se conocen los pesos para cada una de las variables.
+En \textcite{moura2017} se computa el índice IAAPE (subsección~\ref{subsec:eval-ponderados}), que evalúa la caminabilidad en cuatro grupos de personas (personas adultas, niñas y niños, personas mayores y personas con movilidad reducida). Para cada grupo se establece \textbf{un peso para cada variable}, de forma participativa. Se identificó una \textbf{importancia distinta según el grupo}, como la seguridad vial en los cruces para las personas adultas, o la calidad del pavimento para las personas mayores, por lo que cada calle recibe una puntuación y clase según el grupo.
 
 \subsection{Un modelo diferente para cada grupo}
 \label{subsec:perfiles-modelo-por-grupo}
 
-En \textcite{dong2019} se analiza la percepción de la infraestructura peatonal en Harbin (China), con 400 personas encuestadas por grupo y 27 atributos, distinguiendo entre comunidades cerradas y abiertas. Se entrenan \textbf{dos modelos independientes} de \textit{gradient boosting} (\gls{GBDT}), comparando la importancia relativa de cada atributo, y un análisis de simetría de impacto (\gls{IAA}) los clasifica en tres clases ordinales según cómo afectan a la percepción. La importancia de las variables cambia según el grupo: en las comunidades cerradas pesan más las actividades de ocio, el espacio disponible y el mobiliario urbano, y en las abiertas la calidad de la acera, la seguridad del barrio y las actividades de ocio.
-
-\tituloconclusion{Conclusión}
-El procedimiento permite conocer cuáles son las variables que hacen que la clase tienda más a tener un valor u otro, y se puede trasladar a este proyecto, entrenando un modelo para cada perfil, y comparando qué variables tienen más peso en cada uno de los perfiles funcionales.
+En \textcite{dong2019} se analiza la percepción de la infraestructura peatonal en Harbin (China), con 400 personas encuestadas por grupo y 27 atributos, distinguiendo entre comunidades cerradas y abiertas. Se entrenan \textbf{dos modelos independientes} de \textit{gradient boosting} (\gls{GBDT}) y un análisis de simetría de impacto (\gls{IAA}) los clasifica en tres clases ordinales según cómo afectan a la percepción. La importancia cambia según el grupo: en las cerradas pesan más las actividades de ocio, el espacio disponible y el mobiliario urbano, y en las abiertas la calidad de la acera, la seguridad del barrio y las actividades de ocio.
 
 \subsection{Modelo único con varias salidas por grupo}
 \label{subsec:perfiles-multisalida}
 
-Otra alternativa es la utilizada por \textcite{mastelini2019}, en el que se propone utilizar un \textbf{único modelo} que prediga la clase para cada grupo a la vez (denominado \textit{multi-target} o \textit{multi-output}), con el método \gls{MOTC}. \textcite{lin2019} presenta un enfoque similar con el método \gls{MTBR}, una versión extendida de \textit{gradient boosting} con varias salidas. Ambos estudios se describen en el anexo~C (apartado C.2.8).
+Otra alternativa es la de \textcite{mastelini2019}, que propone un \textbf{único modelo} que prediga la clase para cada grupo a la vez (denominado \textit{multi-target} o \textit{multi-output}), con el método \gls{MOTC}. \textcite{lin2019} presenta un enfoque similar con el método \gls{MTBR}, una versión extendida de \textit{gradient boosting} con varias salidas. Ambos estudios se describen en el anexo~C (apartado C.2.8).
 
-\tituloconclusion{Conclusión}
-En ambos estudios se resuelve un problema de regresión, por lo que las variables objetivo son continuas, a diferencia de las clases ordinales de este proyecto. Por lo que no se puede hacer una transferencia directa, pero sí tomarlo como idea.
+Ambos estudios son de regresión, con variable objetivo continua, y no de clases ordinales como este proyecto.
 
 \subsection{Conclusiones}
 \label{subsec:perfiles-conclusiones}
 
 La tabla~C.11 del anexo~C resume cómo lo trata cada uno.
 
-\needspace{6\baselineskip}
 \begin{fichasintesis}{3}{¿Cómo se tiene en cuenta que la accesibilidad cambia según la persona?}{sec:perfiles-arte}{OP1, OP4, OP6, H6}
   \sintesisliteratura{
-    \item Los trabajos revisados coinciden en que cada grupo valora la calle de forma distinta.
+    \item Los trabajos coinciden en que cada grupo valora la calle de otro modo.
     \item Hay tres formas de incorporar los grupos: pesos diferentes por variable, un modelo por grupo, o un único modelo con varias salidas (solo comprobado en regresión).}
   \sintesisdecision{
     \item \sintesisclave{Enfoque} un modelo para cada perfil funcional, ya que no se conocen los pesos de cada variable y el modelo con varias salidas solo se ha probado en regresión.
@@ -222,38 +217,37 @@ La tabla~C.11 del anexo~C resume cómo lo trata cada uno.
 \section{Transferencia de modelos entre ciudades}
 \label{sec:transferencia-ciudades}
 
-Esta sección responde a la pregunta «¿Cómo comprobar que un modelo funciona en otra ciudad?». Se ha considerado no solo evaluar la transferencia \textbf{entre ciudades}, sino también \textbf{dentro de una misma ciudad} (de tramo a calle, de calle a barrio o a ciudad).
+Se revisa cómo comprobar que un modelo funciona en otra ciudad, y también \textbf{dentro de una misma ciudad} (de tramo a calle, de calle a barrio o a ciudad).
 
 \input{capitulos/03-estado-del-arte/figuras/tipos-particion}
 
-Entre los estudios analizados se han encontrado tres estrategias principales: la \textbf{\glslink{particion-aleatoria}{\mbox{partición} \mbox{aleatoria}}}, consistente en dividir al azar qué datos son de entrenamiento o validación; una \textbf{\glslink{validacion-agrupada}{\mbox{validación} \mbox{agrupada}}}, donde se utilizan y agrupan unas calles o áreas para el entrenamiento o test; o la \textbf{\glslink{validacion-entre-ciudades}{\mbox{validación} \mbox{entre} \mbox{ciudades}}}, que consiste en entrenar en una ciudad y probar en otra diferente (figura~\ref{fig:tipos-particion}).
+Se han encontrado tres estrategias: la \textbf{\glslink{particion-aleatoria}{\mbox{partición} \mbox{aleatoria}}}, que divide al azar los datos de entrenamiento y validación; una \textbf{\glslink{validacion-agrupada}{\mbox{validación} \mbox{agrupada}}}, donde se agrupan calles o áreas para entrenar o probar; o la \textbf{\glslink{validacion-entre-ciudades}{\mbox{validación} \mbox{entre} \mbox{ciudades}}}, entrenando en una ciudad y probando en otra (figura~\ref{fig:tipos-particion}).
 
 \subsection{Validación dentro de una ciudad}
 \label{subsec:validacion-dentro}
 
-En primer lugar, \textcite{wu2026} comparan una \textbf{división aleatoria} de entrenamiento (80\,\%) y test (20\,\%) con una división de los tramos \textbf{agrupados por calle}, con una regresión lineal como modelo base y varias técnicas no lineales. La partición aleatoria tuvo más éxito que la agrupada por calle, porque los tramos de la misma calle quedan divididos entre entrenamiento y test y suelen tener puntuaciones similares.
+\textcite{wu2026} comparan una \textbf{división aleatoria} de entrenamiento (80\,\%) y test (20\,\%) con una división de los tramos \textbf{agrupados por calle}. La partición aleatoria tuvo más éxito que la agrupada por calle, porque los tramos de una misma calle, repartidos entre entrenamiento y test, suelen puntuar parecido.
 
-\textcite{mohite2024} sigue una estrategia similar con calles de Nagpur (India), con una división aleatoria sobre calles agrupadas por orientación. Por último, en \textcite{li2024gsv} se realiza el \textbf{entrenamiento en un único distrito} de Taipei, y luego se predice en el resto de distritos.
+\textcite{mohite2024} sigue una estrategia similar en Nagpur (India), con una división aleatoria sobre calles agrupadas por orientación. En \textcite{li2024gsv} se hace el \textbf{entrenamiento en un único distrito} de Taipei y se predice en el resto.
 
 \subsection{Validación entre ciudades}
 \label{subsec:validacion-ciudades}
 
-Los trabajos relacionados con el Project Sidewalk son los que más contribuyen a este tipo de validación, y clasifican la accesibilidad en aceras, en varias ciudades de EE. UU.
+Los trabajos con Project Sidewalk son los principales y clasifican aceras de EE. UU.
 
-En \textcite{duan2022} se analizan imágenes a pie de calle etiquetadas por personas voluntarias, con una estrategia denominada \textbf{\textit{cross-city training}}, de validación entre ciudades. Se compararon dos formas de entrenar: con los datos de una sola ciudad, evaluando sobre otra; y con los datos combinados de las cuatro ciudades. Entrenar con una sola ciudad reducía la precisión al evaluar en otra, mientras que con las ciudades combinadas la mejoraba. Hubo una disminución significativa del \textit{recall} en la ciudad mexicana, que el estudio atribuye a diferencias urbanas con las estadounidenses.
+En \textcite{duan2022} se analizan imágenes a pie de calle etiquetadas por personas voluntarias, con una estrategia denominada \textbf{\textit{cross-city training}}, de validación entre ciudades. Entrenar con una sola ciudad reducía la precisión al evaluar en otra, mientras que combinar las cuatro ciudades la mejoraba. Hubo una disminución significativa del \textit{recall} en la ciudad mexicana, que el estudio atribuye a diferencias urbanas con las estadounidenses.
 
-En \textcite{weld2019} se aplicó la técnica \textbf{\textit{cross-city generalizability}}, con un modelo a partir de ResNet-18 y cuatro estrategias que combinan datos de Washington y de otras ciudades, o aplican \glslink{fine-tuning}{\textit{fine tuning}} sobre el modelo base. El mejor fue el modelo preentrenado, y funcionó mejor la transferencia desde ciudades más grandes.
+En \textcite{weld2019} se aplicó la técnica \textbf{\textit{cross-city generalizability}}, con ResNet-18 y cuatro estrategias que combinan datos de Washington y de otras ciudades, o aplican \glslink{fine-tuning}{\textit{fine tuning}}. El mejor fue el preentrenado, y funcionó mejor desde ciudades grandes.
 
 \subsection{Conclusiones}
 \label{subsec:validacion-conclusiones}
 
 La tabla~C.12 del anexo~C resume la estrategia de validación y las métricas de cada trabajo.
 
-\needspace{6\baselineskip}
 \begin{fichasintesis}{4}{¿Cómo comprobar que un modelo funciona en otra ciudad?}{sec:transferencia-ciudades}{OP5, H4}
   \sintesisliteratura{
-    \item La partición aleatoria sobrestima el rendimiento, porque los tramos de una misma calle quedan repartidos entre entrenamiento y prueba; la \textbf{validación agrupada} (por calles o barrios) parece la más adecuada.
-    \item La transferencia entre ciudades depende de su similitud: combinar datos de varias ciudades unas veces ayuda y otras empeora los resultados, sobre todo si su morfología urbana es distinta.}
+    \item La partición aleatoria sobrestima el rendimiento, porque los tramos de una calle se reparten entre entrenamiento y prueba; la \textbf{validación agrupada} (calles o barrios) parece mejor.
+    \item La transferencia entre ciudades depende de su similitud: combinar ciudades unas veces ayuda y otras empeora los resultados, sobre todo si su morfología urbana es distinta.}
   \sintesisdecision{
     \item \sintesisclave{Escenarios} validación agrupada por calles o barrios dentro de cada ciudad, entrenamiento en una ciudad y prueba en la otra, entre Albacete y Algeciras en ambos sentidos, y entrenamiento con las ciudades mezcladas.
     \item \sintesisclave{Métricas} las mismas de la pregunta~2 en todos los escenarios, para poder compararlos.}
@@ -262,32 +256,29 @@ La tabla~C.12 del anexo~C resume la estrategia de validación y las métricas de
 \section{Extracción de variables desde datos cartográficos}
 \label{sec:datos-cartograficos}
 
-En esta sección se revisa cómo se han utilizado fuentes cartográficas públicas en artículos científicos para extraer información de pendientes y anchuras de las aceras. Se agrupan según la fuente de datos: \textbf{nubes de puntos \gls{LiDAR}}, \textbf{modelos digitales del terreno} y \textbf{cartografía catastral}.
+Se revisa cómo se han extraído pendientes y anchuras de las aceras con \textbf{nubes de puntos \gls{LiDAR}}, \textbf{modelos digitales del terreno} y \textbf{cartografía catastral}.
 
 \subsection{LiDAR}
-Se han encontrado dos estudios que extraen la información a partir de nubes de puntos \gls{LiDAR}. El de \textcite{hossain2026} usó un \gls{LiDAR} aéreo público de alta densidad de EE. UU., combinado con \gls{OSM}~\parencite{openstreetmap} y con la capa DC-GIS Sidewalks, y extrajo las pendientes longitudinal y transversal y las discontinuidades verticales; la anchura no se obtuvo del \gls{LiDAR}, sino de esa capa. El de \textcite{ahmadi2026} utilizó una nube \gls{LiDAR} 3D terrestre de Canadá, segmentada semánticamente en 35 categorías, y extrajo las pendientes longitudinal y transversal y la anchura de la acera, si bien dependía de la calidad de la segmentación previa.
+Dos estudios usan nubes de puntos \gls{LiDAR}. El de \textcite{hossain2026} usó un \gls{LiDAR} aéreo público de alta densidad de EE. UU., combinado con \gls{OSM}~\parencite{openstreetmap} y con la capa DC-GIS Sidewalks, y extrajo las pendientes longitudinal y transversal y las discontinuidades verticales; la anchura no se obtuvo del \gls{LiDAR}, sino de esa capa. El de \textcite{ahmadi2026} utilizó una nube \gls{LiDAR} 3D terrestre de Canadá, y extrajo las pendientes longitudinal y transversal y la anchura de la acera.
 
 \subsection{Modelos digitales del terreno}
-En cuanto a los \glslink{MDT}{modelos digitales del terreno} (\glsxtrshort{MDT}), se ha comprobado que se utilizan principalmente para el cálculo de la pendiente longitudinal. Se muestran dos estudios.
+Los \glslink{MDT}{modelos digitales del terreno} (\glsxtrshort{MDT}) se utilizan sobre todo para la pendiente longitudinal. Se muestran dos estudios.
 \glsunset{MDT}
 
-El primero es el de \textcite{vallsclua2023}, en el que se calcularon la pendiente longitudinal y la anchura de las aceras en Barcelona, combinando el \gls{MDT} del Institut Cartogràfic i Geològic de Catalunya (de 2 m de resolución) con CartoBCN. La anchura se calculó a partir del eje central de los polígonos de acera, y la pendiente longitudinal interpolando las cotas del \gls{MDT}. No se calculó la transversal. El segundo es el de \textcite{cetin2026}, en el que se evaluó la caminabilidad de Isparta (Turquía) y se clasificó la pendiente longitudinal en tres clases (0--5\,\%, 5--10\,\% y más del 10\,\%), combinando un \gls{MDT} con las líneas centrales de las calles de \gls{OSM}, sin calcular la pendiente transversal ni la anchura.
-
-En España, el \gls{IGN} publica el MDT02, con 2 m de resolución~\parencite{pnoa_mdt}.
+El primero es el de \textcite{vallsclua2023}, en el que se calcularon en Barcelona la pendiente longitudinal y la anchura de las aceras, con el \gls{MDT} del Institut Cartogràfic i Geològic de Catalunya (de 2 m) y CartoBCN; no se calculó la transversal. El segundo es el de \textcite{cetin2026}, en el que se evaluó la caminabilidad de Isparta (Turquía) y se clasificó la pendiente longitudinal en tres clases (0--5\,\%, 5--10\,\% y más del 10\,\%), combinando un \gls{MDT} con las líneas centrales de \gls{OSM}, sin transversal ni anchura.
 
 \subsection{Cartografía catastral}
-Por último, se ha buscado si algún estudio ha utilizado la cartografía catastral para obtener la anchura de las aceras. En España, los datos del Catastro se han combinado con \gls{LiDAR} para determinar la altura y el volumen de los edificios en Barcelona, Madrid, Valencia y Zaragoza~\parencite{domingo2023}, y en \textcite{delacruz2026} se utilizaron los datos alfanuméricos, la cartografía vectorial y las imágenes de fachada para clasificar más de 19\,000 edificios de Murcia mediante \textit{deep learning}. En ambos casos, el Catastro se utilizó para obtener datos del edificio, pero no para medir las aceras.
+Se ha buscado si algún estudio ha obtenido la anchura de las aceras con la cartografía catastral. En España, el Catastro se ha combinado con \gls{LiDAR} para determinar la altura y el volumen de los edificios en Barcelona, Madrid, Valencia y Zaragoza~\parencite{domingo2023}, y en \textcite{delacruz2026} se clasificaron más de 19\,000 edificios de Murcia mediante \textit{deep learning} con datos alfanuméricos, cartografía vectorial e imágenes de fachada. En ambos casos se obtuvieron datos del edificio, no de las aceras.
 
 \subsection{Conclusiones}
 \label{subsec:cartografia-conclusiones}
 
 La tabla~C.13 del anexo~C resume las variables que se obtienen en cada trabajo, además de las fuentes que se han utilizado.
 
-La \textbf{anchura de las aceras} solo se ha podido calcular con los polígonos de acera, como en la cartografía municipal de Barcelona, o con \gls{LiDAR} terrestre, como en \textcite{ahmadi2026}, que no está disponible en la cartografía pública española. No se ha encontrado ningún estudio que lo obtenga con la cartografía catastral en España. Esta contiene las fachadas de los edificios, por lo que se podría estimar la anchura entre fachadas, pero no la anchura libre de paso, salvo en los municipios que disponen de las líneas de las aceras~\parencite{catastro_descarga_datos}.
+La \textbf{anchura de las aceras} solo se ha podido calcular con los polígonos de acera, como en la cartografía municipal de Barcelona, o con \gls{LiDAR} terrestre, como en \textcite{ahmadi2026}, que no está disponible en la cartografía pública española. El Catastro contiene las fachadas de los edificios, por lo que se podría estimar la anchura entre fachadas, pero no la anchura libre de paso, salvo en los municipios que disponen de las líneas de las aceras~\parencite{catastro_descarga_datos}.
 
-La estimación de la tabla~C.6 del anexo~C coincide: pendiente longitudinal (80\,\%), cruces a partir del callejero (80\,\%), pendiente transversal (0\,\%) y anchura (25\,\%, solo parcial).
+La estimación de la tabla~C.6 del anexo~C coincide: pendiente longitudinal (80\,\%), cruces a partir del callejero (80\,\%), pendiente transversal (0\,\%) y anchura libre de paso (25\,\%, solo parcial). Este 25\,\% es el del requisito de anchura libre de paso, y no el de toda la dimensión anchura (15\,\% en la tabla~\ref{tab:viabilidad}), que incluye también la altura libre.
 
-\needspace{6\baselineskip}
 \begin{fichasintesis}{5}{¿Qué se puede obtener de la cartografía pública?}{sec:datos-cartograficos}{OS2, H1, H7}
   \sintesisliteratura{
     \item La \textbf{pendiente longitudinal} se calcula a partir del \gls{MDT} o del \gls{LiDAR} aéreo.
@@ -309,15 +300,16 @@ No se ha encontrado ningún trabajo que clasifique la accesibilidad de un tramo 
 
 A diferencia de los trabajos revisados, en este trabajo:
 \begin{itemize}
-  \item \sintesisclave{Variable objetivo} se clasificará la accesibilidad a partir de la clase de accesibilidad, que se supone basada en la normativa, y no de la percepción recogida en encuestas (subsección~\ref{subsec:ml-accesibilidad}).
-  \item \sintesisclave{Variables según su origen} se comparará el rendimiento de los modelos con las variables agrupadas según de dónde se podrían obtener. Los trabajos revisados miden la pérdida al reducir variables pero no según su origen (subsección~\ref{subsec:ml-fiabilidad}).
-  \item \sintesisclave{Transferencia entre ciudades} se evaluará la transferencia entre dos ciudades españolas con escalas y perfiles de diversidad funcional distintos. Los trabajos revisados etiquetan las ciudades con la misma plataforma y el mismo criterio (subsección~\ref{subsec:validacion-ciudades}).
-  \item \sintesisclave{Cartografía pública española} se comprobarán en Albacete y Algeciras las variables que se pueden obtener con datos públicos españoles, como objetivo secundario OS2 (subsección~\ref{subsec:cartografia-conclusiones}).
+  \item \sintesisclave{Variable objetivo} se clasificará la accesibilidad con una clase que se supone basada en la normativa, no con la percepción de encuestas (subsección~\ref{subsec:ml-accesibilidad}).
+  \item \sintesisclave{Variables según su origen} se comparará el rendimiento con las variables agrupadas según dónde se podrían obtener. Los trabajos revisados miden la pérdida al reducir variables, no según su origen (subsección~\ref{subsec:ml-fiabilidad}).
+  \item \sintesisclave{Transferencia entre ciudades} se evaluará entre dos ciudades españolas con escalas y perfiles distintos. Los trabajos revisados etiquetan con la misma plataforma y criterio (subsección~\ref{subsec:validacion-ciudades}).
+  \item \sintesisclave{Cartografía pública española} se comprobarán en ambas ciudades las variables obtenibles con datos públicos españoles (objetivo secundario OS2) (subsección~\ref{subsec:cartografia-conclusiones}).
 \end{itemize}
 
 % ---------------------------------------------------------------------
 % Alcance
 % ---------------------------------------------------------------------
+{\tcbset{breakable}%
 \begin{recuadro}[atencion]{Alcance del trabajo}
   \begin{itemize}
     \item \sintesisclave{Lo que se hace} se entrenarán modelos que reproducen la clase de accesibilidad de cada tramo de Albacete y Algeciras (asignada por ACCESIA en Algeciras, y calculada por el autor en Albacete), y se comprobará si se mantiene el rendimiento sin las dimensiones que solo se pueden obtener in situ.
@@ -325,6 +317,5 @@ A diferencia de los trabajos revisados, en este trabajo:
     \item \sintesisclave{Lo que se simula} se estimará qué dimensiones podrían obtenerse de imágenes aéreas o a pie de calle (tabla~\ref{tab:viabilidad}), se entrenará el modelo solo con ese grupo de dimensiones y con los valores que ya midió ACCESIA in situ, y se comparará con el modelo completo.\par
     Estos resultados serán el mejor caso posible, porque los valores medidos in situ no tienen los errores que habría al extraerlos de imágenes.
   \end{itemize}
-\end{recuadro}
-
-El capítulo siguiente describe la arquitectura del sistema que aplicará estas decisiones.
+\end{recuadro}}
+\endgroup
