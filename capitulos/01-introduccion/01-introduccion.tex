@@ -7,35 +7,18 @@ Cualquier persona puede pasar a lo largo de su vida de ser «normativa» a tener
 
 
 
-En España, según información de 2020, \textbf{4,38 millones de habitantes tenían algún tipo de discapacidad reconocida} (física, visual, auditiva, cognitiva o relacional), lo que representa aproximadamente un 9,5\,\% de la población. Este porcentaje se va acentuando con la edad, alcanzando valores superiores al \textbf{30\,\% en las personas mayores de 65 años} (colectivo que representa un 20\,\% del total y en constante aumento por el envejecimiento demográfico). No se pueden olvidar tampoco las personas con \textbf{\gls{movilidad-reducida-temporal}} (lesiones, uso de muletas o silla de ruedas) ni las \textbf{familias con carritos de bebé}.
-
-Todos estos colectivos representan más de un 30\,\% de la ciudadanía, y reflejan que la problemática de la accesibilidad no solo impacta en ciertos colectivos, sino en amplios grupos de personas en el momento actual, y que \textbf{nos afectará en mayor o menor medida a todos}.
-\citadestacada{La accesibilidad universal es imprescindible para un 10\,\% de la población, para un 40\,\% es necesaria y para el 100\,\% es confortable.}{\textcite{observatorio_accesibilidad_universal}}
+No se pueden olvidar tampoco las personas con \textbf{\gls{movilidad-reducida-temporal}} (lesiones, uso de muletas o silla de ruedas) ni las \textbf{familias con carritos de bebé}. Todos estos colectivos representan más de un 30\,\% de la ciudadanía (figura~\ref{fig:infografia_accesibilidad}), lo que refleja que la problemática de la accesibilidad impacta en amplios grupos de personas y que \textbf{nos afectará en mayor o menor medida a todos}.
 
 De esta necesidad, y con el objetivo de tratar de tirar abajo la deuda accesible de las ciudades, se han redactado varias leyes en la legislación estatal española, de las comunidades autónomas y municipal.
 El marco estatal de referencia es la \textbf{\gls{orden-tma-851-2021} de 23 de julio}, que legisla sobre las \textbf{condiciones básicas de accesibilidad} y no discriminación, y los derechos de utilización de los espacios públicos urbanos.
 
-\input{capitulos/01-introduccion/figuras/ipa-plano}
+Esta normativa obliga como mínimo a las administraciones municipales a elaborar los \textbf{\glspl{PAU}}, planes estratégicos para identificar el estado de las calles, priorizar las intervenciones y comprobar su cumplimiento; a impulsar la \textbf{accesibilidad universal} para todos los tipos de diversidad; y a cumplir unos \textbf{requisitos mínimos} para considerar accesibles las vías urbanas, bajo el concepto de \textbf{Itinerario Peatonal Accesible (IPA)} (figura~\ref{fig:ipa}).
 
-En esta normativa se impone como mínimo a las administraciones municipales:
-\begin{itemize}
-    \item La obligación de elaborar los \textbf{\glspl{PAU}}, planes estratégicos para identificar el estado de las calles, programar y priorizar las intervenciones y comprobar su cumplimiento.
-    \item Impulsar el concepto de \textbf{accesibilidad universal}, no solo pensando en la población con problemas de movilidad, sino atendiendo a todos los tipos de diversidad.
-    \item Establecer los \textbf{requisitos mínimos} para considerar las vías urbanas como accesibles, bajo el concepto de \textbf{Itinerario Peatonal Accesible (IPA)}.
-\end{itemize}
- 
-\input{capitulos/01-introduccion/figuras/ipa-seccion}
-
+\input{capitulos/01-introduccion/figuras/ipa-figura}
 
 A pesar de esta legislación, según los diagnósticos realizados por el IMSERSO, el estado actual de la accesibilidad de las ciudades es bastante negligente. En el año 2005, más del \textbf{16\,\% de aceras eran totalmente inaccesibles} por tener anchos inferiores a lo establecido por ley, y peor aún, más del \textbf{63\,\% de los itinerarios peatonales tenían obstáculos físicos} que dificultan la movilidad de los viandantes. Según el informe de Índice de Accesibilidad e Inclusión de la Fundación ONCE (2022), el \textbf{37\,\%} de las necesidades de accesibilidad en la vía urbana \textbf{siguen incumpliendo la ley}.
 
-La ejecución de los planes de accesibilidad sufre de unos procedimientos excesivamente lentos y costosos, debido a que las inspecciones del equipo técnico deben hacerse de manera presencial y con materiales específicos, lo que conlleva un:
-\begin{itemize}
-    \item \textbf{Coste económico elevado:} por la mano de obra, los desplazamientos y el uso de material, especialmente en localidades más pequeñas.
-    \item \textbf{Rápida caducidad de los diagnósticos:} al ser tan lentos, no se adaptan al crecimiento dinámico de las ciudades, como obras o cambios en el mobiliario urbano.
-    \item \textbf{Procesamiento lento de los datos:} una vez obtenidas las mediciones, los datos se tienen que subir a las plataformas web, en algunos casos inexistentes.
-\end{itemize}
-
+La ejecución de los planes de accesibilidad sufre de unos procedimientos excesivamente lentos y costosos, debido a que las inspecciones del equipo técnico deben hacerse de manera presencial y con materiales específicos, lo que conlleva un \textbf{coste económico elevado}, sobre todo en localidades pequeñas, una \textbf{rápida caducidad de los diagnósticos}, porque al ser tan lentos no se adaptan al crecimiento dinámico de las ciudades, y un \textbf{procesamiento lento de los datos}, que se suben a plataformas web que en algunos casos no existen.
 
 La necesidad de acelerar los planes de accesibilidad es el punto de partida de este proyecto. Para ello, se plantea la utilización de parámetros potencialmente obtenibles a partir de imágenes aéreas y a pie de calle, así como datos cartográficos públicos, como fuente de datos para el diagnóstico de las vías urbanas, utilizando técnicas de inteligencia artificial, construyendo un \textbf{modelo de clasificación de accesibilidad} para la evaluación de las calles de cada ciudad.
 
@@ -44,18 +27,9 @@ Este planteamiento permitirá \textbf{reducir la carga de trabajo, la lentitud y
 \input{capitulos/01-introduccion/figuras/proceso_actual_propuesto}
 
 \section{Motivación personal}
-Mi interés personal a la hora de seleccionar este trabajo parte principalmente de dos motivos. En primer lugar, buscaba realizar un proyecto con\textbf{ carga social} y que tuviera \textbf{aplicación real y humana}, intentando impactar en la mejora de la vida de las personas.
+Mi interés por este trabajo parte de dos motivos. En primer lugar, buscaba un proyecto con \textbf{carga social} y \textbf{aplicación real y humana}, que ayudase a mejorar la vida de las personas. En segundo lugar, quería que estuviese \textbf{relacionado con la accesibilidad}, porque en mi \textbf{círculo más cercano} hay \textbf{personas con diversidad funcional}, como la hipoacusia o problemas de movilidad, y su activismo y su relación con plataformas como \textit{PREDIF} o \textit{Music For All} me han permitido conocer el trabajo de estas \textbf{asociaciones} y el largo camino que queda por recorrer.
 
-En segundo lugar, quería que estuviese \textbf{relacionado con la accesibilidad}, debido a que en mi \textbf{círculo más cercano} cuento con \textbf{personas con diversidad funcional}, como la hipoacusia o problemas de movilidad, y gracias a su activismo y su relación con plataformas de accesibilidad como \textit{PREDIF} o \textit{Music For All}, me ha permitido conocer más de cerca el trabajo que realizan estas \textbf{asociaciones}, y el largo camino que queda por recorrer, además de conocer gente con diferentes diversidades.
-
-Una vez solicitado el proyecto, tuve la mala suerte de \textbf{sufrir una lesión física} en el pie, que me ha obligado durante semanas a \textbf{utilizar silla de ruedas y muletas para desplazarme}.
-
-Esta vivencia personal me ha permitido \textbf{comprender mucho mejor todos los obstáculos} con los que las ciudades nos impiden desplazarnos con autonomía e independencia.
-Además, he podido comprobar que la \textbf{accesibilidad} no es algo estático, sino \textbf{dinámico y dependiente del tiempo}, lo que hace que calles en principio accesibles se transformen en problemáticas.
-
-Un ejemplo es la presencia de cubos de basura depositados en la acera por la noche en el centro de Madrid, que reducen de manera drástica el ancho de las aceras, la disposición de mobiliario urbano, como las marquesinas de autobús de manera que se impida el paso incluso para los viandantes; o el \textbf{incivismo de la sociedad}.
-
-Esta experiencia personal me permitirá ayudar a identificar características y variables a la hora de ejecutar el proyecto.
+Una vez solicitado el proyecto, \textbf{sufrí una lesión física} en el pie que me obligó durante semanas a \textbf{utilizar silla de ruedas y muletas}. Esta vivencia me ha permitido \textbf{comprender mucho mejor los obstáculos} que las ciudades ponen a la autonomía, y comprobar que la \textbf{accesibilidad} es \textbf{dinámica y dependiente del tiempo}, como los cubos de basura que se depositan en la acera por la noche en el centro de Madrid y reducen de manera drástica su ancho. Esta experiencia me ayudará a identificar características y variables durante el proyecto.
 
 \section{Objetivos del trabajo}
 \label{sec:objetivos}
@@ -72,31 +46,17 @@ A continuación se detalla una \textbf{lista de objetivos principales}, que comp
 
 Este listado comprende los objetivos planificados para cubrir obligatoriamente, siendo la columna vertebral del proyecto.
 
-\textbf{OP1. Identificar necesidades y requisitos de accesibilidad universal}
+\textbf{OP1. Identificar necesidades y requisitos de accesibilidad universal.} Analizar las necesidades de movilidad y accesibilidad del espacio público para toda la ciudadanía, teniendo en cuenta la diversidad funcional, y definir los requisitos que garanticen la accesibilidad universal y cumplan el principio de \gls{diseno-para-todos}.
 
-Analizar e identificar las necesidades de movilidad y accesibilidad en el espacio público de los entornos urbanos para toda la ciudadanía —teniendo en cuenta la diversidad funcional (física, auditiva, visual, cognitiva, relacional), así como al resto de la población— con el fin de definir los requisitos que garanticen la accesibilidad universal en el entorno urbano, y cumplan el principio de \gls{diseno-para-todos}.
+\textbf{OP2. Identificar, analizar y preparar los datos.} Recopilar los conjuntos de datos de Albacete y Algeciras, categorizar sus parámetros según puedan obtenerse de fuentes cartográficas públicas, de imágenes aéreas, de imágenes a pie de calle o solo in situ, y prepararlos para el entrenamiento y la evaluación.
 
-\textbf{OP2. Identificar, analizar y preparar los datos}
+\textbf{OP3. Identificar y definir las métricas e indicadores de evaluación de la accesibilidad.} Identificar en la normativa los indicadores de accesibilidad (como la anchura libre de paso), definir la variable objetivo a partir de las puntuaciones y establecer las métricas de evaluación de los modelos.
 
-Recopilar los conjuntos de datos disponibles de las ciudades de Albacete y Algeciras, analizar los parámetros medidos, seleccionar y categorizar aquellos relevantes según puedan obtenerse de fuentes cartográficas públicas, de imágenes aéreas, de imágenes a pie de calle o solo in situ, y preparar los datos para su uso en el entrenamiento y evaluación de los modelos de clasificación.
+\textbf{OP4. Entrenar modelos de aprendizaje automático de clasificación de accesibilidad.} Entrenar modelos de \textit{machine learning} con distintos conjuntos de variables (cartográfico y aéreo, a pie de calle, combinado y completo) y compararlos con un mismo modelo de referencia.
 
-\textbf{OP3. Identificar y definir las métricas e indicadores de evaluación de la accesibilidad}
+\textbf{OP5. Validación de los modelos.} Evaluar de manera cuantitativa las predicciones frente a los registros calculados sobre el terreno, dentro de cada ciudad y entrenando con una y evaluando en la otra.
 
-Analizar la normativa vigente (estatal, autonómica y local) para identificar el conjunto de indicadores cuantitativos y cualitativos (tales como la anchura libre de paso, o criterios necesarios para plataformas únicas), definir la variable objetivo de la clasificación a partir de las puntuaciones de los datos y establecer las fórmulas matemáticas de las métricas con las que se evaluarán los modelos.
-
-\textbf{OP4. Entrenar modelos de aprendizaje automático de clasificación de accesibilidad}
-
-Modelar y entrenar diferentes modelos de \textit{machine learning}, con diferentes conjuntos de características extraídas de los datos recopilados, diferenciando entre las que se puedan obtener potencialmente de fuentes cartográficas públicas o imágenes aéreas, de imágenes a pie de calle, y las que se obtienen directamente de los datos de campo; comparando los conjuntos cartográfico y aéreo, a pie de calle, la combinación de ambos y el completo, con un mismo modelo de referencia.
-
-\textbf{OP5. Validación de los modelos}
-
-Ejecutar el algoritmo sobre los conjuntos de datos de las ciudades piloto, y evaluar de manera cuantitativa el rendimiento de las predicciones obtenidas por el modelo, cruzando los datos contra los registros previamente calculados sobre el terreno, tanto dentro de cada ciudad como entrenando con una y evaluando en la otra.
-
-\textbf{OP6. Interpretación de los resultados}
-
-Responder a las preguntas de investigación planteadas, interpretando los resultados obtenidos en términos de la accesibilidad de las vías urbanas y la efectividad de la selección de características para fuentes cartográficas públicas e imágenes aéreas, imágenes a pie de calle y datos de campo, e identificando qué dimensiones medidas in situ son prescindibles.
-
-\input{capitulos/01-introduccion/figuras/objetivos_mvp}
+\textbf{OP6. Interpretación de los resultados.} Responder a las preguntas de investigación e interpretar los resultados, identificando qué dimensiones medidas in situ son prescindibles.
 
 \subsection{Objetivos secundarios}
 \label{subsec:objetivos-secundarios}
@@ -171,14 +131,16 @@ Utilizando la referencia \textit{Researching Information Systems and Computing} 
 
 Las fases de la investigación basada en diseño (\textit{Design Research}) son:
 \begin{enumerate}
-    \item \textbf{Identificación del problema (\textit{Awareness})}: identificación del problema grave de las ciudades que no cumplen con criterios de accesibilidad universal, análisis de la legislación y buenas prácticas recomendadas por organizaciones accesibles, análisis de los planes de actuación y comprobación de las limitaciones actuales de los procedimientos manuales de verificación de parámetros de accesibilidad, con visitas in situ del personal técnico de los ayuntamientos.
-    \item \textbf{Diseño (\textit{Suggestion}):} análisis de la literatura científica sobre el uso de información tabular de informes de accesibilidad, la reducción de características y la extracción de medidas geométricas de la cartografía pública. Las variables que se podrían obtener de imágenes aéreas y a pie de calle no se extraen de las imágenes, sino que se simulan a partir de las dimensiones de los conjuntos de datos. Propuesta de diseño tecnológica con técnicas de aprendizaje automático y análisis inicial de los datos de Albacete y Algeciras con diversos modelos para cada conjunto de características.
-    \item \textbf{Desarrollo (\textit{Development})}: implementación del sistema informático en Python, incluyendo los modelos y los artefactos web necesarios para cumplir con el diseño planificado.
-    \item \textbf{Evaluación (\textit{Evaluation})}: validación cuantitativa de la precisión de los modelos, comparándolo con los datos disponibles de ambas ciudades, lo que se conoce como \gls{ground-truth} en la ciencia de datos. Así como respuesta a las preguntas de investigación planteadas.
-    \item \textbf{Conclusión (\textit{Conclusion})}: documentación de los resultados obtenidos, hipótesis confirmadas o refutadas, listado de variables recomendadas para futuros estudios de extracción de imágenes; aprendizajes y dificultades encontradas durante la realización del trabajo, así como enumeración de futuras líneas de ampliación.
+    \item \textbf{Identificación del problema (\textit{Awareness})}: el problema de las ciudades que no cumplen criterios de accesibilidad universal, la legislación y las buenas prácticas, los planes de actuación y las limitaciones de la verificación manual con visitas in situ.
+    \item \textbf{Diseño (\textit{Suggestion})}: análisis de la literatura sobre información tabular de informes de accesibilidad, reducción de características y extracción de medidas geométricas de la cartografía pública, y propuesta de diseño con aprendizaje automático y análisis inicial de los datos de Albacete y Algeciras. Las variables que se podrían obtener de imágenes aéreas y a pie de calle no se extraen de las imágenes, sino que se simulan a partir de las dimensiones de los conjuntos de datos.
+    \item \textbf{Desarrollo (\textit{Development})}: implementación en Python de los modelos y de los artefactos web necesarios.
+    \item \textbf{Evaluación (\textit{Evaluation})}: validación cuantitativa de los modelos con los datos de ambas ciudades (\gls{ground-truth}) y respuesta a las preguntas de investigación.
+    \item \textbf{Conclusión (\textit{Conclusion})}: resultados, hipótesis confirmadas o refutadas, variables recomendadas para futuros estudios de extracción de imágenes, dificultades y líneas futuras.
 \end{enumerate}
 
 \input{capitulos/01-introduccion/figuras/metodologia_ciclo}
+
+
 
 \subsection{Metodología de ingeniería de software}
 El trabajo se ha organizado con una metodología ágil con \gls{kanban} y control de versiones en \gls{github}. La metodología y el stack tecnológico se recogen en el anexo~A.
@@ -191,57 +153,20 @@ El calendario, el diagrama de Gantt y la matriz de riesgos con sus planes de con
 
 \section{Breve sumario de productos obtenidos}
 
-Los productos que se obtendrán tras la ejecución del proyecto se detallan a continuación, distinguiendo los entregables del MVP de los secundarios (tabla~\ref{tab:productos2}):
-
-\begingroup
-\small
-\renewcommand{\arraystretch}{1.15}
-\begin{longtable}{>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-5.5cm-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.9cm}}
-\caption{Productos del proyecto.}\label{tab:productos2}\\
-\toprule
-\cabeceratabla
-    Código & Producto & Formato & WP \\
-\midrule
-\endfirsthead
-\toprule
-\cabeceratabla
-    Código & Producto & Formato & WP \\
-\midrule
-\endhead
-\bottomrule
-\endfoot
-\bottomrule
-\multicolumn{4}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\notatabla{\textsuperscript{*}\,Productos secundarios: se desarrollarán si el calendario lo permite.}}
-\endlastfoot
-\multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Producto mínimo viable (MVP)} \\
-    P1 & Conjunto de datos limpio y preparado de las vías urbanas de Albacete y Algeciras, con su diccionario de datos. & Dataset & WP3.1 \\
-    P2 & Repositorio en GitHub con el código de preparación de datos, selección de características y entrenamiento de los modelos de clasificación de accesibilidad. & Código & WP3.2--3.3 \\
-    P3 & Comparativa de modelos y de conjuntos de variables (cartográficas y aéreas, a pie de calle y de campo), con evaluación de los mismos y rendimiento entre ciudades. & Resultados y código & WP3.4--3.5 \\
-    P4 & Análisis e interpretación de los resultados frente a las hipótesis, indicando qué variables sirven para poder clasificar la accesibilidad. & Informe & WP3.6 \\
-\midrule
-\multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Productos secundarios\textsuperscript{*}} \\
-    P5 & Capa de calles clasificadas integrada en el callejero municipal. & Capa GIS & WP3.7 \\
-    P6 & Visor GIS interactivo con los resultados. & Aplicación web & WP3.8 \\
-    P7 & Variables reales obtenidas de cartografía pública en Albacete y Algeciras y su comparación con la estimación. & Código e informe & WP3.9 \\
-\midrule
-\multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Entregables académicos} \\
-    P8  & Memoria del TFM. & PDF & WP4 \\
-    P9  & Presentación en vídeo. & Vídeo & WP5 \\
-\end{longtable}
-\endgroup
+Los productos del proyecto son el conjunto de datos limpio, el repositorio con el código y la comparativa de modelos y conjuntos de variables, junto con el análisis de las hipótesis (MVP), y, como secundarios, la capa de calles clasificadas, el visor GIS y las variables obtenidas de cartografía pública. Se detallan en la tabla~A.3 del anexo~A.
 
 \section{Descripción de los otros capítulos}
 
 La estructura de la memoria tendrá los siguientes capítulos, coincidiendo en orden con las entregas estipuladas en el portal de la universidad:
 
 \begin{enumerate}
-    \item \textbf{Introducción y contexto del proyecto:} define el contexto y la motivación, la normativa legal, los objetivos, la metodología y la planificación.
-    \item \textbf{Características de vías accesibles. Marco legal y normativo:} recoge la legislación vigente, las características de las vías accesibles y los perfiles de diversidad funcional, el análisis exploratorio de los datos y la viabilidad de obtener cada dimensión.
-    \item \textbf{Estado del arte:} analiza el estado del arte sobre la evaluación de la accesibilidad urbana, los modelos de aprendizaje automático para clasificarla, los perfiles de usuario, la transferencia entre ciudades y la extracción de variables de datos cartográficos.
-    \item \textbf{Arquitectura del sistema:} describe el flujo de los datos y sus módulos, desde la ingesta y unificación hasta el entrenamiento, la evaluación y la interpretación de los modelos, así como los componentes secundarios.
-    \item \textbf{Diseño e implementación de los algoritmos:} contiene los datos de entrada, la división de los datos y las métricas, los modelos y experimentos con su hiperparametrización, la sensibilidad a errores de extracción, la sustitución de variables cartográficas (OS2 y H7) y la reproducibilidad.
-    \item \textbf{Resultados y evaluación:} presenta los resultados de la matriz de experimentos y el contraste de las hipótesis, el análisis de sensibilidad al umbral de viabilidad y a los errores de extracción, una discusión y las limitaciones del trabajo.
-    \item \textbf{Conclusiones y trabajos futuros:} recoge las conclusiones y las líneas futuras de trabajo.
+    \item \textbf{Introducción:} contexto, motivación, normativa, objetivos, metodología y planificación.
+    \item \textbf{Características de vías accesibles:} legislación, perfiles, datos y viabilidad.
+    \item \textbf{Estado del arte:} evaluación de la accesibilidad, modelos y variables cartográficas.
+    \item \textbf{Arquitectura del sistema:} flujo de los datos y módulos.
+    \item \textbf{Diseño e implementación:} datos, métricas, modelos y experimentos.
+    \item \textbf{Resultados y evaluación:} contraste de las hipótesis, sensibilidad, discusión y limitaciones.
+    \item \textbf{Conclusiones y trabajos futuros.}
 \end{enumerate}
 
 \section{Uso de inteligencia artificial generativa}
