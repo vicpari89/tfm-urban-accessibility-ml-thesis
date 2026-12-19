@@ -1,0 +1,144 @@
+\section{Preparación de los datos}
+\label{anx:datos}
+
+Este apartado recoge el detalle de la limpieza, la integración con las geometrías y la unificación de los datos de la subsección 4.2 de la memoria.
+
+\subsection{Limpieza, integración y normalización}
+\label{anx:datos-limpieza}
+
+Los conjuntos de datos se limpian y transforman durante el análisis exploratorio, en los \textit{notebooks} del repositorio, y después en código con el comando \texttt{make data}.
+
+\noindent\textbf{Limpieza de datos.}
+
+\begin{itemize}
+  \item \textbf{Algeciras (\textit{notebook} 0.01):} de un \textit{dataset} inicial de 610 filas, se eliminan las 104 filas de totales y de totales por barriada (quedan 506 calles) y 2 columnas vacías. Se convierten las puntuaciones y el presupuesto a numéricos, y se separan el nombre base de la calle y el número de tramo. Salida: calles limpias de Algeciras (valores separados por comas, CSV): \texttt{algeciras\_streets\_cleaned.csv}.
+  \item \textbf{Albacete (\textit{notebook} 0.02):} se carga el volcado \textit{Structured Query Language} (SQL) de 916 filas, se eliminan 34 columnas de fotografías y enlaces y la de municipio, se limitan a 100 cinco puntuaciones que lo superaban y se añaden el nombre base de la calle, el tramo y la zona. Salida: calles limpias de Albacete (CSV): \texttt{albacete\_streets\_cleaned.csv}.
+\end{itemize}
+
+\noindent\textbf{Integración con geometrías.}
+
+\begin{itemize}
+  \item \textbf{Algeciras (\textit{notebook} 0.03):} se une el \textit{Keyhole Markup Language} (KML) por la referencia de la calle (285 de 506 calles) y se completa el resto con OpenStreetMap (OSM). Salida: calles de Algeciras con geometría (GeoJSON): \texttt{algeciras\_streets\_geo.geojson}.
+  \item \textbf{Albacete (\textit{notebook} 0.04):} se une el GeoJSON por la referencia de la calle (se fusionan las 14 filas repetidas y 12 calles quedan sin geometría) y se asigna el barrio a partir de las letras de la zona y el catálogo de barrios de la ciudad. Salida: calles de Albacete con geometría (GeoJSON): \texttt{albacete\_streets\_geo.geojson}. Así como actualización de las calles limpias de Albacete.
+\end{itemize}
+
+\noindent\textit{Zonas y barrios.} En Algeciras el barrio viene en los datos (la columna \texttt{Barriada}, con 44 barriadas). En Albacete no, pero las letras de la referencia identifican 27 zonas, y comparando manualmente sus iniciales con el mapa general de barrios del ayuntamiento \parencite{cartoteca_barrios_albacete_2016} se han asignado 25 barrios. Las zonas X e Y no se han podido relacionar con ningún barrio y conservan su letra.
+
+\noindent\textbf{Normalización y unificación.}
+
+\begin{itemize}
+  \item \textbf{Comparación y unificación (\textit{notebook} 0.05):} se normalizan nombres, escalas, tipos de diversidad y categorías y se calculan las clases. Salida: conjunto unificado, y perfiles de Albacete (CSV): \texttt{streets\_unified.csv} y \texttt{albacete\_profiles.csv}.
+\end{itemize}
+
+\subsection{Columnas del conjunto unificado}
+\label{anx:datos-columnas}
+
+Para trabajar con ambas ciudades a la vez, se unifican sus columnas en un único conjunto de datos, cuya correspondencia se muestra en la tabla~\ref{tab:columnas-unificadas}.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}p{\dimexpr(\textwidth-7.5cm-8\tabcolsep)/2\relax} >{\raggedright\arraybackslash}p{\dimexpr(\textwidth-7.5cm-8\tabcolsep)/2\relax}}
+  \caption{Columnas del conjunto de datos unificado de Albacete y Algeciras.}\label{tab:columnas-unificadas}\\
+  \toprule
+  \cabeceratabla
+  \textbf{Concepto} & \textbf{Columna unificada} & \textbf{Algeciras} & \textbf{Albacete} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \cabeceratabla
+  \textbf{Concepto} & \textbf{Columna unificada} & \textbf{Algeciras} & \textbf{Albacete} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \multicolumn{4}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\notatabla{Fuente: elaboración propia a partir de los conjuntos de datos de Albacete y Algeciras.}}
+  \endlastfoot
+    \multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Identificación y localización} \\
+    Ciudad (nueva, para unir los datos) & \texttt{ciudad} & -- & -- \\
+    \cmidrule(lr){1-4}
+    Identificador del tramo (único dentro de cada ciudad) & \texttt{id\_tramo} & \texttt{REFERENCIA} & \texttt{REFER} \\
+    \cmidrule(lr){1-4}
+    Nombre de la calle & \texttt{nombre\_calle} & \texttt{NOMBRE} & \texttt{NOMBRE} \\
+    \cmidrule(lr){1-4}
+    Nombre de la calle sin la marca de tramo & \texttt{nombre\_calle\_base} & \texttt{NOMBRE} sin la marca de tramo & \texttt{NOMBRE} sin la marca de tramo \\
+    \cmidrule(lr){1-4}
+    Tramo de la calle (número) & \texttt{tramo} & Letra final de \texttt{REFERENCIA} o marca del nombre & Número del final de \texttt{NOMBRE} \\
+    \cmidrule(lr){1-4}
+    Barrio & \texttt{barrio} & \texttt{Barriada} & Cruzado con mapa de barrios  \\
+    \cmidrule(lr){1-4}
+    Zona & \texttt{zona} & -- & Letras de \texttt{REFER} \\
+    \midrule
+    \multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Tipología y actuación} \\
+    Tipología de la vía & \texttt{tipologia\_via} & \texttt{TIPOLOGÍA} & \texttt{TIPOLACT} \\
+    \cmidrule(lr){1-4}
+    Propuesta de actuación & \texttt{propuesta\_actuacion} & \texttt{PROPUESTA} & \texttt{PROPACT} \\
+    \cmidrule(lr){1-4}
+    Presupuesto & \texttt{presupuesto\_euros} & \texttt{PRESUPUESTO} & \texttt{PRESUP} \\
+    \midrule
+    \multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Puntuaciones y clase} \\
+    Puntuación total & \texttt{puntuacion\_total} & \texttt{PUNT\_TOTAL} & \texttt{ACCGLOBAL} \\
+    \cmidrule(lr){1-4}
+    Puntuación total de un tipo de diversidad & \texttt{puntuacion\_total\_*} & \texttt{PUNT\_TOTAL\_FU} & Media de \texttt{GLOBALSR} y \texttt{GLOBALMR} \\
+    \cmidrule(lr){1-4}
+    Puntuación global de una dimensión & \texttt{puntuacion\_*\_global} & \texttt{PUNT\_PEND\_GB} & \texttt{GLOBALPEND} \\
+    \cmidrule(lr){1-4}
+    Puntuación de una dimensión y un tipo de diversidad & \texttt{puntuacion\_*\_*} & \texttt{PUNT\_PEND\_FU} & Media de \texttt{PENDIENTESR} y \texttt{PENDIENTEMR} \\
+    \cmidrule(lr){1-4}
+    Clase de accesibilidad total & \texttt{clase\_total} & \texttt{PIC\_TOTAL} & Calculada a partir de \texttt{ACCGLOBAL} \\
+\end{longtable}
+\endgroup
+
+\medskip
+\noindent\textit{Cómo leer la tabla.}
+\begin{itemize}
+  \item \textbf{Columnas \texttt{puntuacion\_*\_*}:} el primer comodín es una de las dimensiones (pendiente, anchura, pavimento, cruces, señalización, iluminación y mobiliario) y el segundo uno de los tipos de diversidad (funcional, sensorial y cognitiva).
+  \item \textbf{Escala:} las puntuaciones están normalizadas a la escala de 0 a 1.
+  \item \textbf{Tipos de diversidad en Albacete:} para unificarlos, funcional es la media de silla de ruedas y movilidad reducida, sensorial la media de visión e hipoacusia, y cognitiva es la de diversidad cognitiva.
+  \item \textbf{Transporte:} solo está puntuado en Albacete, por lo que se deja fuera del conjunto unificado.
+  \item \textbf{Tramo:} identifica la parte de una calle que está dividida (por ejemplo, la letra B de Algeciras es el tramo 2), y es nulo si la calle no tiene marca de tramo.
+\end{itemize}
+
+\noindent\textit{Clase de accesibilidad de Albacete.} La clase de Albacete la ha añadido el autor para disponer de clases de accesibilidad en ese conjunto de datos, con los mismos cortes sobre su escala de 0 a 100 (C por debajo de 33,3, B entre 33,3 y 66,7, y A a partir de 66,7), a partir de \texttt{ACCGLOBAL}. Se ha intentado seguir un criterio común, el de Algeciras, puesto que este análisis es posterior al de Albacete y, por tanto, representa el criterio más reciente de la empresa.
+
+\section{Productos del proyecto}\label{anx:productos}
+
+Los productos que se obtendrán tras la ejecución del proyecto se detallan a continuación, distinguiendo los entregables del MVP de los secundarios (tabla~\ref{tab:productos2}):
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-5.5cm-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}p{1.9cm}}
+\caption{Productos del proyecto.}\label{tab:productos2}\\
+\toprule
+\cabeceratabla
+    Código & Producto & Formato & WP \\
+\midrule
+\endfirsthead
+\toprule
+\cabeceratabla
+    Código & Producto & Formato & WP \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\multicolumn{4}{p{\dimexpr\textwidth-2\tabcolsep\relax}}{\notatabla{\textsuperscript{*}\,Productos secundarios: se desarrollarán si el calendario lo permite.}}
+\endlastfoot
+\multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Producto mínimo viable (MVP)} \\
+    P1 & Conjunto de datos limpio y preparado de las vías urbanas de Albacete y Algeciras, con su diccionario de datos. & Dataset & WP3.1 \\
+    P2 & Repositorio en GitHub con el código de preparación de datos, selección de características y entrenamiento de los modelos de clasificación de accesibilidad. & Código & WP3.2--3.3 \\
+    P3 & Comparativa de modelos y de conjuntos de variables (cartográficas y aéreas, a pie de calle y de campo), con evaluación de los mismos y rendimiento entre ciudades. & Resultados y código & WP3.4--3.5 \\
+    P4 & Análisis e interpretación de los resultados frente a las hipótesis, indicando qué variables sirven para poder clasificar la accesibilidad. & Informe & WP3.6 \\
+\midrule
+\multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Productos secundarios\textsuperscript{*}} \\
+    P5 & Capa de calles clasificadas integrada en el callejero municipal. & Capa GIS & WP3.7 \\
+    P6 & Visor GIS interactivo con los resultados. & Aplicación web & WP3.8 \\
+    P7 & Variables reales obtenidas de cartografía pública en Albacete y Algeciras y su comparación con la estimación. & Código e informe & WP3.9 \\
+\midrule
+\multicolumn{4}{l}{\sffamily\footnotesize\bfseries\color{uoc-azul}Entregables académicos} \\
+    P8  & Memoria del TFM. & PDF & WP4 \\
+    P9  & Presentación en vídeo. & Vídeo & WP5 \\
+\end{longtable}
+\endgroup

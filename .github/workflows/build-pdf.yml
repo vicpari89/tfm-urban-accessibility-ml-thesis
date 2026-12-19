@@ -24,7 +24,7 @@ jobs:
 
     - name: Build PDF
       run: |
-        latexmk -pdf -interaction=nonstopmode TFM_Victor_Pariente_Gonzalez.tex TFM_Anexos.tex TFM_Anexo_C.tex
+        latexmk -pdf -interaction=nonstopmode TFM_Victor_Pariente_Gonzalez.tex TFM_Anexo_A.tex TFM_Anexo_B.tex TFM_Anexo_C.tex TFM_Anexo_D.tex
 
     - name: Upload PDF as Release Asset
       uses: softprops/action-gh-release@v2
@@ -32,8 +32,10 @@ jobs:
       with:
         files: |
           build/TFM_Victor_Pariente_Gonzalez.pdf
-          build/TFM_Anexos.pdf
+          build/TFM_Anexo_A.pdf
+          build/TFM_Anexo_B.pdf
           build/TFM_Anexo_C.pdf
+          build/TFM_Anexo_D.pdf
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -43,8 +45,10 @@ jobs:
         name: TFM-PDF
         path: |
           build/TFM_Victor_Pariente_Gonzalez.pdf
-          build/TFM_Anexos.pdf
+          build/TFM_Anexo_A.pdf
+          build/TFM_Anexo_B.pdf
           build/TFM_Anexo_C.pdf
+          build/TFM_Anexo_D.pdf
         retention-days: 30
 
     - name: Publish PDF in the "latest" release
@@ -53,6 +57,6 @@ jobs:
         gh release view latest >/dev/null 2>&1 || gh release create latest \
           --prerelease --target main --title "PDF más reciente" \
           --notes "PDF compilado automáticamente a partir de la última versión de main."
-        gh release upload latest build/TFM_Victor_Pariente_Gonzalez.pdf build/TFM_Anexos.pdf build/TFM_Anexo_C.pdf --clobber
+        gh release upload latest build/TFM_Victor_Pariente_Gonzalez.pdf build/TFM_Anexo_A.pdf build/TFM_Anexo_B.pdf build/TFM_Anexo_C.pdf build/TFM_Anexo_D.pdf --clobber
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

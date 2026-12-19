@@ -1,0 +1,69 @@
+\tikzset{
+  perfent/.style={arqbase, fill=arq-datos, minimum width=34mm, minimum height=6mm,
+                  inner sep=2pt, font=\sffamily\scriptsize},
+  perfpeso/.style={arqbase, fill=flujo-decision, draw=acc-deficiente, minimum width=9mm,
+                   minimum height=5.5mm, inner sep=1pt, font=\sffamily\scriptsize},
+  perfmod/.style={arqmodulo, minimum width=9mm, minimum height=5.5mm, inner sep=1pt,
+                  font=\sffamily\scriptsize},
+  perfclase/.style={arqbase, fill=uoc-azul, text=papel, minimum width=9mm, minimum height=5.5mm,
+                    inner sep=1pt, font=\sffamily\scriptsize\bfseries},
+  perfcont/.style={arqbase, fill=papel, draw=serie-2, line width=\trazo, rounded corners=2.8mm,
+                   minimum width=9mm, minimum height=5.5mm, inner sep=1pt, font=\sffamily\scriptsize},
+  perfnota/.style={etiqueta, align=center, font=\sffamily\tiny},
+}
+
+% Tres esquemas en una sola figura (antes figuras 3.2, 3.3 y 3.4 independientes)
+\begin{figure}[!t]
+  \centering
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=2mm]
+      \node[perfent] (e) {Indicadores de la calle};
+      \node[perfpeso, below=6mm of e] (w2) {$w_2$};
+      \node[perfpeso, left=of w2] (w1) {$w_1$};
+      \node[perfpeso, right=of w2] (w3) {$w_3$};
+      \node[perfclase, below=5mm of w1] (c1) {G$_1$};
+      \node[perfclase, below=5mm of w2] (c2) {G$_2$};
+      \node[perfclase, below=5mm of w3] (c3) {G$_3$};
+      \foreach \i in {1,2,3} {\draw[relacion] (e.south) -- (w\i.north); \draw[relacion] (w\i) -- (c\i);}
+      \node[perfnota, right=1mm of w3] {pesos};
+      \node[perfnota, right=1mm of c3] {clase};
+    \end{tikzpicture}
+    \caption{Pesos $w_i$ por grupo.}
+    \label{fig:perfiles-pesos}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=2mm]
+      \node[perfent] (e) {Variables de la calle};
+      \node[perfmod, below=6mm of e] (m2) {M$_2$};
+      \node[perfmod, left=of m2] (m1) {M$_1$};
+      \node[perfmod, right=of m2] (m3) {M$_3$};
+      \node[perfclase, below=5mm of m1] (c1) {G$_1$};
+      \node[perfclase, below=5mm of m2] (c2) {G$_2$};
+      \node[perfclase, below=5mm of m3] (c3) {G$_3$};
+      \foreach \i in {1,2,3} {\draw[relacion] (e.south) -- (m\i.north); \draw[relacion] (m\i) -- (c\i);}
+      \node[perfnota, right=1mm of m3] {modelos};
+      \node[perfnota, right=1mm of c3] {clase};
+    \end{tikzpicture}
+    \caption{Un modelo M$_i$ por grupo.}
+    \label{fig:perfiles-modelos}
+  \end{subfigure}\hfill
+  \begin{subfigure}[t]{0.32\textwidth}
+    \centering
+    \begin{tikzpicture}[node distance=2mm]
+      \node[perfent] (e) {Variables};
+      \node[perfmod, below=6mm of e, minimum width=34mm] (m) {Modelo \textit{multi-target}};
+      \node[perfcont, below=5mm of m] (y2) {$\hat{y}_2$};
+      \node[perfcont, left=of y2] (y1) {$\hat{y}_1$};
+      \node[perfcont, right=of y2] (y3) {$\hat{y}_3$};
+      \draw[relacion] (e) -- (m);
+      \foreach \i in {1,2,3} {\draw[relacion] (m.south -| y\i) -- (y\i);}
+      \node[perfnota, right=1mm of y3] {valores\\continuos};
+    \end{tikzpicture}
+    \caption{Una salida $\hat{y}_i$ por grupo.}
+    \label{fig:perfiles-multisalida}
+  \end{subfigure}
+  \caption{Formas de tratar los grupos de diversidad funcional. G$_i$ es la clase de cada grupo.}
+  \label{fig:perfiles-esquemas}
+\end{figure}

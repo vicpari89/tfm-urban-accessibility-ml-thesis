@@ -1,10 +1,12 @@
 \documentclass[IB]{TFUOC}
 
 \usepackage[bibliografia,tabla]{tfm-estilo}
-\addbibresource{referencias.bib}
+\input{comun}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{needspace}
 \usepackage{float}
 \usepackage[spanish]{babel}
 \usepackage{xr-hyper}
@@ -12,19 +14,19 @@
 \hypersetup{colorlinks=true, linkcolor=acc-accesible, citecolor=uoc-azul, urlcolor=uoc-azul}
 \externaldocument{build/TFM_Victor_Pariente_Gonzalez}[TFM_Victor_Pariente_Gonzalez.pdf]
 
-\title{Anexos: Modelo de clasificación de la accesibilidad de las vías urbanas a partir de parámetros extraíbles de imágenes}
-\titcrt{Anexos}
+\title{Anexo A. Modelo de clasificación de la accesibilidad de las vías urbanas a partir de variables potencialmente extraíbles de imágenes y cartografía pública}
+\titcrt{Anexo A}
 \author{Víctor Pariente González}
-\date{24 de septiembre de 2026}
+\date{\fechaentrega}
 
 \begin{document}
 
 \begin{titlepage}
   \centering
   \vspace*{3cm}
-  {\Large\color{uoc-azul}\bfseries Anexos A y B\par}
+  {\Large\color{uoc-azul}\bfseries Anexo A\par}
   \vspace{1cm}
-  {\large Modelo de clasificación de la accesibilidad de las vías urbanas a partir de parámetros extraíbles de imágenes\par}
+  {\large Modelo de clasificación de la accesibilidad de las vías urbanas a partir de variables potencialmente extraíbles de imágenes y cartografía pública\par}
   \vspace{1.5cm}
   Víctor Pariente González\par
   Máster en Ciencia de Datos, UOC\par
@@ -36,17 +38,7 @@
 
 \appendix
 \input{capitulos/appendix/appendix-repositorios}
-
-\chapter{Material complementario}
-\label{anx:material}
-
-Este anexo recoge el material de apoyo de la memoria, que son los requisitos de accesibilidad, las figuras y tablas del capítulo 6 y otras métricas de los modelos.
-\\
-
-\input{capitulos/appendix/appendix-requisitos}
-\input{capitulos/appendix/appendix-figuras-cap6}
-\input{capitulos/appendix/appendix-metricas}
-
-\printbibliography[heading=bibintoc]
+\input{capitulos/appendix/appendix-planificacion}
+\input{capitulos/appendix/appendix-datos}
 
 \end{document}

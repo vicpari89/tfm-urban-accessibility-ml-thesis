@@ -3,37 +3,19 @@
 % Ajustes de flotantes y párrafos solo para este capítulo: los gráficos y tablas conviven con el texto
 % (sin páginas casi solo de flotantes) y los párrafos no se parten salvo necesidad.
 \renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.85}
-\clubpenalty=10000 \widowpenalty=10000 \interlinepenalty=2500
+\clubpenalty=10000 \widowpenalty=10000 \interlinepenalty=0
 
-En este capítulo se presentan los resultados de la matriz de experimentos (subsección~\ref{subsec:dis-matriz-experimentos}) y el contraste de las hipótesis (tabla~\ref{tab:hipotesis}).
-\\
-
-Primero se contrastan H1, H2 y H5 (sección~\ref{sec:res-conjuntos-hipotesis}), H4 (sección~\ref{sec:res-transferencia-h4}) y H6 (sección~\ref{sec:res-importancia}). Después se analiza la sensibilidad al umbral de viabilidad y H3 (sección~\ref{sec:res-sensibilidad-umbral}) y a los errores de extracción (sección~\ref{sec:res-ruido}). Por último, se contrasta H7 con la pendiente del MDT02 (sección~\ref{sec:res-h7}).
-\\
+En este capítulo se presentan los resultados de la matriz de experimentos (subsección~\ref{subsec:dis-matriz-experimentos}) y el contraste de las hipótesis (tabla~\ref{tab:hipotesis}). Se resume el contraste (sección~\ref{sec:res-resumen}) y se discuten los resultados y las limitaciones (sección~\ref{sec:res-discusion}).
 
 \section{Conjuntos de variables y contraste de H1, H2 y H5}
 \label{sec:res-conjuntos-hipotesis}
 
-En esta sección se contrastan las hipótesis H1, H2 y H5 (tabla~\ref{tab:hipotesis}), que se recuerdan a continuación.
-\\
-
-\begin{recuadro}[hipotesis]{H1, H2 y H5}
-\begin{itemize}
-    \item \textbf{H1}: utilizando únicamente variables que se puedan obtener potencialmente a partir de fuentes cartográficas públicas o de imágenes aéreas, se clasifica la accesibilidad con un rendimiento suficiente, similar a cuando se evalúa con todos los parámetros.
-    \item \textbf{H2}: lo mismo, utilizando únicamente variables que se puedan obtener potencialmente a partir de imágenes a pie de calle.
-    \item \textbf{H5}: las dimensiones que exigen recogida y traslado \textit{in situ} no son necesarias para obtener un modelo de calidad suficiente.
-\end{itemize}
-Se refutan si el rendimiento es claramente inferior al del modelo con todas las variables.
-\end{recuadro}
+En esta sección se contrastan las hipótesis H1 (variables cartográficas y aéreas), H2 (variables a pie de calle) y H5 (sin las dimensiones que exigen recogida \textit{in situ}) de la tabla~\ref{tab:hipotesis}. Se refutan si el rendimiento es claramente inferior al del modelo con todas las variables.
 
 \subsection{Cómo se contrasta}
 \label{subsec:res-lectura}
 
-Se sigue el criterio descrito en la subsección~\ref{subsec:dis-matriz-experimentos}. Una hipótesis se refuta en un caso cuando la F1 macro del conjunto de variables que se evalúa es inferior al \textbf{80\,\%} de la del conjunto completo, con el mismo modelo, la misma estrategia y el mismo perfil. Cada hipótesis tiene 12 casos (3 estrategias por 4 perfiles) y se evalúa con los 4 modelos.
-\\
-
-La matriz con los hiperparámetros \textbf{ajustados} es la principal, y la de los hiperparámetros por defecto se utiliza como comprobación (sección~\ref{sec:dis-hiperparametrizacion}). No se elige ningún modelo según el resultado en el test.
-\\
+Se sigue el criterio de la subsección~\ref{subsec:dis-matriz-experimentos}: una hipótesis se refuta en un caso cuando la F1 macro del conjunto que se evalúa es inferior al \textbf{80\,\%} de la del conjunto completo, con el mismo modelo, estrategia y perfil. Cada hipótesis tiene 12 casos y se evalúa con los 4 modelos. La matriz con los hiperparámetros \textbf{ajustados} es la principal, y la de los hiperparámetros por defecto es una comprobación (sección~\ref{sec:dis-hiperparametrizacion}).
 
 \begin{recuadro}[definicion]{Estados de un caso}
 Para cada caso, el resultado puede ser de 3 tipos:
@@ -42,21 +24,19 @@ Para cada caso, el resultado puede ser de 3 tipos:
     \item \textbf{Refutada}, si quedan por debajo del 80\,\% los 4 modelos.
     \item \textbf{Depende del modelo} en el resto de casos (algunas refutadas, otras no refutadas).
 \end{itemize}
-Solo los dos primeros son conclusiones robustas, debido a que se cumplen de la misma manera en todos los modelos.
+Solo los dos primeros son conclusiones robustas, porque se cumplen en todos los modelos.
 \end{recuadro}
 
-Todos los resultados de esta sección son con el umbral de viabilidad del 50\,\%, que es subjetivo. Si se mantienen con otros umbrales se trata en la sección~\ref{sec:res-sensibilidad-umbral}, junto con la hipótesis H3. Con este umbral, el conjunto combinado tiene las mismas dimensiones que el de calle (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que sus resultados son idénticos.
-\\
+Todos los resultados de esta sección son con el umbral de viabilidad del 50\,\%, que es subjetivo. Si se mantienen con otros umbrales se trata en la sección~\ref{sec:res-sensibilidad-umbral}, junto con la hipótesis H3. Con este umbral, el conjunto combinado coincide con el de calle (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que sus resultados son idénticos.\looseness=-1
 
 \subsection{Rendimiento por conjunto de variables}
 \label{subsec:res-rendimiento-conjunto}
 
-La tabla~\ref{tab:res-f1-conjunto} muestra la F1 macro media en test de cada conjunto de variables y modelo, con los hiperparámetros ajustados y por defecto, que es la media de todas las estrategias, perfiles y pliegues.
-\\
+La tabla~\ref{tab:res-f1-conjunto} muestra la F1 macro media en test de cada conjunto de variables y modelo, con los hiperparámetros ajustados y por defecto (media de todas las estrategias, perfiles y pliegues).
 
 \begin{table}[htbp]
   \centering
-  \caption{F1 macro media en test por conjunto de variables y modelo, con los hiperparámetros ajustados y por defecto, y el umbral del 50\,\%.}
+  \caption{F1 macro media en test por conjunto de variables y modelo, con el umbral del 50\,\%.}
   \label{tab:res-f1-conjunto}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
@@ -79,285 +59,94 @@ La tabla~\ref{tab:res-f1-conjunto} muestra la F1 macro media en test de cada con
   \fuente{Elaboración propia.}
 \end{table}
 
-Como cabría esperar, el conjunto completo tiene la F1 macro más alta en los 4 modelos, y los 3 subconjuntos quedan por debajo. El cartográfico y aéreo es el de menor F1 macro en todos los modelos, y calle y combinado quedan en un punto intermedio.
-\\
+El cartográfico y aéreo es el de menor F1 macro en todos los modelos, y calle y combinado quedan en un punto intermedio. La regresión logística es la que más baja al quitar dimensiones, y los modelos de árboles bajan menos.
 
-La regresión logística es la que más baja al quitar dimensiones (con el ajuste, de 0,946 a 0,704 con el cartográfico y aéreo, y a 0,796 con calle y combinado). Los modelos de árboles bajan menos, por ejemplo el \textit{random forest} pasa de 0,929 a 0,806 y a 0,838.
-\\
-
-La exactitud balanceada y la kappa ponderada cuadrática están en la tabla~B.11 del anexo~B, que se entrega por separado. Con las dos, el orden de los conjuntos es el mismo y la regresión logística es la que más baja al quitar dimensiones.
-\\
-
-Las medias pueden ocultar diferencias entre estrategias y perfiles, por lo que el contraste de las hipótesis se hace caso a caso. La F1 macro de cada modelo por estrategia y perfil se muestra en las figuras~B.4 a B.7 del anexo~B, que se entrega por separado.
-\\
+La exactitud balanceada y la kappa ponderada cuadrática están en la tabla~C.11 del anexo~C, y la F1 macro por modelo, estrategia y perfil en las figuras~C.4 a C.7.
 
 \subsection{Casos por debajo del \texorpdfstring{80\,\%}{80 \%} del conjunto completo}
 \label{subsec:res-casos-por-debajo}
 
-La tabla~\ref{tab:res-casos-debajo} muestra, para cada hipótesis y modelo, en cuántos de los 12 casos la F1 macro del conjunto que se evalúa queda por debajo del 80\,\% de la del completo.
-\\
+La tabla~C.18 del anexo~C muestra, para cada hipótesis y modelo, en cuántos de los 12 casos la F1 macro del conjunto que se evalúa queda por debajo del 80\,\% de la del completo. Los modelos de árboles tienen como máximo 3 de 12 en cualquier modelo y matriz, sobre todo en H2 y H5, y la F1 macro de sus subconjuntos queda entre el 84,9 y el 90,3\,\% de la del completo (figura~C.14 del anexo~C).
 
-\begin{table}[htbp]
+\begin{figure}[!t]
   \centering
-  \caption{Casos de 12 por debajo del 80\,\% del conjunto completo, por hipótesis, modelo y matriz de hiperparámetros.}
-  \label{tab:res-casos-debajo}
-  \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
-    \toprule
-    \cabeceratabla Hipótesis y matriz & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
-    \midrule
-    \filagrupo{5}{H1 (cartográfico y aéreo)}
-    \quad Ajustada & 9 & 1 & 3 & 2 \\
-    \quad Por defecto & 4 & 2 & 1 & 2 \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
-    \filagrupo{5}{H2 y H5 (calle y combinado)}
-    \quad Ajustada & 3 & 0 & 0 & 1 \\
-    \quad Por defecto & 0 & 0 & 0 & 1 \\
-    \bottomrule
-  \end{tabularx}
-  \notatabla{H2 y H5 coinciden con el umbral del 50\,\%.}
-  \fuente{Elaboración propia.}
-\end{table}
-
-\textbf{Árboles.} Los modelos de árboles tienen pocos casos que estén por debajo del 80\,\%, como máximo 3 de 12 en cualquiera de los modelos y matrices (ajustada o por defecto), sobre todo en las hipótesis H2 y H5. Los resultados son similares en ajustada y por defecto (subsección~\ref{subsec:dis-robustez-ajuste}).
-\\
-
-\textbf{Regresión logística.} Sin embargo, en la regresión logística el ajuste cambia de forma notable los casos por debajo. En H1 pasa de 4 casos con los hiperparámetros por defecto a 9 con el ajuste, y en H2 y H5 de ninguno a 3.
-\\
-
-La figura~\ref{fig:res-porcentaje-completo} muestra la F1 macro media de cada subconjunto como porcentaje respecto a la del conjunto completo, con una barra para cada matriz de hiperparámetros y un gráfico por modelo. La línea discontinua marca el 80\,\% respecto del completo, que es solo orientativa porque el criterio de refutación se aplica caso por caso.
-\\
-
-En los 3 modelos de árboles todas las barras quedan por encima del 80\,\% (entre el 84,9\,\% y el 90,3\,\%).
-\\
-
-La regresión logística, sin embargo, tiene 1 caso por debajo del 80\,\%, que es el cartográfico y aéreo con los hiperparámetros ajustados, con un 74,5\,\% respecto al completo, cuando en la de por defecto tenía un 82,4\,\%. Calle y combinado quedan en el 84,2\,\% en ajustada, y 88,4\,\% en por defecto.
-\\
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/f1_porcentaje_del_completo.png}
-  \caption{F1 macro media de cada conjunto de variables como porcentaje de la del conjunto completo, por modelo y matriz de hiperparámetros, con el umbral del 50\,\%.}
-  \label{fig:res-porcentaje-completo}
-  \fuente{Elaboración propia.}
-\end{figure}
-
-La figura~\ref{fig:res-casos-80} muestra qué casos quedan por debajo del 80\,\% en cada hipótesis. Con los hiperparámetros por defecto, véase la figura~B.3 del anexo~B, que se entrega por separado.
-\\
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=0.9\linewidth]{capitulos/06-resultados-evaluacion/figuras/mapa_casos_h1_h2_h5_umbral_50.png}
-  \caption{Número de modelos (de 4) por debajo del 80\,\% del conjunto completo, por estrategia y perfil, con el umbral del 50\,\% y los hiperparámetros ajustados.}
+  \includegraphics[width=0.9\linewidth, trim=0 5pt 0 5pt, clip]{capitulos/06-resultados-evaluacion/figuras/mapa_casos_h1_h2_h5_umbral_50.png}
+  \caption{Modelos (de 4) por debajo del 80\,\% del completo, por estrategia y perfil.}
   \label{fig:res-casos-80}
   \fuente{Elaboración propia.}
 \end{figure}
 
-\aclaracion[Lectura]{La regresión logística tiene más casos por debajo del 80\,\% con el ajuste, y el motivo es que el conjunto completo mejora mucho más que los subconjuntos. Pasa de 0,831 a 0,946 (+0,115), mientras que el cartográfico y aéreo pasa de 0,685 a 0,704 (+0,019) (tabla~\ref{tab:res-f1-conjunto}). Los subconjuntos no empeoran, pero se comparan con una referencia más alta.}
+La regresión logística concentra los casos por debajo, porque con el ajuste el conjunto completo mejora mucho más que los subconjuntos. Pasa de 0,831 a 0,946 (+0,115), mientras que el cartográfico y aéreo pasa de 0,685 a 0,704 (+0,019) (tabla~\ref{tab:res-f1-conjunto}). Los subconjuntos no empeoran, pero se comparan con una referencia más alta.
+
+La figura~\ref{fig:res-casos-80} muestra el número de modelos (de 4) por debajo del 80\,\% en cada caso de cada hipótesis, con el umbral del 50\,\% y los hiperparámetros ajustados. Con los de por defecto, véase la figura~C.3 del anexo~C.
 
 \subsection{Contraste de H1}
 \label{subsec:res-contraste-h1}
 
-\textbf{Ajustados.} Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitiva, y dentro de cada ciudad con el perfil cognitiva), 1 se refuta en los 4 modelos (mezclada con el perfil cognitiva) y los otros 8 dependen del modelo.
-\\
-
-En 5 de esos 8 casos solo un modelo queda por debajo del 80\,\%, y en los otros 3 son 2 (figura~\ref{fig:res-casos-80}). La regresión logística acumula 9 de los 12 casos por debajo (tabla~\ref{tab:res-casos-debajo}).
-\\
-
-\textbf{Por modelo.} Una vez vistos los resultados, se ha mirado también qué pasaría con cada modelo por separado (\textit{notebook} 0.23 y ficheros \texttt{depende-*.csv}).
-\\
-
-La regresión logística queda por debajo en 9 de los 12 casos, el \textit{random forest} en 1, XGBoost en 3 y LightGBM en 2. En 5 de los 8 casos que dependen del modelo solo baja la regresión logística, en los otros 3 baja junto a algún árbol y en ninguno bajan solo los árboles.
-\\
-
-Con la regresión logística, XGBoost o LightGBM por separado, H1 depende de los casos. Con el \textit{random forest}, queda a un caso de no refutarse. Con los 3 árboles juntos, los casos no refutados son 8 en lugar de 3, 3 dependen del modelo y 1 se refuta.
-\\
-
-\textbf{Por defecto.} Con los hiperparámetros por defecto ningún caso se refuta en los 4 modelos, 6 no se refutan en ninguno y 6 dependen del modelo. El caso con más modelos por debajo es el de la estrategia mezclada con el perfil cognitiva, con 3 de los 4.
-\\
-
-Estos resultados son coherentes con que las variables cartográficas y aéreas tienen un rendimiento suficiente en una parte de los casos, aunque menor que las de calle.
-\\
+Con los hiperparámetros ajustados, 3 de los 12 casos no se refutan en ningún modelo (entre ciudades con los perfiles global y cognitiva, y dentro de cada ciudad con el perfil cognitiva), 1 se refuta en los 4 modelos (mezclada con el perfil cognitiva) y 8 dependen del modelo. En 5 de esos 8 solo un modelo queda por debajo del 80\,\%, y en los otros 3 son 2 (figura~\ref{fig:res-casos-80}). El resultado por modelo y con los hiperparámetros por defecto está en el apartado C.6.1 del anexo~C.
 
 \subsection{Contraste de H2 y H5}
 \label{subsec:res-contraste-h2-h5}
 
-\textbf{Ajustados.} Con los hiperparámetros ajustados, 4 de los 12 casos dependen del modelo y los otros 8 no se refutan en ninguno, por lo que ningún caso se refuta en los 4 modelos. En 3 de los 4 casos que dependen del modelo (entre ciudades con los perfiles cognitiva y sensorial, y mezclada con el perfil funcional) solo queda por debajo la regresión logística, y en el cuarto (entre ciudades con el perfil global) solo LightGBM.
-\\
+Con los hiperparámetros ajustados, los 4 casos que dependen del modelo son entre ciudades con los perfiles cognitiva y sensorial y mezclada con el perfil funcional, donde solo queda por debajo la regresión logística, y entre ciudades con el perfil global, donde solo queda LightGBM. Los otros 8 no se refutan en ninguno.
 
-\textbf{Por modelo.} Por modelos, la regresión logística queda por debajo en 3 de los 12 casos y LightGBM en 1, mientras que el \textit{random forest} y XGBoost no bajan en ninguno. Con el \textit{random forest} o con XGBoost por separado, H2 y H5 no se refutan en ningún caso. Con la regresión logística o con LightGBM por separado, siguen dependiendo de los casos.
-\\
-
-Con los 3 árboles juntos, los casos no refutados son 11 en lugar de 8 y solo 1 depende del modelo.
-\\
-
-\textbf{Por defecto.} Con los hiperparámetros por defecto, 11 de los 12 casos no se refutan en ningún modelo. Solo hay 1 caso en el que depende del modelo: entre ciudades con el perfil global (LightGBM). Los 3 casos de la regresión logística aparecen, por tanto, solo con el ajuste.
-\\
-
-Estos resultados son coherentes con que las variables a pie de calle tienen un rendimiento suficiente en la mayor parte de los casos.
-\\
-
-\textbf{H5} (combinado). Como el conjunto combinado coincide con el de calle, el reparto y los casos son los mismos que en H2.
-\\
-
-\textbf{H3} no se puede contrastar con el umbral del 50\,\%, porque el conjunto combinado tiene las mismas dimensiones que el de calle (subsección~\ref{subsec:res-lectura}). Con otros umbrales se trata en la sección~\ref{sec:res-sensibilidad-umbral}.
-\\
-
-\Needspace{6\baselineskip}
 \sintesisresultado{
-  \item \sintesisclave{Pérdida de F1} El conjunto completo tiene la F1 macro más alta en los 4 modelos (tabla~\ref{tab:res-f1-conjunto}). Con calle y combinado baja entre un 9,8 y un 10,6\,\% en los modelos de árboles y un 15,8\,\% en la regresión logística, y con el cartográfico y aéreo, entre un 13,2 y un 15,1\,\% y un 25,5\,\%, respectivamente (figura~\ref{fig:res-porcentaje-completo}).
-  \item \sintesisclave{H1} No queda refutada de forma robusta. De los 12 casos, 3 no se refutan en ningún modelo, 8 dependen del modelo y 1 se refuta en los 4 (figura~\ref{fig:res-casos-80}). La regresión logística es el modelo con más casos por debajo del 80\,\%, 9 de 12 (tabla~\ref{tab:res-casos-debajo}).
-  \item \sintesisclave{H2 y H5} Ningún caso se refuta en los 4 modelos. 8 no se refutan en ninguno y 4 dependen del modelo, 3 por la regresión logística y 1 por LightGBM (tabla~\ref{tab:res-casos-debajo}). Como los casos son los mismos, H2 y H5 no son dos comprobaciones independientes.
+  \item \sintesisclave{Pérdida de F1} El conjunto completo tiene la F1 macro más alta en los 4 modelos (tabla~\ref{tab:res-f1-conjunto}). Con calle y combinado baja entre un 9,8 y un 10,6\,\% en los modelos de árboles y un 15,8\,\% en la regresión logística, y con el cartográfico y aéreo, entre un 13,2 y un 15,1\,\% y un 25,5\,\% (figura~C.14 del anexo~C).
+  \item \sintesisclave{H1} No queda refutada de forma robusta. De los 12 casos, 3 no se refutan en ningún modelo, 8 dependen del modelo y 1 se refuta en los 4 (figura~\ref{fig:res-casos-80}). La regresión logística es el modelo con más casos por debajo del 80\,\%, 9 de 12 (tabla~C.18 del anexo~C).
+  \item \sintesisclave{H2 y H5} Ningún caso se refuta en los 4 modelos. 8 no se refutan en ninguno y 4 dependen del modelo, 3 por la regresión logística y 1 por LightGBM (tabla~C.18 del anexo~C). Como los casos son los mismos, H2 y H5 no son dos comprobaciones independientes.
   \item \sintesisclave{H3} No contrastable con el umbral del 50\,\% (sección~\ref{sec:res-sensibilidad-umbral}).
-  \item \sintesisclave{Por modelo} Con solo los 3 árboles, H1 tendría 8 casos no refutados, y H2 y H5, 11. Con solo el \textit{random forest} o solo XGBoost, H2 y H5 no se refutarían.
-  \item \sintesisclave{Hiperparámetros por defecto} Ningún caso se refuta en los 4 modelos. En H1, 6 casos no se refutan y 6 dependen del modelo, y en H2 y H5, 11 no se refutan y 1 depende del modelo (figura~B.3 del anexo~B).
+  \item \sintesisclave{Hiperparámetros por defecto} Ningún caso se refuta en los 4 modelos (figura~C.3 del anexo~C).
 }
 
 \section{Transferencia entre ciudades (H4)}
 \label{sec:res-transferencia-h4}
 
-En esta sección se contrasta la hipótesis H4 con los modelos entrenados con los datos de una ciudad y evaluados en la otra. El criterio y los 3 estados de un caso son los mismos que en la subsección~\ref{subsec:res-lectura}.
-\\
-
-\begin{recuadro}[hipotesis]{H4}
-\textbf{H4}: el entrenamiento del modelo con los datos de una ciudad es transferible a otra ciudad (es decir, tiene un rendimiento similar).
-
-Se refuta si el rendimiento en la otra ciudad es claramente inferior.
-\end{recuadro}
+En esta sección se contrasta la hipótesis H4, que dice que el entrenamiento con los datos de una ciudad es transferible a otra. Se refuta si el rendimiento en la otra ciudad es claramente inferior. El criterio y los 3 estados de un caso son los de la subsección~\ref{subsec:res-lectura}.
 
 \subsection{Cómo se contrasta}
 \label{subsec:res-h4-contraste}
 
-En primer lugar, se define un caso como una dirección de transferencia (Albacete $\rightarrow$ Algeciras o Algeciras $\rightarrow$ Albacete) en un perfil determinado, y en el conjunto completo. Es decir, un total de 8 casos que se evalúan con los 4 modelos.
-\\
-
-En cada caso, el modelo se entrena con los datos de una ciudad y se evalúa en la otra. De esta evaluación se obtiene la F1 macro entre ciudades. Esta F1 se compara con una referencia, que es la media de la F1 macro de las particiones dentro de la ciudad de destino, con el mismo modelo y perfil.
-\\
-
-El cociente es la F1 macro entre ciudades dividida entre la referencia. Se establece que un modelo queda por debajo en un caso cuando su cociente es menor que 0,8.
-\\
+Un caso es una dirección de transferencia (Albacete $\rightarrow$ Algeciras o Algeciras $\rightarrow$ Albacete) en un perfil y con el conjunto completo, es decir, 8 casos que se evalúan con los 4 modelos. El modelo se entrena con una ciudad y se evalúa en la otra, y el cociente es la F1 macro entre ciudades dividida entre la media de la F1 macro de las particiones de la ciudad de destino, con el mismo modelo y perfil. Un modelo queda por debajo en un caso cuando su cociente es menor que 0,8 (subsección~\ref{subsec:dis-matriz-experimentos}).\looseness=-1
 
 \subsection{Resultados}
 \label{subsec:res-h4-resultados}
 
-La figura~\ref{fig:res-h4-cociente} muestra el cociente de cada caso y modelo con los hiperparámetros ajustados, incluyendo una línea discontinua que marca el cociente al 0,8. En la tabla~\ref{tab:res-h4-cocientes} se presentan sus valores.
-\\
-
-Para consultar la misma información con los hiperparámetros por defecto, véase la figura~B.8 del anexo~B, que se entrega por separado.
-\\
+La figura~\ref{fig:res-h4-cociente} muestra el cociente de cada caso y modelo con los hiperparámetros ajustados, con una línea discontinua en 0,8. Sus valores están en la tabla~C.19 del anexo~C, y con los hiperparámetros por defecto en la figura~C.8.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/h4_cociente_entre_ciudades.png}
-  \caption{Cociente de F1 macro entre ciudades y dentro de la ciudad de destino, por dirección, perfil y modelo, con los hiperparámetros ajustados.}
+  \includegraphics[width=\linewidth, trim=0 5pt 0 5pt, clip]{capitulos/06-resultados-evaluacion/figuras/h4_cociente_entre_ciudades.png}
+  \caption{Cociente de F1 macro entre ciudades y en la de destino, por caso y modelo.}
   \label{fig:res-h4-cociente}
   \fuente{Elaboración propia.}
 \end{figure}
 
-\begin{table}[htbp]
-  \centering
-  \caption{Valores del cociente de F1 macro, por dirección, perfil y modelo, con los hiperparámetros ajustados.}
-  \label{tab:res-h4-cocientes}
-  \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
-    \toprule
-    \cabeceratabla Dirección y perfil & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
-    \midrule
-    \filagrupo{5}{Albacete $\rightarrow$ Algeciras}
-    \quad Global & 0,719 & 0,579 & 0,603 & 0,761 \\
-    \quad Funcional & 0,841 & 0,579 & 0,601 & 0,565 \\
-    \quad Sensorial & 0,830 & 0,653 & 0,648 & 0,669 \\
-    \quad Cognitivo & 0,594 & 0,529 & 0,320 & 0,462 \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
-    \filagrupo{5}{Algeciras $\rightarrow$ Albacete}
-    \quad Global & 0,829 & 0,910 & 0,324 & 0,874 \\
-    \quad Funcional & 0,962 & 0,817 & 0,404 & 0,646 \\
-    \quad Sensorial & 0,940 & 0,611 & 0,397 & 0,584 \\
-    \quad Cognitivo & 0,950 & 0,897 & 0,399 & 0,567 \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-5}\arrayrulecolor{black}
-    Casos por debajo de 0,8 (de 8) & 2 & 5 & 8 & 7 \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia.}
-\end{table}
-
 \subsection{Contraste de H4}
 \label{subsec:res-contraste-h4}
 
-\textbf{Reparto.} Con los hiperparámetros ajustados, 2 de los casos se refutan (los 4 modelos quedan por debajo de 0,8), mientras que los otros 6 dependen del modelo. Los casos refutados son Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva. Con los hiperparámetros por defecto, todos los casos dependen del modelo, exceptuando 1 refutado, que es Albacete $\rightarrow$ Algeciras con el perfil cognitiva.
-\\
+Con los hiperparámetros ajustados, 2 de los 8 casos se refutan (Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva) y los otros 6 dependen del modelo. Los valores por caso y modelo están en la tabla~C.19 del anexo~C. En los 6 casos que dependen del modelo bajan solo modelos de árbol y la regresión logística no baja en ninguno.
 
-\textbf{Por modelo.} Observando la información por modelo, la regresión logística es la que cuenta con menos casos por debajo de 0,8 en el cociente, con 2. En los modelos de árboles, sin embargo, la mayoría de casos quedan por debajo, con 5 en el \textit{random forest}, 7 en LightGBM y 8 en XGBoost (tabla~\ref{tab:res-h4-cocientes}).
-\\
+Hay más diferencia entre direcciones que entre perfiles. Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y en el perfil cognitiva (de 8 en cada uno), y por dirección hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.\looseness=-1
 
-\textbf{Perfiles y dirección.} Por perfiles, el número de casos por debajo de 0,8 es parecido, con 5 en el global y el funcional y 6 en el sensorial y en el perfil cognitiva (de 8 en cada uno). Por dirección, hay 14 de 16 en Albacete $\rightarrow$ Algeciras y 8 de 16 en Algeciras $\rightarrow$ Albacete.
-\\
-
-Especialmente destaca el perfil cognitiva de Albacete $\rightarrow$ Algeciras, con valores por debajo de 0,6 en los 4 modelos, incluso llegando a 0,320 en XGBoost.
-\\
-
-En ninguno de los 8 casos se mantiene el cociente por encima de 0,8 en los 4 modelos. La regresión logística lo supera en 6 de los 8 casos, mientras que XGBoost no lo supera en ninguno.
-
-En los 6 casos que dependen del modelo bajan solo modelos de árbol, y la regresión logística no baja en ninguno. Con los 3 árboles juntos, se refutan 5 casos en lugar de 2 y 3 dependen del modelo.
-
-Con la regresión logística (2 casos por debajo de 8), el \textit{random forest} (5) o LightGBM (7) por separado, H4 depende de los casos. Con XGBoost por separado, H4 se refuta, porque baja en los 8.
-\\
-
-\Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Reparto} Con los hiperparámetros ajustados, 6 casos dependen del modelo y 2 se refutan (Albacete $\rightarrow$ Algeciras con los perfiles global y cognitiva). Con los hiperparámetros por defecto, 7 dependen del modelo y 1 se refuta.
   \item \sintesisclave{Modelos} La regresión logística tiene 2 casos por debajo de 0,8, el \textit{random forest} 5, LightGBM 7 y XGBoost los 8.
-  \item \sintesisclave{H4} H4 se refuta en 2 de los 8 casos y en los otros 6 depende del modelo. En ninguno de los 8 casos se mantiene en los 4 modelos.
-  \item \sintesisclave{Por modelo} Con solo los 3 árboles se refutarían 5 casos de 8, y con solo XGBoost se refutaría H4.
 }
 
 
 \section{Importancia de las variables por perfil (H6)}
 \label{sec:res-importancia}
 
-En esta sección se contrasta la hipótesis H6 (tabla~\ref{tab:hipotesis}), que se recuerda a continuación.
-\\
-
-\begin{recuadro}[hipotesis]{H6}
-\textbf{H6}: la importancia de las variables para clasificar la accesibilidad es distinta según el perfil de diversidad funcional.
-
-Se refuta si las variables más importantes coinciden en todos los perfiles.
-\end{recuadro}
+En esta sección se contrasta la hipótesis H6 (tabla~\ref{tab:hipotesis}), que dice que la importancia de las variables es distinta según el perfil de diversidad funcional. Se refuta si las variables más importantes coinciden en todos los perfiles.
 
 \subsection{Cómo se contrasta}
 \label{subsec:res-h6-contraste}
 
-\textbf{Modelo.} Se ha decidido utilizar el modelo \textit{random forest} para el contraste de esta hipótesis porque con él se pueden calcular las 3 medidas de importancia de la subsección~\ref{subsec:ml-importancia}, incluido el índice de Gini. El modelo se ha fijado antes de ver los resultados y no se ha elegido por su rendimiento en el test.
-\\
+\textbf{Modelo y datos.} Se utiliza el modelo \textit{random forest}, porque con él se pueden calcular las 3 medidas de importancia de la subsección~\ref{subsec:ml-importancia}, incluido el índice de Gini. Se fijó antes de ver los resultados, con los hiperparámetros ajustados, el conjunto completo y la partición mezclada de 5 pliegues, porque H6 compara perfiles y no ciudades.
 
-Se han utilizado los hiperparámetros ajustados (sección~\ref{sec:dis-hiperparametrizacion}), el conjunto completo (subsección~\ref{subsec:dis-conjuntos-variables}) y la partición mezclada de 5 pliegues (subsección~\ref{subsec:dis-division}).
-\\
+\textbf{Medidas y perfiles.} La importancia se mide con el índice de Gini, con la permutación sobre el test de cada pliegue y con SHAP (media del valor absoluto), y cada medida se promedia en los 5 pliegues. Se comparan los perfiles funcional, sensorial y cognitiva (el global es solo de referencia), con un \textit{ranking} de las 7 dimensiones.
 
-Se utiliza la partición mezclada porque H6 compara perfiles y no ciudades, y esta partición usa los tramos de las dos ciudades juntas.
-\\
-
-La importancia se mide con 3 medidas, y cada una se promedia en los 5 pliegues:
-\begin{itemize}
-    \item Índice de Gini.
-    \item Permutación, sobre el test de cada pliegue.
-    \item SHAP, con la media del valor absoluto.
-\end{itemize}
-\bigskip
-
-\textbf{Perfiles.} Se comparan los perfiles funcional, sensorial y cognitiva. El perfil global solo es de referencia.
-\\
-
-En cada perfil, el modelo usa 7 variables de entrada, que son las puntuaciones de las 7 dimensiones (subsección~\ref{subsec:dis-variables}). La importancia de cada variable da un \textit{ranking} de las 7 dimensiones, y esos rankings son los que se comparan entre perfiles.
-\\
-
-\textbf{Top.} Las 3 dimensiones más importantes de un perfil (o \textit{top}) son las 3 primeras de su ranking. Se comparan los perfiles por pares, y en cada par se cuentan las dimensiones que están entre las 3 primeras de ambos perfiles.
-\\
-
-\textbf{Correlación.} Además, se calcula la correlación de Spearman (subsección~\ref{subsec:dis-correlaciones}) entre los rankings completos de cada par de perfiles, como apoyo descriptivo.
-\\
-
-\textbf{Estabilidad.} También como apoyo descriptivo, se mide la estabilidad entre pliegues. En cada perfil y medida se toman las 3 primeras dimensiones de cada pliegue y se cuentan las que tienen en común cada 2 pliegues. Con 5 pliegues hay 10 pares (1-2, 1-3, 1-4, 1-5, 2-3, 2-4, 2-5, 3-4, 3-5 y 4-5).
-\\
+\textbf{Top.} Las 3 dimensiones más importantes de un perfil son su \textit{top}. Se comparan los perfiles por pares y en cada par se cuentan las dimensiones que están en el \textit{top} de ambos. Como apoyo, se calcula la correlación de Spearman (subsección~\ref{subsec:dis-correlaciones}) entre los rankings completos de cada par y la estabilidad entre pliegues, que cuenta las dimensiones del \textit{top} comunes a cada 2 de los 5 pliegues (10 pares).\looseness=-1
 
 \begin{recuadro}[definicion]{Estados de H6}
 El resultado puede ser de 3 tipos:
@@ -369,28 +158,25 @@ El resultado puede ser de 3 tipos:
 \end{recuadro}
 
 El número de dimensiones comparadas (3) y los umbrales (2 y 1) se fijaron antes de ver los resultados, puesto que no se ha encontrado una referencia que los establezca. Con 3 de 7 dimensiones, por azar, el 37\,\% de los pares de perfiles compartiría 2 o más (13/35).
-\\
 
 \subsection{Resultados}
 \label{subsec:res-h6-resultados}
 
 La figura~\ref{fig:res-h6-ranking} muestra la posición de cada dimensión en el ranking de cada perfil, con las 3 medidas. La posición 1 es la de la dimensión más importante.
-\\
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/h6_ranking_por_perfil.png}
+  \includegraphics[width=0.85\linewidth, trim=0 5pt 0 5pt, clip]{capitulos/06-resultados-evaluacion/figuras/h6_ranking_por_perfil.png}
   \caption{Posición de cada dimensión en el ranking de importancia, por perfil y medida.}
   \label{fig:res-h6-ranking}
   \fuente{Elaboración propia.}
 \end{figure}
 
-La tabla~\ref{tab:res-h6-comparacion} compara los perfiles por pares. Para cada medida indica cuántas dimensiones tienen en común entre las 3 primeras, cuáles son y la correlación de Spearman entre los rankings completos.
-\\
+La tabla~\ref{tab:res-h6-comparacion} compara los perfiles por pares. Para cada medida indica cuántas dimensiones tienen en común entre las 3 primeras, cuáles son y la correlación de Spearman de los rankings.
 
 \begin{table}[!htbp]
   \centering
-  \caption{Dimensiones en común entre las 3 primeras de cada perfil y correlación de Spearman, por medida.}
+  \caption{Dimensiones en común entre las 3 primeras y correlación de Spearman, por medida.}
   \label{tab:res-h6-comparacion}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\raggedright\arraybackslash}p{0.30\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
@@ -416,231 +202,56 @@ La tabla~\ref{tab:res-h6-comparacion} compara los perfiles por pares. Para cada 
   \fuente{Elaboración propia.}
 \end{table}
 
-La tabla~\ref{tab:res-h6-estabilidad} contiene la estabilidad entre pliegues. Para cada medida y perfil indica el mínimo y el máximo de dimensiones en común entre las 3 primeras de los 10 pares de pliegues.
-\\
-
-\begin{table}[!htbp]
-  \centering
-  \caption{Dimensiones en común entre las 3 primeras de pares de pliegues, por medida y perfil.}
-  \label{tab:res-h6-estabilidad}
-  \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth}}
-    \toprule
-    \cabeceratabla Medida & Funcional & Sensorial & Cognitivo \\
-    \midrule
-    Permutación & 2 a 3 & 2 a 3 & 2 a 3 \\
-    Gini & 3 & 3 & 3 \\
-    SHAP & 3 & 2 a 3 & 2 a 3 \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia.}
-\end{table}
-
 \subsection{Contraste de H6}
 \label{subsec:res-contraste-h6}
 
-La hipótesis H6 se refuta con las 3 medidas. Con la permutación y con Gini, los 3 pares de perfiles comparten justo 2 dimensiones, que es el mínimo de la regla. Con SHAP, 2 pares de perfiles comparten 2 y el par de funcional y cognitiva comparte 3.
-\\
+La hipótesis H6 se refuta con las 3 medidas. Las dimensiones que están entre las 3 primeras de los 3 perfiles son la anchura con la permutación, los cruces con Gini, y la anchura y los cruces con SHAP.\looseness=-1
 
-Las dimensiones que están entre las 3 primeras de los 3 perfiles son la anchura con la permutación, los cruces con Gini, y la anchura y los cruces con SHAP.
-\\
-
-Con las 3 medidas, solo 4 dimensiones aparecen entre las 3 primeras: anchura, cruces, mobiliario y pavimento. Las dimensiones restantes (la pendiente, la señalización y la iluminación) no aparecen nunca entre las 3 primeras.
-\\
-
-La correlación de Spearman varía de 0,464 a 0,786. El par de perfiles más distinto es el de sensorial y cognitiva, que tiene la correlación más baja con las 3 medidas (0,500 con la permutación y 0,464 con Gini y con SHAP).
-\\
-
-Sobre la estabilidad, en los 10 pares de pliegues de cada perfil y medida coinciden 2 o más de las 3 primeras dimensiones (tabla~\ref{tab:res-h6-estabilidad}). Con Gini coinciden las 3 en todos los pares, y también con SHAP en el perfil funcional.
-\\
-
-Estos resultados son coherentes con que las dimensiones más importantes coincidan entre los perfiles, con el \textit{random forest} y la partición mezclada. Con la permutación y con Gini, los pares comparten justo el mínimo que pide la regla. Por azar, ese mínimo lo alcanzaría el 37\,\% de los pares de perfiles (subsección~\ref{subsec:res-h6-contraste}).
-\\
+La correlación de Spearman varía de 0,464 a 0,786, y el par de perfiles más distinto es el de sensorial y cognitiva (tabla~\ref{tab:res-h6-comparacion}). Estos resultados son coherentes con que las dimensiones más importantes coincidan entre los perfiles.
 
 \subsection{Comparación con la importancia esperada}
 \label{subsec:res-h6-esperada}
 
-\textbf{Requisitos.} Como se vio en el capítulo~\ref{cap:normativa}, cada dimensión se compone de requisitos, que son sus características concretas (por ejemplo, en la iluminación, los niveles de iluminación y la uniformidad luminosa). La tabla~\ref{tab:peso-requisitos} muestra la importancia esperada de cada requisito en cada perfil de diversidad funcional.
-\\
+La tabla~B.5 del anexo~B muestra la importancia esperada de cada requisito en cada perfil, y la tabla~\ref{tab:peso-dimensiones} la resume por dimensión. Para compararla con H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, el sensorial las de visual e hipoacusia, y el perfil cognitiva usa la suya. Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas sus columnas, criterio principal fijado de antemano, y una dimensión tiene un peso esperado alto si más de la mitad de sus requisitos son «sí». Solo hay 3 casos, la pendiente en el perfil funcional y la iluminación en los perfiles sensorial y cognitiva (tabla~C.26 del anexo~C). La comprobación con el otro criterio de agrupación está en el apartado~C.7.1 del anexo~C. La tabla~B.5 es una clasificación propia, sin revisar por una persona especialista en accesibilidad (subsección~\ref{subsec:peso-esperado}).\looseness=-1
 
-\textbf{Agrupación.} Para compararla con los perfiles de H6, el perfil funcional agrupa las columnas de silla de ruedas y movilidad reducida, y el sensorial agrupa las de visual e hipoacusia. Por último, el perfil cognitiva usa su propia columna.
-\\
-
-Un requisito cuenta como «sí» en un perfil agrupado si lo es en todas las columnas originales que agrupa (por ejemplo, funcional sería «sí» solo si silla de ruedas y movilidad reducida tuvieran un «sí»). Este es el criterio principal y se ha fijado de antemano.
-\\
-
-\textbf{Peso esperado.} Por otro lado, se define que una dimensión tiene un peso esperado alto si más de la mitad de sus requisitos son «sí».
-\\
-
-\textbf{Resultado.} Solo hay 3 casos con peso esperado alto: la pendiente en el perfil funcional, y la iluminación en los perfiles sensorial y cognitiva. Con las 3 medidas, los 3 casos quedan fuera de las 3 primeras posiciones de su perfil. La pendiente del perfil funcional ocupa las posiciones 4 a 6, mientras que la iluminación ocupa la posición 7 en el sensorial y las posiciones 4 y 5 en el perfil cognitiva (tabla~\ref{tab:res-h6-esperada}).
-\\
-
-\begin{table}[htbp]
-  \centering
-  \caption{Posición de las dimensiones con peso esperado alto, por medida.}
-  \label{tab:res-h6-esperada}
-  \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth} >{\centering\arraybackslash}p{0.18\textwidth}}
-    \toprule
-    \cabeceratabla Perfil y dimensión & Permutación & Gini & SHAP \\
-    \midrule
-    Funcional, pendiente & 6 & 5 & 4 \\
-    Sensorial, iluminación & 7 & 7 & 7 \\
-    Cognitivo, iluminación & 4 & 5 & 5 \\
-    \bottomrule
-  \end{tabularx}
-  \notatabla{Una dimensión está entre las 3 primeras si ocupa la posición 1, 2 o 3.}
-  \fuente{Elaboración propia.}
-\end{table}
-
-\textbf{Comprobación.} A efectos de comprobación, y sin cambiar el criterio principal, se ha realizado el análisis contando un requisito como «sí» si lo es en alguna de las columnas que agrupa. Con este criterio hay 3 dimensiones con peso esperado alto en el perfil funcional, 4 en el sensorial y 1 en el perfil cognitiva. Con las 3 medidas, entre las 3 primeras entra 1 dimensión en el perfil funcional (cruces) y 1 en el sensorial (mobiliario), y ninguna en el perfil cognitiva.
-\\
-
-La tabla~\ref{tab:peso-requisitos} es una clasificación propia, que no ha revisado una persona especialista en accesibilidad (subsección~\ref{subsec:peso-esperado}).
-\\
-
-\Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Estado} Se refuta con las 3 medidas (tabla~\ref{tab:res-h6-comparacion}).
   \item \sintesisclave{Límite} Con la permutación y con Gini se da el mínimo de la regla, que por azar cumpliría el 37\,\% de los pares de perfiles. El resultado es solo con el \textit{random forest} y la partición mezclada.
   \item \sintesisclave{Dimensiones en común} Con las 3 medidas los pares de perfiles comparten 2 dimensiones entre las 3 primeras, salvo funcional y cognitiva con SHAP, que comparten 3. La pendiente, la señalización y la iluminación no aparecen nunca entre las 3 primeras.
-  \item \sintesisclave{Estabilidad} Los 10 pares de pliegues de cada perfil y medida comparten 2 o más dimensiones entre las 3 primeras (tabla~\ref{tab:res-h6-estabilidad}).
-  \item \sintesisclave{Importancia esperada} Las 3 dimensiones con peso esperado alto quedan fuera de las 3 primeras con las 3 medidas (tabla~\ref{tab:res-h6-esperada}).
+  \item \sintesisclave{Estabilidad} Los 10 pares de pliegues de cada perfil y medida comparten 2 o más dimensiones entre las 3 primeras (tabla~C.20 del anexo~C).
+  \item \sintesisclave{Importancia esperada} Las 3 dimensiones con peso esperado alto quedan fuera de las 3 primeras con las 3 medidas (tabla~C.26 del anexo~C).
 }
 
 
 \section{Sensibilidad al umbral de viabilidad y contraste de H3}
 \label{sec:res-sensibilidad-umbral}
 
-El umbral de viabilidad del 50\,\% que se ha definido para el contraste de hipótesis es subjetivo (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que para realizar un análisis de sensibilidad se ha repetido la matriz de experimentos con el 40, el 60, el 75 y el 90\,\% (subsección~\ref{subsec:dis-sensibilidad}). En esta sección se resume cómo cambian H1, H2 y H5 con cada umbral y se contrasta H3 (que no se pudo contrastar con el umbral del 50\,\%).
-\\
-
-\subsection{Conjuntos de variables por umbral}
-\label{subsec:res-conjuntos-umbral}
-
-La tabla~\ref{tab:res-dimensiones-umbral} muestra las dimensiones de cada conjunto de variables para cada umbral.
-\\
-
-\begin{table}[htbp]
-  \centering
-  \caption{Dimensiones de cada conjunto de variables por umbral de viabilidad.}
-  \label{tab:res-dimensiones-umbral}
-  \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.10\textwidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
-    \toprule
-    \cabeceratabla Umbral & Cartográfico y aéreo & Calle & Combinado \\
-    \midrule
-    40\,\% & Anchura, pavimento, cruces, mobiliario & Pendiente, anchura, cruces, señalización, mobiliario & Pendiente, anchura, pavimento, cruces, señalización, mobiliario \\
-    50\,\% & Cruces, mobiliario & Anchura, cruces, señalización, mobiliario & Anchura, cruces, señalización, mobiliario \\
-    60\,\% & Cruces, mobiliario & Anchura, mobiliario & Anchura, cruces, mobiliario \\
-    75\,\% & (vacío) & Anchura, mobiliario & Anchura, mobiliario \\
-    90\,\% & (vacío) & Anchura & Anchura \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia.}
-\end{table}
-
-El conjunto cartográfico y aéreo queda vacío desde el 75\,\%. Con el 50 y el 60\,\% es idéntico, y el de calle también lo es con el 60 y el 75\,\%. Es decir, hay umbrales que repiten el conjunto de otro, como el 60\,\% en el cartográfico y aéreo y el 75\,\% en calle.
-\\
-
-El combinado coincide con el de calle con el 50, el 75 y el 90\,\%.
-\\
+El umbral de viabilidad del 50\,\% que se ha definido para el contraste de hipótesis es subjetivo (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que se ha repetido la matriz de experimentos con el 40, el 60, el 75 y el 90\,\% (subsección~\ref{subsec:dis-sensibilidad}). En esta sección se resume cómo cambian H1, H2 y H5 con cada umbral y se contrasta H3. Las dimensiones de cada conjunto para cada umbral están en la tabla~C.21 del anexo~C, y su descripción en el apartado~C.7.2.
 
 \subsection{Robustez de H1, H2 y H5 frente al umbral}
 \label{subsec:res-robustez-umbral}
 
-Se sigue el mismo criterio del 80\,\% y los mismos 3 estados de la subsección~\ref{subsec:res-lectura}, con la matriz de hiperparámetros ajustados. Para cada conjunto y umbral se evalúan los 12 casos (3 estrategias por 4 perfiles). La figura~\ref{fig:res-reparto-umbral} muestra el reparto de los 12 casos entre los 3 estados.
-\\
+Se sigue el mismo criterio del 80\,\% y los mismos 3 estados de la subsección~\ref{subsec:res-lectura}, con la matriz de hiperparámetros ajustados y los 12 casos de cada conjunto y umbral. La figura~\ref{fig:res-reparto-umbral} muestra el reparto de los 12 casos entre los 3 estados, y el detalle por caso de cada hipótesis está en las figuras~C.9, C.10 y C.11 del anexo~C, y el reparto de cada hipótesis en el apartado~C.7.3.
 
-\begin{figure}[!htbp]
+\begin{figure}[!t]
   \centering
-  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/reparto_casos_por_umbral.png}
-  \caption{Reparto de los 12 casos de H1, H2 y H5 entre los 3 estados, por umbral de viabilidad y con los hiperparámetros ajustados.}
+  \includegraphics[width=\linewidth, trim=0 5pt 0 5pt, clip]{capitulos/06-resultados-evaluacion/figuras/reparto_casos_por_umbral.png}
+  \caption{Reparto de los 12 casos de H1, H2 y H5 entre los 3 estados, por umbral.}
   \label{fig:res-reparto-umbral}
   \fuente{Elaboración propia.}
 \end{figure}
 
-
-\textbf{H1} (cartográfico y aéreo). Solo se puede contrastar con el 40, el 50 y el 60\,\%. Con el 40\,\% no hay ningún caso refutado (8 no refutados y 4 dependen del modelo), y con el 50 y el 60\,\%, que comparten conjuntos de dimensiones, aparece 1 refutado (3 no refutados y 8 dependen del modelo). Con el 75 y el 90\,\% el conjunto de dimensiones está vacío.
-\\
-
-\textbf{H2} (calle). Con el 40 y el 50\,\% hay 8 casos no refutados y 4 que dependen del modelo. Con el 60 y el 75\,\%, que comparten conjuntos de dimensiones, hay 2 refutados; mientras que con el 90\,\% se refutan 8 de los 12.
-\\
-
-\textbf{H5} (combinado). No hay ningún refutado con el 40, el 50 y el 60\,\% (9, 8 y 5 no refutados, respectivamente). Con el 75 y el 90\,\% el reparto coincide con el de H2, porque el combinado coincide con el de calle.
-\\
-
-El detalle por caso de cada hipótesis se muestra en las figuras~B.9, B.10 y B.11 del anexo~B, que se entrega por separado.
-\\
-
-
 \subsection{Contraste de H3}
 \label{subsec:res-contraste-h3}
 
-\begin{recuadro}[hipotesis]{H3}
-\textbf{H3}: combinar las variables cartográficas y aéreas con las de imágenes a pie de calle mejora el rendimiento de los modelos que utilizan únicamente uno de los dos conjuntos.
+La hipótesis H3 dice que combinar las variables cartográficas y aéreas con las de calle mejora el rendimiento de los modelos que utilizan solo uno de los dos conjuntos, y se refuta si la combinación no mejora al mejor de los dos por separado (tabla~\ref{tab:hipotesis} y subsección~\ref{subsec:ml-conclusiones}). Con el umbral del 50\,\% no es contrastable, porque el combinado tiene las mismas dimensiones que el de calle (tabla~C.21 del anexo~C).
 
-Se refuta si la combinación no mejora al mejor de los dos conjuntos por separado (tabla~\ref{tab:hipotesis} y subsección~\ref{subsec:ml-conclusiones}).
-\end{recuadro}
-
-Con el umbral del 50\,\%, que es el elegido para el análisis principal, H3 no es contrastable (subsección~\ref{subsec:res-contraste-h2-h5}), porque el combinado tiene las mismas dimensiones que el de calle.
-\\
-
-\textbf{Análisis exploratorio.} Con el 40 y el 60\,\% el combinado tiene más dimensiones que cada conjunto por separado (tabla~\ref{tab:res-dimensiones-umbral}), así que con estos porcentajes sí que se puede comparar. Con el 40\,\% suma el pavimento a las dimensiones de calle, y con el 60\,\% suma los cruces.
-\\
-
-Para saber si hay o no mejora, se resta a la F1 macro media de los pliegues del combinado la del mejor de los otros dos, con el mismo umbral, modelo, estrategia y perfil. Como regla, solo se comprueba si el resultado es positivo o negativo.
-\\
-
-Se considera que un caso «mejora» si la diferencia es positiva en los 4 modelos, «no mejora» si es cero o negativa en los 4 y «depende del modelo» en el resto.
-\\
-
-Con el umbral del 40\,\% mejoran 8 casos (todos de las estrategias mezclada y dentro de la ciudad, pero ninguno entre ciudades), 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3 casos, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}). La tabla~\ref{tab:res-h3-umbral} recoge la diferencia media de cada modelo, que con el 40\,\% está entre $-$0,001 y 0,009. Con el 60\,\% solo es positiva en la regresión logística.
-\\
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/h3_mejora_combinado_por_caso.png}
-  \caption{Número de modelos (de 4) en los que el conjunto combinado mejora al mejor de los otros dos, por estrategia y perfil, con los umbrales del 40 y el 60\,\%.}
-  \label{fig:res-h3-mejora}
-  \fuente{Elaboración propia.}
-\end{figure}
-
-\begin{table}[htbp]
-  \centering
-  \caption{Diferencia media de F1 macro entre el combinado y el mejor de los otros dos conjuntos, por modelo y umbral.}
-  \label{tab:res-h3-umbral}
-  \small
-  \begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.12\textwidth} >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
-    \toprule
-    \cabeceratabla Umbral & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
-    \midrule
-    40\,\% & 0,000 & $-$0,001 & 0,008 & 0,009 \\
-    60\,\% & 0,025 & $-$0,012 & $-$0,001 & $-$0,014 \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia a partir de \texttt{h3-por-umbral-y-modelo.csv}.}
-\end{table}
+Con el 40 y el 60\,\% el combinado sí tiene más dimensiones que cada conjunto por separado (tabla~C.21 del anexo~C), así que se hace un análisis exploratorio. Se resta a la F1 macro media de los pliegues del combinado la del mejor de los otros dos, con el mismo umbral, modelo, estrategia y perfil, y solo se comprueba si el resultado es positivo o negativo. Un caso «mejora» si la diferencia es positiva en los 4 modelos, «no mejora» si es cero o negativa en los 4 y «depende del modelo» en el resto. Con el 40\,\% mejoran 8 casos (todos de las estrategias mezclada y dentro de la ciudad, y ninguno entre ciudades) y con el 60\,\% mejoran 3 (figura~C.15 del anexo~C). Con el 40\,\% la diferencia media está entre $-$0,001 y 0,009 (tabla~C.22 del anexo~C).
 
 \subsection{Qué se concluiría con cada umbral}
 \label{subsec:res-conclusiones-umbral}
 
-La tabla~\ref{tab:res-conclusiones-umbral} resume lo que se concluiría con cada umbral. Con el 50\,\% se mantiene lo que se ha comentado en las subsecciones anteriores; si se hubiera elegido el 40\,\%, las conclusiones de H1 serían mejores, mientras que con el 60\,\% H2 y H5 saldrían peores.
-\\
-
-Con el 60\,\% H2 ya tiene 2 casos refutados, y H5 los tiene con el 75\,\%. Con el 90\,\% se refutan 8 de los 12 casos en ambas. Esto es coherente con que, cuanto mayor sea el umbral, menos dimensiones tenga el conjunto de calle (tabla~\ref{tab:res-dimensiones-umbral}).
-\\
-
-Las etiquetas de la tabla se definen así:
-\begin{itemize}
-    \item «No se refuta», si no hay casos refutados y la mayoría no se refutan en ningún modelo.
-    \item «Depende del modelo», si predominan los casos que dependen del modelo y hay 1 refutado como máximo.
-    \item «Depende del modelo, con refutados», si ya hay casos refutados y casi todos dependen del modelo.
-    \item «Se refuta en la mayoría», si más de la mitad de los casos se refutan en los 4 modelos.
-\end{itemize}
-
-En la columna de H3 se indica cuántos casos mejoran.
-\\
+La tabla~\ref{tab:res-conclusiones-umbral} resume lo que se concluiría con cada umbral. Las etiquetas resumen el reparto de los casos entre refutados, no refutados y dependientes del modelo.
 
 \begin{table}[htbp]
   \centering
@@ -665,265 +276,75 @@ En la columna de H3 se indica cuántos casos mejoran.
   \fuente{Elaboración propia.}
 \end{table}
 
-\Needspace{6\baselineskip}
 \sintesisresultado{
-  \item \sintesisclave{Umbrales} El cartográfico y aéreo queda vacío desde el 75\,\%, y el combinado coincide con calle con el 50, el 75 y el 90\,\% (tabla~\ref{tab:res-dimensiones-umbral}).
-  \item \sintesisclave{H1, H2 y H5} H1 solo se puede contrastar con el 40, el 50 y el 60\,\%, y tiene 1 caso refutado con el 50 y el 60\,\%. H2 y H5 no tienen ninguno refutado con el 40 y el 50\,\%, y tienen 2 con el 75\,\% y 8 con el 90\,\% (figura~\ref{fig:res-reparto-umbral}).
-  \item \sintesisclave{H3} No se puede contrastar con el 50\,\%. Con el 40\,\% mejoran 8 casos, 2 dependen del modelo y 2 no mejoran. Con el 60\,\% mejoran 3, 7 dependen del modelo y 2 no mejoran (figura~\ref{fig:res-h3-mejora}).
-  \item \sintesisclave{Otros umbrales} Con el 40\,\% no se refuta ningún caso de H1, H2 y H5. Con el 60\,\% H2 ya tiene casos refutados, y con el 90\,\% H2 y H5 se refutan en la mayoría de los casos (tabla~\ref{tab:res-conclusiones-umbral}).
-  \item \sintesisclave{Límite} La regla de H3 solo mira si la diferencia es positiva o negativa, y con el 60\,\% solo la regresión logística sale positiva (tabla~\ref{tab:res-h3-umbral}). Los resultados de H3 con el 40 y el 60\,\% son exploratorios y dependen del umbral.
+  \item \sintesisclave{Umbrales} El cartográfico y aéreo queda vacío desde el 75\,\%, y el combinado coincide con calle con el 50, el 75 y el 90\,\% (tabla~C.21 del anexo~C).
+  \item \sintesisclave{H1, H2 y H5} H1 solo se puede contrastar con el 40, el 50 y el 60\,\%, y tiene 1 caso refutado con el 50 y el 60\,\%. H2 y H5 no tienen ninguno refutado con el 40 y el 50\,\%, y tienen 2 con el 75\,\% y 8 con el 90\,\% (figura~\ref{fig:res-reparto-umbral} y tabla~\ref{tab:res-conclusiones-umbral}).
+  \item \sintesisclave{H3} No es contrastable con el 50\,\%. Con el 40\,\% mejoran 8, 2 dependen y 2 no mejoran. Con el 60\,\% mejoran 3, 7 dependen del modelo y 2 no mejoran (figura~C.15 del anexo~C).
+  \item \sintesisclave{Límite} La regla de H3 solo mira si la diferencia es positiva o negativa, y con el 60\,\% solo la regresión logística sale positiva (tabla~C.22 del anexo~C).
 }
 
 \section{Sensibilidad a errores de extracción (ruido)}
 \label{sec:res-ruido}
 
-En esta sección se añade ruido al test con los 4 modelos y los hiperparámetros ajustados, como se describe en la sección~\ref{sec:dis-ruido}. Como se ha indicado, las magnitudes aplicadas del ruido son una decisión del autor.
-\\
-
-Primero se mide la pérdida relativa de la F1 macro frente al mismo conjunto sin ruido, que es positiva cuando la F1 macro baja, y negativa cuando sube. Después se aplica el criterio de refutación, que compara la F1 macro del conjunto con el 80\,\% de la del conjunto completo. Para ello, se usa el umbral de viabilidad del 50\,\% y se evalúan los 12 casos de cada conjunto.
-\\
+En esta sección se añade ruido al test con los 4 modelos y los hiperparámetros ajustados, como se describe en la sección~\ref{sec:dis-ruido}. Se mide la pérdida relativa de la F1 macro frente al mismo conjunto sin ruido, que es positiva cuando baja y negativa cuando sube, y después se aplica el criterio de refutación con el umbral de viabilidad del 50\,\% y los 12 casos de cada conjunto.
 
 \subsection{Pérdida de la F1 macro}
 
-Las figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdida-calle} muestran la pérdida de F1 macro de cada modelo con el cartográfico y aéreo y con calle, como media de los 4 perfiles, y la tabla~\ref{tab:res-ruido-perdida} recoge sus valores. Con las estrategias mezclada y dentro de la ciudad, los 4 modelos pierden más F1 macro a medida que aumenta el nivel de ruido, tanto con el cartográfico y aéreo como con calle.
-\\
-
-\textbf{Mezclada y dentro de la ciudad.} La regresión logística es la que menos pierde (entre el 0,8 y el 1,2\,\% con el nivel 0,1; y entre el 9,3 y el 10,8\,\% con el nivel 0,5). Le sigue \textit{random forest} (pierde entre el 5,2 y el 8,0\,\% con el nivel 0,1; y entre el 16,5 y el 20,8\,\% con el nivel 0,5), mientras que XGBoost y LightGBM son los que más pierden.
-\\
-
-\textbf{Dentro de la ciudad.} XGBoost es el que más pierde (entre el 20,5 y el 20,7\,\% con el nivel 0,1; y entre el 27,8 y el 28,6\,\% con el nivel 0,5).
-\\
-
-\textbf{Mezclada.} En cambio, el que más pierde depende del conjunto. Con calle es XGBoost en los 3 niveles, y con el cartográfico y aéreo es XGBoost con el nivel 0,1 y LightGBM con los niveles 0,25 y 0,5.
-\\
+La figura~\ref{fig:res-ruido-perdida-cartografico} muestra la pérdida de cada modelo con el cartográfico y aéreo, como media de los 4 perfiles, y la figura~C.13 del anexo~C la de calle (valores en la tabla~C.23). La regresión logística es la que menos pierde, le sigue \textit{random forest}, y XGBoost y LightGBM son los que más pierden. Dentro de la ciudad el que más pierde es XGBoost.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_cartografico_aereo.png}
-  \caption{Pérdida relativa de la F1 macro con ruido en el test con el conjunto cartográfico y aéreo, por nivel de ruido, estrategia y modelo.}
+  \includegraphics[width=0.85\linewidth, trim=0 5pt 0 5pt, clip]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_cartografico_aereo.png}
+  \caption{Pérdida relativa de la F1 macro con ruido, con el cartográfico y aéreo.}
   \label{fig:res-ruido-perdida-cartografico}
   \fuente{Elaboración propia.}
 \end{figure}
 
-\textbf{Entre ciudades.} La pérdida de la regresión logística, de \textit{random forest} y de LightGBM sube con el nivel de ruido, y su valor más alto es el 13,9\,\%, con el nivel 0,5. Con XGBoost, en cambio, la F1 macro sube con el ruido, así que la pérdida es negativa. Con los niveles de 0,1 a 0,5, pasa de $-$12,9 a $-$28,4\,\% con el cartográfico y aéreo, y de $-$2,1 a $-$18,4\,\% con calle.
-\\
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics[width=0.85\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_calle.png}
-  \caption{Pérdida relativa de la F1 macro con ruido en el test con el conjunto de calle, por nivel de ruido, estrategia y modelo.}
-  \label{fig:res-ruido-perdida-calle}
-  \fuente{Elaboración propia.}
-\end{figure}
-
-\begin{table}[!htbp]
-  \centering
-  \caption{Pérdida relativa media de la F1 macro, en porcentaje, con ruido en el test, por estrategia, modelo, conjunto y nivel de ruido.}
-  \label{tab:res-ruido-perdida}
-  \footnotesize
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.27\textwidth} *{6}{>{\centering\arraybackslash}X}}
-    \toprule
-    \cabeceratabla & \multicolumn{3}{c}{Cartográfico y aéreo} & \multicolumn{3}{c}{Calle} \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-    \cabeceratabla Modelo & 0,1 & 0,25 & 0,5 & 0,1 & 0,25 & 0,5 \\
-    \midrule
-    \filagrupo{7}{Dentro de la ciudad}
-    \quad Regresión logística & 0,8 & 3,9 & 10,8 & 1,2 & 5,1 & 10,7 \\
-    \quad \textit{Random forest} & 8,0 & 13,7 & 20,8 & 5,2 & 9,9 & 16,5 \\
-    \quad XGBoost & 20,5 & 23,7 & 28,6 & 20,7 & 24,5 & 27,8 \\
-    \quad LightGBM & 12,2 & 16,4 & 22,4 & 7,8 & 12,7 & 19,6 \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-7}\arrayrulecolor{black}
-    \filagrupo{7}{Mezclada}
-    \quad Regresión logística & 0,9 & 3,2 & 9,3 & 0,9 & 3,7 & 9,5 \\
-    \quad \textit{Random forest} & 6,6 & 12,8 & 20,4 & 6,6 & 13,0 & 20,6 \\
-    \quad XGBoost & 11,4 & 16,4 & 22,7 & 14,1 & 18,0 & 22,2 \\
-    \quad LightGBM & 10,2 & 16,6 & 23,3 & 8,3 & 15,7 & 22,1 \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-7}\arrayrulecolor{black}
-    \filagrupo{7}{Entre ciudades}
-    \quad Regresión logística & 0,4 & 5,6 & 13,1 & 4,6 & 5,2 & 8,6 \\
-    \quad \textit{Random forest} & 1,0 & 4,0 & 13,6 & 1,3 & 8,8 & 13,9 \\
-    \quad XGBoost & $-$12,9 & $-$22,7 & $-$28,4 & $-$2,1 & $-$10,7 & $-$18,4 \\
-    \quad LightGBM & 0,0 & 1,5 & 7,8 & 0,2 & 4,0 & 4,5 \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia a partir de \texttt{ruido-perdida.csv}.}
-\end{table}
-
-\textbf{XGBoost.} Como se ha comprobado que XGBoost es el que más pierde con el nivel 0,1 dentro de la ciudad y con la mezclada, y que entre ciudades su F1 macro sube, se decidió repetir el análisis con un nivel mucho más pequeño de 0,001 desviaciones típicas.
-\\
-
-Con ese nivel, XGBoost ya pierde F1 macro dentro de la ciudad y con la mezclada. La tabla~\ref{tab:res-ruido-xgboost} muestra su pérdida con el nivel 0,001 y con el 0,1, con el valor menor y el mayor según el perfil y el conjunto.
-\\
-
-\begin{table}[!htbp]
-  \centering
-  \caption{Pérdida relativa de la F1 macro de XGBoost, en porcentaje, con ruido en el test: valor menor y mayor según el perfil y el conjunto.}
-  \label{tab:res-ruido-xgboost}
-  \footnotesize
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.30\textwidth} *{2}{>{\centering\arraybackslash}X}}
-    \toprule
-    \cabeceratabla Estrategia & 0,001 & 0,1 \\
-    \midrule
-    Dentro de la ciudad & 11,8 a 20,9 & 16,5 a 25,1 \\
-    Mezclada & 3,7 a 17,9 & 6,9 a 18,6 \\
-    Entre ciudades & $-$0,5 a 3,3 & $-$39,3 a 1,8 \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia a partir de \texttt{ruido-nivel-minimo.csv}. Los valores con el nivel 0,001 por perfil están en la tabla~B.10 del anexo~B.}
-\end{table}
-
-Con el nivel 0,001, XGBoost pierde más que los otros tres modelos dentro de la ciudad y con la mezclada, en todos los perfiles y conjuntos. Los otros tres pierden como mucho el 7,7\,\% dentro de la ciudad y el 0,6\,\% con la mezclada. Los valores de cada modelo, perfil y conjunto están en la tabla~B.10 del anexo~B, que se entrega por separado.
-\\
-
-Esto es coherente con que las reglas de XGBoost usen umbrales que coinciden o son muy similares a los valores de las puntuaciones, que son pocos y discretos. Aun así, no se ha demostrado que esa sea la causa.
-\\
-
-Entre ciudades, con el nivel 0,001 la pérdida de XGBoost fluctúa entre el $-$0,5 y el 3,3\,\%, según el perfil y el conjunto. Es negativa en unos y positiva en otros, a diferencia de dentro de la ciudad y de la mezclada, donde es positiva en todos.
+Entre ciudades, la pérdida de la regresión logística, de \textit{random forest} y de LightGBM sube con el nivel. Con XGBoost, en cambio, la F1 macro sube con el ruido y la pérdida es negativa. Por eso se repitió el análisis de XGBoost con un nivel más pequeño, de 0,001 desviaciones típicas, con el que pierde dentro de la ciudad y con la mezclada, más que los otros tres modelos (tablas~C.24 y C.10 y apartado~C.7.4 del anexo~C).
 
 \subsection{Casos que cambian de estado}
 
-El criterio del 80\,\% indica que una hipótesis se refuta en un caso cuando la F1 macro del conjunto con ruido es inferior al 80\,\% de la del conjunto completo sin ruido. En función de cuántos de los 4 modelos queden por debajo, el caso puede ser no refutado (ninguno por debajo), refutado (los 4) o depende del modelo (el resto de casos).
-\\
+El criterio del 80\,\% se aplica comparando la F1 macro del conjunto con ruido con el 80\,\% de la del completo sin ruido. La tabla~C.25 del anexo~C muestra cuántos de los 12 casos se refutan, cuántos no y cuántos dependen del modelo. Con el nivel 0,5 no queda ningún caso no refutado, y hay 8 refutados con el cartográfico y aéreo y 7 con calle.
 
-La tabla~\ref{tab:res-ruido-estados} muestra, con cada nivel de ruido, cuántos de los 12 casos se refutan, cuántos no y cuántos dependen del modelo; y cuántos cambian de estado en comparación con el caso sin ruido.
-\\
-
-Con el nivel 0,5 no queda ningún caso que no se refute en ninguno de los dos conjuntos, y hay 8 casos refutados con el cartográfico y aéreo y 7 con calle. Además, los casos que cambian pasan siempre a un estado peor, y ninguno cambia a mejor. Con calle, los casos no refutados pasan de 8 a 1 ya con el nivel 0,1. De los 7 que pasan a depender del modelo, XGBoost queda por debajo del 80\,\% en los 7, y LightGBM solo en 1. Con el nivel 0,001, los no refutados pasan de 8 a 3, y en los 5 casos que pasan a depender del modelo solo queda por debajo XGBoost.
-\\
-
-\begin{table}[!htbp]
-  \centering
-  \caption{Reparto de los 12 casos por estado y cambios de estado, por nivel de ruido (umbral del 50\,\%).}
-  \label{tab:res-ruido-estados}
-  \footnotesize
-  \setlength{\tabcolsep}{3pt}
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth} *{3}{>{\centering\arraybackslash}X} *{3}{>{\centering\arraybackslash}X}}
-    \toprule
-    \cabeceratabla & \multicolumn{3}{c}{Casos por estado} & \multicolumn{3}{c}{Casos que cambian} \\
-    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
-    \cabeceratabla Nivel & No refutada & Depende del modelo & Refutada & De no refutada a depende & De no refutada a refutada & De depende a refutada \\
-    \midrule
-    \filagrupo{7}{Cartográfico y aéreo}
-    \quad 0 (sin ruido) & 3 & 8 & 1 & --- & --- & --- \\
-    \quad 0,001 & 2 & 9 & 1 & 1 & 0 & 0 \\
-    \quad 0,1 & 2 & 5 & 5 & 1 & 0 & 4 \\
-    \quad 0,25 & 1 & 4 & 7 & 2 & 0 & 6 \\
-    \quad 0,5 & 0 & 4 & 8 & 2 & 1 & 6 \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-7}\arrayrulecolor{black}
-    \filagrupo{7}{Calle}
-    \quad 0 (sin ruido) & 8 & 4 & 0 & --- & --- & --- \\
-    \quad 0,001 & 3 & 9 & 0 & 5 & 0 & 0 \\
-    \quad 0,1 & 1 & 11 & 0 & 7 & 0 & 0 \\
-    \quad 0,25 & 1 & 7 & 4 & 4 & 3 & 1 \\
-    \quad 0,5 & 0 & 5 & 7 & 2 & 6 & 1 \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia a partir de \texttt{ruido-reparto-casos.csv} y \texttt{ruido-cambios.csv}. Los valores con el nivel 0,001 y el detalle por modelo salen de los ficheros de la carpeta \texttt{nivel-minimo}.}
-\end{table}
-
-\Needspace{6\baselineskip}
 \sintesisresultado{
-  \item \sintesisclave{Pérdida} Con ruido en el test, la pérdida de F1 macro sube con el nivel en las estrategias mezclada y dentro de la ciudad, y la regresión logística es la que menos pierde. Entre ciudades, XGBoost es el único modelo cuya F1 macro sube con el ruido (figuras~\ref{fig:res-ruido-perdida-cartografico} y~\ref{fig:res-ruido-perdida-calle}, y tabla~\ref{tab:res-ruido-perdida}).
-  \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~\ref{tab:res-ruido-estados}). XGBoost queda por debajo del 80\,\% en los 7 casos que pasan a depender del modelo con el nivel 0,1 y en los 5 con el 0,001.
-  \item \sintesisclave{Límite} Los niveles de ruido (0,001, 0,1, 0,25 y 0,5 desviaciones típicas) han sido decisión del autor.
+  \item \sintesisclave{Pérdida} Con ruido en el test, la pérdida de F1 macro sube con el nivel en las estrategias mezclada y dentro de la ciudad, y la regresión logística es la que menos pierde. Entre ciudades, XGBoost es el único modelo cuya F1 macro sube con el ruido (figura~\ref{fig:res-ruido-perdida-cartografico}, y figura~C.13 y tabla~C.23 del anexo~C).
+  \item \sintesisclave{Estados} Los casos solo cambian a un estado peor, y con calle los no refutados pasan de 8 a 1 con el nivel 0,1 (tabla~C.25 del anexo~C). XGBoost queda por debajo del 80\,\% en los 7 casos que pasan a depender del modelo con el nivel 0,1 y en los 5 con el 0,001.
 }
 
 \section{Contraste de H7 con la pendiente y la anchura}
 \label{sec:res-h7}
 
-En esta sección se contrasta la hipótesis H7 (tabla~\ref{tab:hipotesis}), que se recuerda a continuación.
-\\
+Se contrasta la hipótesis H7 (tabla~\ref{tab:hipotesis}), que dice que las variables de fuentes cartográficas públicas son viables para sustituir a las medidas \textit{in situ} sin pérdida significativa de rendimiento. Se refuta si los valores reales no confirman la estimación o el rendimiento es claramente inferior.\looseness=-1
 
-\begin{recuadro}[hipotesis]{H7}
-\textbf{H7}: las variables obtenidas de fuentes cartográficas públicas son viables para sustituir a las medidas \textit{in situ} sin una pérdida significativa de rendimiento.
+Se contrasta primero con la pendiente y en Albacete (sección~\ref{sec:dis-h7}). Se sustituye la pendiente de los datos originales, que aquí se llama pendiente original, por la calculada con el MDT02, y se vuelven a entrenar los modelos. Después se hace lo mismo con la anchura calculada con el Catastro (subsección~\ref{subsec:res-h7-anchura}).\looseness=-1
 
-Se refuta si los valores reales no confirman la estimación o el rendimiento es claramente inferior.
-\end{recuadro}
+La pendiente longitudinal se ha podido calcular con el MDT02 en 904 de los 916 tramos de Albacete (98,7\,\%), que son los que tienen geometría. Es coherente con la viabilidad del 80\,\% que estima la tabla~B.6 del anexo~B. Esta comparación es descriptiva, porque no se fijó un umbral para la mitad del enunciado de H7 que habla de «confirmar la estimación». La pendiente del MDT02 da 0,1 a 156 de los 904 tramos, y la original solo a 3 (tabla~C.27 del anexo~C).
 
-Se contrasta primero con la pendiente y en Albacete (sección~\ref{sec:dis-h7}). Se sustituye la pendiente de los datos originales, que aquí se llama pendiente original, por la calculada con el MDT02, y se vuelven a entrenar los modelos. Como rendimiento claramente inferior se fijó que la F1 macro con el MDT02 baje del 80\,\% de la que se obtiene con la pendiente original. Después se hace lo mismo con la anchura calculada con el Catastro (subsección~\ref{subsec:res-h7-anchura}).
-\\
+\subsection{Resultados con la pendiente}
+\label{subsec:res-h7-completo}
 
-La pendiente longitudinal se ha podido calcular con el MDT02 en 904 de los 916 tramos de Albacete (98,7\,\%), que son los que tienen geometría. Es coherente con la viabilidad del 80\,\% que estima la tabla~\ref{tab:viabilidad}. Esta comparación es descriptiva, porque no se fijó un umbral para la mitad del enunciado de H7 que habla de «confirmar la estimación».
-\\
-
-Antes de comparar la F1 macro, la tabla~\ref{tab:res-h7-matriz} muestra cuántos tramos de Albacete tienen cada combinación de puntuación de pendiente en los datos originales (0,1, 0,5 y 1,0) y en el MDT02 (0,1 y 1,0), con el porcentaje que supone sobre el total de cada fila.
-\\
-
-La pendiente del MDT02 da 0,1 a 156 de los 904 tramos, y la original solo a 3. De los 684 tramos con 1,0 en la original, 97 (el 14\,\%) pasan a 0,1 con el MDT02. De los 217 con 0,5, que el MDT02 no puede reproducir porque solo tiene 2 valores, 160 pasan a 1,0 y 57 a 0,1.
-\\
-
-\begin{table}[htbp]
-  \centering
-  \caption{Tramos de Albacete por puntuación de pendiente original y del MDT02.}
-  \label{tab:res-h7-matriz}
-  \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth} >{\centering\arraybackslash}p{0.16\textwidth}}
-    \toprule
-    \cabeceratabla Pendiente original & MDT02 = 0,1 & MDT02 = 1,0 & Total \\
-    \midrule
-    0,1 & 2 (67\,\%) & 1 (33\,\%) & 3 \\
-    0,5 & 57 (26\,\%) & 160 (74\,\%) & 217 \\
-    1,0 & 97 (14\,\%) & 587 (86\,\%) & 684 \\
-    \midrule
-    Total & 156 (17\,\%) & 748 (83\,\%) & 904 \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia a partir de \texttt{h7-matriz-pendiente.csv}.}
-\end{table}
-
-La figura~\ref{fig:res-h7-variantes} muestra la F1 macro de cada variante de la pendiente con los 2 conjuntos de variables, para cada modelo y como media de los 4 perfiles. En cada grupo hay una barra por modelo. La regresión logística es la que tiene la F1 más baja en todas las variantes, entre 0,692 y 0,849, mientras que los modelos de árboles están siempre entre 0,930 y 0,991 y cambian poco de una variante a otra.
-\\
+La figura~\ref{fig:res-h7-variantes} muestra la F1 macro de cada variante de la pendiente con los 2 conjuntos de variables, para cada modelo y como media de los 4 perfiles. La regresión logística tiene la F1 más baja en todas las variantes, mientras que los modelos de árboles cambian poco entre ellas.\looseness=-1
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.8\linewidth]{capitulos/06-resultados-evaluacion/figuras/h7_f1_por_variante.png}
+  \includegraphics[width=0.8\linewidth, trim=0 5pt 0 5pt, clip]{capitulos/06-resultados-evaluacion/figuras/h7_f1_por_variante.png}
   \caption{F1 macro de cada variante de la pendiente.}
   \label{fig:res-h7-variantes}
   \fuente{Elaboración propia.}
 \end{figure}
 
-\subsection{Conjunto completo}
-\label{subsec:res-h7-completo}
+\textbf{Conjunto completo.} Al sustituir la pendiente original por la del MDT02, la F1 macro baja de 0,954 a 0,940, con un cociente de 0,986 (por perfil, de 0,977 en el cognitivo a 0,995 en el funcional). Ninguno de los 16 casos, que son cada modelo con cada perfil, baja del 80\,\%, y los más bajos son los de la regresión logística de los perfiles cognitivo y sensorial, con 0,931 y 0,930. Sin ninguna pendiente el resultado es casi el mismo, y la F1 cambia como mucho 0,007 por perfil. Esto sugiere que la pendiente pesa poco en el conjunto completo, lo que es coherente con la sección~\ref{sec:res-importancia}, donde nunca está entre las 3 más importantes de ningún perfil. Por ello, con el conjunto completo no se puede valorar bien si el MDT02 bastaría como única fuente.
 
-Con el conjunto completo se sustituye la pendiente original por la del MDT02, y la F1 macro baja de 0,954 a 0,940, lo que supone un cociente de 0,986. Si se calcula para cada perfil con la F1 macro de los 4 modelos, el cociente va de 0,977 en el cognitivo a 0,995 en el funcional.
-\\
-
-Ninguno de los 16 casos, que son cada modelo con cada perfil, baja del 80\,\%. Los más bajos son los de la regresión logística de los perfiles cognitivo y sensorial, con 0,931 y 0,930, mientras que los modelos de árboles apenas cambian.
-\\
-
-Sin ninguna pendiente el resultado es casi el mismo que con la del MDT02, y la F1 cambia como mucho 0,007 por perfil. Esto sugiere que la pendiente pesa poco en el conjunto completo, lo que es coherente con la sección~\ref{sec:res-importancia}, donde nunca está entre las 3 dimensiones más importantes de ningún perfil.
-\\
-
-Por este motivo, con el conjunto completo no se puede valorar bien si el MDT02 bastaría como única fuente para calcular la puntuación de la pendiente. Además, con el MDT02 solo se calcula la pendiente longitudinal, y la puntuación de la pendiente original incluye también la transversal.
-\\
-
-\subsection{Conjunto cartográfico y aéreo}
-\label{subsec:res-h7-cartografico}
-
-Con el conjunto cartográfico y aéreo, la pendiente influye mucho más en el resultado que con el completo. Con el umbral del 50\,\% este conjunto solo tiene los cruces y el mobiliario (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que no incluye ninguna pendiente. Sin ella, la F1 macro es 0,886. Esto permite añadirle la pendiente original, la del MDT02 o ninguna, y comparar los resultados.
-\\
-
-Al añadir la dimensión pendiente del conjunto original la F1 macro sube a 0,911, y al añadir la que sale del MDT02 baja a 0,875, por debajo incluso de no usar ninguna pendiente. El cociente de la F1 macro con la pendiente del MDT02 frente a la original es 0,961, y ningún caso baja del 80\,\%.
-\\
-
-Con la pendiente de la calle entera calculada con el MDT02, la F1 macro es 0,878. Es algo mejor que la del MDT02 por segmentos, pero sigue lejos de 0,911.
-\\
-
-El cociente más bajo con el cartográfico y aéreo es el de la regresión logística del perfil sensorial (0,892), todavía por encima del 80\,\%. Es decir, con el 80\,\% no se refuta ningún caso, pero el MDT02 queda por debajo de no usar ninguna pendiente (tabla~\ref{tab:res-h7-anadir}, subsección~\ref{subsec:res-contraste-h7}).
-\\
+\textbf{Conjunto cartográfico y aéreo.} Aquí la pendiente influye mucho más. Con el umbral del 50\,\% este conjunto solo tiene los cruces y el mobiliario (subsección~\ref{subsec:dis-conjuntos-variables}), por lo que no incluye ninguna pendiente, y su F1 macro es 0,886. El cociente con el MDT02 frente a la original es 0,961, y el más bajo es el de la regresión logística del perfil sensorial (0,892), por encima del 80\,\%. Las F1 macro al añadir cada pendiente están en la tabla~\ref{tab:res-h7-anadir}.
 
 \subsection{Contraste de H7}
 \label{subsec:res-contraste-h7}
 
-Con el criterio del 80\,\% fijado al inicio, H7 no se refuta. En ningún caso la F1 macro con la pendiente del MDT02 baja del 80\,\% de la que se obtiene con la original, con ninguno de los 2 conjuntos.
-\\
-
-Este criterio solo compara el MDT02 con la pendiente original. El conjunto cartográfico y aéreo permite ver algo más, porque no tiene pendiente y se puede comprobar si añadirla mejora la F1 macro respecto a no tenerla (0,886, tabla~\ref{tab:res-h7-anadir}).
-\\
+Con el criterio del 80\,\% fijado al inicio, H7 no se refuta. En ningún caso, con ninguno de los 2 conjuntos, la F1 macro con la pendiente del MDT02 baja del 80\,\% de la original. El conjunto cartográfico y aéreo permite ver algo más, porque no tiene pendiente y se puede comprobar si añadirla mejora la F1 macro respecto a no tenerla (0,886, tabla~\ref{tab:res-h7-anadir}).
 
 \begin{table}[!htbp]
   \centering
-  \caption{Conjunto cartográfico y aéreo al añadir cada pendiente, respecto a no añadir ninguna.}
+  \caption{Conjunto cartográfico y aéreo al añadir cada pendiente, frente a ninguna.}
   \label{tab:res-h7-anadir}
   \small
   \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.17\textwidth} >{\centering\arraybackslash}p{0.17\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
@@ -939,52 +360,19 @@ Este criterio solo compara el MDT02 con la pendiente original. El conjunto carto
   \fuente{Elaboración propia a partir de \texttt{h7-resumen.csv}. Los casos son los 16 de cada modelo y perfil.}
 \end{table}
 
-Al añadir la original, mejora en los 16 casos, 0,025 de media. Al añadir la del MDT02, empeora en 15 de los 16, 0,011 de media, y con la pendiente total en 13 de los 16, 0,008 de media.
-\\
+La comparación con el conjunto sin pendiente no estaba prevista, sino que se hizo al ver los resultados. Por eso se presenta como una observación y no cambia el veredicto. Indica que el MDT02 no sustituye a la pendiente original en el conjunto cartográfico y aéreo, porque al añadirlo el resultado empeora respecto a no tener pendiente, y con la original mejora.
 
-Por tanto, con el criterio fijado al inicio, H7 se marca como \veredicto{norefutada} para la pendiente. Además, esta comparación con el conjunto sin pendiente no estaba prevista, sino que se hizo al ver los resultados. Por eso se presenta como una observación y no cambia el veredicto. Indica que el MDT02 no sustituye a la pendiente original en el conjunto cartográfico y aéreo, porque al añadirlo el resultado empeora respecto a no tener pendiente, y con la original mejora.
-\\
-
-Esto no quiere decir que el MDT02 no sirva para obtener la pendiente longitudinal. Solo indica que esta extracción no ha permitido sustituir la puntuación de la pendiente del conjunto de datos de Albacete.
-\\
-
-La causa puede ser que no se calcula la pendiente transversal, o que se desconoce el algoritmo del equipo técnico.
-\\
-
-También puede influir la precisión del MDT02. El IGN indica para la segunda cobertura un error vertical (RMSE Z) de como máximo 25 cm en el modelo de malla de 2 m, y de 20 cm en la nube de puntos de la que se obtiene~\parencite{pnoa_lidar_especificaciones}. En trozos de 3 m, un error de esa magnitud puede cambiar mucho la pendiente.
-\\
-
-Además, solo se ha contrastado la pendiente y en una ciudad (sección~\ref{sec:res-limitaciones}).
-\\
+Esto no quiere decir que el MDT02 no sirva para obtener la pendiente longitudinal, sino que esta extracción no ha permitido sustituir la puntuación de la pendiente del conjunto de datos de Albacete. La causa puede ser que no se calcula la pendiente transversal, que se desconoce el algoritmo del equipo técnico o la precisión del MDT02: el IGN indica un error vertical (RMSE Z) de hasta 25 cm~\parencite{pnoa_lidar_especificaciones}, y en trozos de 3 m un error de esa magnitud puede cambiar mucho la pendiente.
 
 \subsection{Anchura con el Catastro}
 \label{subsec:res-h7-anchura}
 
-La anchura se ha podido calcular con el Catastro (subsección~\ref{subsec:dis-h7-anchura}) en 859 de los 916 tramos de Albacete. Primero se compara la puntuación de anchura del inventario con la calculada, mediante la correlación de Spearman, porque no importa que los valores sean exactamente iguales, sino que los tramos se ordenen más o menos de la misma manera.
-\\
+La anchura se ha podido calcular con el Catastro (subsección~\ref{subsec:dis-h7-anchura}) en 859 de los 916 tramos de Albacete. La correlación de Spearman entre la puntuación de anchura del inventario y la calculada es baja, de 0,21 a 0,27 según el perfil (0,25 en el global).
 
-Los valores de la correlación son bastante bajos, de 0,21 a 0,27 según el perfil (0,25 en el global). El que mejor sale es el tráfico diferenciado, donde se ha podido calcular el ancho con las líneas de acera, aunque la correlación es débil (0,24). El coeficiente empeora en las plataformas únicas (0,13) y todavía más en las peatonales, donde es negativo ($-$0,15).
-\\
+Con el criterio fijado antes de calcular, H7 se refuta en un caso si la F1 macro con la anchura del Catastro es inferior al 80\,\% de la del inventario, con el mismo modelo y perfil, y con el conjunto completo y el cartográfico y aéreo. Ningún caso baja del 80\,\%, así que H7 no se refuta.\looseness=-1
 
-En estos casos no se ha hecho un tratamiento especial del cálculo de la anchura, y parece que se necesitaría. Quizás no se han tenido en cuenta las regulaciones sobre la plataforma única, o la medición de manzana a manzana no ha sido todo lo buena que se esperaba.
-\\
+Esto no quiere decir que la anchura del Catastro sustituya a la del inventario, solo que con el criterio del 80\,\%, que pudo ser demasiado permisivo, no se refuta. El mobiliario urbano se ha estimado, y para mejorar la anchura se podría utilizar el de la Base Topográfica Urbana (BTU) del visor cartográfico del Ayuntamiento de Albacete.
 
-Aunque la correlación es baja, se hace igualmente el contraste de H7, con el criterio fijado antes de calcular. H7 se refuta en un caso si la F1 macro con la anchura del Catastro es inferior al 80\,\% de la que da la del inventario, con el mismo modelo y el mismo perfil. Se hace con el conjunto completo, donde se sustituye, y con el cartográfico y aéreo, donde se añade.
-\\
-
-Ningún caso queda por debajo del 80\,\%, ni con el conjunto completo ni con el cartográfico y aéreo, así que con este criterio H7 no se refuta. Con el conjunto completo, la F1 macro pasa de 0,954 con la anchura del inventario a 0,943 con la del Catastro, con un cociente de 0,989. Con el cartográfico y aéreo pasa de 0,915 a 0,887, con un cociente de 0,969, y queda por debajo de la F1 sin anchura, que es 0,892.
-\\
-
-Esto no quiere decir que la anchura del Catastro sustituya a la del inventario, solo que con el criterio del 80\,\% no se refuta. Por cómo se planteó H7, la correlación indica que no se ha conseguido acercarse a la puntuación del inventario, o solo de manera débil. Además, el 80\,\% permite perder hasta el 20\,\% de la F1 macro, y el criterio inicial pudo ser demasiado permisivo.
-\\
-
-De todas maneras, hay que considerar que no se ha incluido el mobiliario urbano real, sino que se ha estimado, y eso ha podido hacer que los datos sean bastante diferentes de la realidad. Algunas calles tienen mobiliario y otras no, y en algunas el mobiliario está dispuesto de manera accesible.
-\\
-
-Para mejorar la anchura, una de las ideas es utilizar el mobiliario de la Base Topográfica Urbana (BTU) del visor cartográfico del Ayuntamiento de Albacete. Así se podría calcular mejor la anchura de paso libre de cada calle.
-\\
-
-\Needspace{6\baselineskip}
 \sintesisresultado{
   \item \sintesisclave{Conjunto completo} La F1 macro es 0,954 con la pendiente original, 0,940 con la del MDT02 y 0,941 sin pendiente. El cociente es 0,986 y ningún caso baja del 80\,\%.
   \item \sintesisclave{Cartográfico y aéreo} La F1 macro es 0,886 sin pendiente, 0,911 al añadir la original y 0,875 al añadir la del MDT02. El cociente es 0,961 y ningún caso baja del 80\,\%. Añadir la original mejora los 16 casos, y añadir la del MDT02 empeora 15.
@@ -996,24 +384,11 @@ Para mejorar la anchura, una de las ideas es utilizar el mobiliario de la Base T
 \section{Resumen del contraste de las hipótesis}
 \label{sec:res-resumen}
 
-La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), así que una hipótesis queda no refutada si todos sus casos lo son, refutada si todos se refutan y depende del modelo en el resto. H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}).
-\\
-
-H7 se marca como no refutada, tanto con la pendiente (MDT02) como con la anchura (Catastro), siguiendo el criterio fijado al inicio (subsecciones~\ref{subsec:res-contraste-h7} y~\ref{subsec:res-h7-anchura}). Sin embargo, la observación posterior indica que ninguna de las dos sustituye a la original en el conjunto cartográfico y aéreo, por lo que este resultado debe leerse con cautela.
-\\
-
-Solo 1 de los casos de H1, H2 y H5 se refuta en los 4 modelos, y el resto no se refuta o depende del modelo. En H4 se refutan 2 de los 8 casos y los otros 6 dependen del modelo.
-\\
-
-La regresión logística es el modelo con más casos por debajo del 80\,\% en H1, y causa 3 de los 4 casos que dependen del modelo en H2 y H5. En H4 ocurre al contrario, porque tiene 2 casos por debajo y XGBoost los 8.
-\\
-
-Con un solo modelo, las 4 hipótesis siguen dependiendo de los casos, con algunas excepciones. H2 y H5 no se refutan con el \textit{random forest} o con XGBoost por separado, y H4 se refuta con XGBoost.
-\\
+La tabla~\ref{tab:res-resumen-hipotesis} muestra el estado de cada hipótesis con el umbral de viabilidad del 50\,\% y los hiperparámetros ajustados. Este estado se obtiene con la misma regla que el de cada caso (subsección~\ref{subsec:res-lectura}), y H6 sigue su propia regla (subsección~\ref{subsec:res-h6-contraste}).
 
 \begingroup
 \small
-\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.42\textwidth-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{0.24\textwidth} >{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}p{0.07\textwidth}}
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr0.34\textwidth-8\tabcolsep\relax} >{\raggedright\arraybackslash}p{0.22\textwidth} >{\raggedright\arraybackslash}p{0.37\textwidth} >{\raggedright\arraybackslash}p{0.07\textwidth}}
   \caption{Estado de cada hipótesis, con el umbral de viabilidad del 50\,\%.}\label{tab:res-resumen-hipotesis}\\
   \toprule
   \cabeceratabla Se refuta si & Estado & Casos & Sección \\
@@ -1053,89 +428,46 @@ Con un solo modelo, las 4 hipótesis siguen dependiendo de los casos, con alguna
   \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
   \filagrupo{4}{H7 · Las variables cartográficas públicas sustituyen a las medidas \textit{in situ} (secundaria)}
   \noalign{\penalty10000}
-  \textbf{Pendiente (MDT02).} La F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la original. & \veredicto{norefutada}\newline (criterio fijado) & Ningún caso baja del 80\,\%. En una observación posterior, añadir el MDT02 al conjunto cartográfico y aéreo empeora 15 de 16 casos, y no sustituye a la original. Solo con la pendiente y en Albacete. & \ref{sec:res-h7} \\
+  \textbf{Pendiente (MDT02).} La F1 macro con la pendiente del MDT02 es inferior al 80\,\% de la original. & \veredicto{norefutada}\newline (criterio fijado) & Ningún caso baja del 80\,\%. En una observación posterior, añadir el MDT02 al conjunto cartográfico y aéreo empeora 15 de 16 casos, y no sustituye a la original. & \ref{sec:res-h7} \\
   \arrayrulecolor{black!15}\cmidrule(lr){1-4}\arrayrulecolor{black}
-  \textbf{Anchura (Catastro).} La F1 macro con la anchura del Catastro es inferior al 80\,\% de la del inventario. & \veredicto{norefutada}\newline (criterio fijado) & Ningún caso baja del 80\,\%. En una observación posterior, añadir la del Catastro al conjunto cartográfico y aéreo baja la F1 macro de 0,892 a 0,887 y no sustituye a la del inventario. Solo en Albacete. & \ref{subsec:res-h7-anchura} \\
+  \textbf{Anchura (Catastro).} La F1 macro con la anchura del Catastro es inferior al 80\,\% de la del inventario. & \veredicto{norefutada}\newline (criterio fijado) & Ningún caso baja del 80\,\%. En una observación posterior, añadir la del Catastro al conjunto cartográfico y aéreo baja la F1 macro de 0,892 a 0,887 y no sustituye a la del inventario. & \ref{subsec:res-h7-anchura} \\
 \end{longtable}
 \fuentelong{Elaboración propia.}
 \endgroup
 
-Además, H3 no es contrastable con el 50\,\%, H6 se refuta con las 3 medidas y, con ruido en el test, los casos solo cambian a un estado peor (secciones~\ref{sec:res-sensibilidad-umbral},~\ref{sec:res-importancia} y~\ref{sec:res-ruido}).
-\\
-
-\section{Discusión}
+\section{Discusión y limitaciones}
 \label{sec:res-discusion}
 
-En esta sección se interpretan en conjunto los resultados de las secciones~\ref{sec:res-conjuntos-hipotesis} a~\ref{sec:res-h7}, sin añadir resultados nuevos, con un objetivo de síntesis del capítulo.
-\\
+\subsection{Discusión}
+\label{subsec:res-discusion-texto}
 
-\textbf{Calle frente a cartográfico y aéreo.} Según los resultados obtenidos, es coherente decir que las variables de calle rinden mejor que las cartográficas y aéreas. Con calle, la hipótesis H2 tiene 8 de 12 casos en los que ningún modelo refuta H2, frente a los 3 de la hipótesis H1 con el cartográfico y aéreo (tabla~\ref{tab:res-resumen-hipotesis}).
-\\
+Se interpretan los resultados de las secciones~\ref{sec:res-conjuntos-hipotesis} a~\ref{sec:res-h7}, sin resultados nuevos.\looseness=-1
 
-\textbf{La transferencia entre ciudades.} H4 tiene 8 casos (2 direcciones por 4 perfiles) y es la hipótesis con más casos refutados, 2, frente a 1 de 12 en H1 y 0 en H2. Los otros 6 dependen del modelo. Entre ciudades, ningún caso consigue que los 4 modelos lleguen al 80\,\% de la F1 macro que obtienen dentro de la ciudad de destino.
-\\
+\textbf{Calle frente a cartográfico y aéreo.} Las variables de calle rinden mejor que las cartográficas y aéreas, con 8 de 12 casos de H2 que ningún modelo refuta frente a 3 de H1 (tabla~\ref{tab:res-resumen-hipotesis}).
 
-Hay más diferencia entre direcciones que entre perfiles. Con Albacete $\rightarrow$ Algeciras, 14 de las 16 combinaciones de perfil y modelo quedan por debajo, y con Algeciras $\rightarrow$ Albacete, 8 de 16 (tabla~\ref{tab:res-h4-cocientes}). Con solo 2 ciudades, de tamaño distinto (916 y 506 tramos), no se puede separar el efecto de la dirección del de la ciudad.
-\\
+\textbf{La transferencia entre ciudades.} H4 es la hipótesis con más casos refutados, 2 de 8, frente a 1 de 12 en H1 y 0 en H2, y entre ciudades ningún caso consigue que los 4 modelos lleguen al 80\,\% de la F1 macro de dentro de la ciudad de destino. Hay más diferencia entre direcciones que entre perfiles (subsección~\ref{subsec:res-contraste-h4}), y con solo 2 ciudades no se puede separar el efecto de la dirección del de la ciudad.
 
-\textbf{El umbral de viabilidad.} La elección del umbral cambia las conclusiones de las hipótesis. Se partió del 50\,\%, que incluye una dimensión en un conjunto si al menos la mitad de sus características se pueden obtener de esa fuente. Con un umbral más exigente, como el 75\,\%, el conjunto cartográfico y aéreo quedaría vacío y no se podría comparar.
-\\
+\textbf{Umbral, ajuste y ruido.} La elección del umbral cambia las conclusiones (tabla~\ref{tab:res-conclusiones-umbral}). H3 solo se puede explorar con el 40 y el 60\,\%, con diferencias medias pequeñas, por lo que no se puede afirmar que el combinado mejore. La ventaja de calle con ruido es limitada (subsección~\ref{sec:res-limitaciones}).\looseness=-1
 
-Con el 40\,\% H1 no tiene ningún caso refutado, y con el 60\,\% H2 ya tiene 2. Con el 75\,\% H2 mantiene esos 2, y con el 90\,\% se refutan 8 de los 12, mientras que H1 no se puede contrastar con ninguno de los dos porque el conjunto cartográfico y aéreo queda completamente vacío (tabla~\ref{tab:res-conclusiones-umbral}).
-\\
+\textbf{Los modelos.} No hay un tipo de modelo que se comporte mejor en todas las hipótesis. Cuando se quitan variables (H1, H2 y H5), aguantan mejor los árboles. En H4 ocurre al revés, porque la regresión logística baja en 2 de los 8 casos y XGBoost en los 8.
 
-H3 no se puede contrastar con el 50\,\%, que es el umbral elegido; ni con el 75 y el 90\,\%, porque el combinado coincide con calle. Solo se puede explorar con el 40 y el 60\,\%, y ahí el resultado cambia mucho: con el 40\,\% mejoran 8 casos y con el 60\,\% solo 3, con diferencias medias de F1 macro muy pequeñas (tabla~\ref{tab:res-h3-umbral}). Por tanto, no se puede afirmar que el combinado mejore, porque depende del umbral (sección~\ref{sec:res-sensibilidad-umbral}).
-\\
+\textbf{H7.} Con la pendiente del MDT02 la F1 macro pierde poco, pero con el cartográfico y aéreo, que no la tiene, la original mejora la F1 macro y la del MDT02 la empeora. Con la anchura del Catastro tampoco mejora y la correlación con el inventario es baja. Por ello H7 se marca como no refutada con el criterio fijado al inicio, aunque la observación posterior indica que el MDT02 no sustituye a la original, que incluye la pendiente transversal (sección~\ref{sec:res-h7} y subsección~\ref{subsec:res-h7-anchura}).\looseness=-1
 
-\textbf{El ajuste de hiperparámetros.} En H1, H2 y H5 hay menos casos que dependen del modelo con los hiperparámetros por defecto que con los ajustados. En H1 pasan de 6 a 8 y en H2 y H5 de 1 a 4. En H4 ocurre al revés, de 7 a 6, aunque los casos refutados pasan de 1 a 2 (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-transferencia-h4}).
-\\
-
-\textbf{La regresión logística.} La regresión logística es el modelo con más casos por debajo del 80\,\% en H1, y causa 3 de los 4 casos que dependen del modelo en H2 y H5. En H4, aunque ningún caso se mantiene en los 4 modelos, es el que menos casos tiene por debajo de 0,8, 2 de 8 frente a los 8 de XGBoost (secciones~\ref{sec:res-resumen} y~\ref{sec:res-transferencia-h4}).
-\\
-
-No hay un tipo de modelo que se comporte mejor en todas las hipótesis. Cuando se quitan variables (H1, H2 y H5), aguantan mejor los árboles, sobre todo el \textit{random forest}, que baja del 80\,\% en 1 de los 36 casos frente a 15 de la regresión logística. En H4 ocurre justo al revés, porque la regresión logística baja en 2 de los 8 casos y XGBoost en los 8.
-\\
-
-No refutar una hipótesis con un modelo no la confirma. Lo que indica es que la conclusión depende del modelo que se use. Estos análisis no cambian ningún estado de la tabla~\ref{tab:res-resumen-hipotesis}.
-\\
-
-\textbf{El ruido en el test.} Con un ruido de 0,1 desviaciones típicas de cada dimensión, calle no tiene ningún caso refutado de 12 y el cartográfico y aéreo tiene 5. Sin embargo, 7 de los 8 casos de calle que no se refutaban pasan a depender del modelo, y en los 7 queda por debajo XGBoost (tabla~\ref{tab:res-ruido-estados} y sección~\ref{sec:res-ruido}). Con 0,5 la diferencia se reduce a 1 caso, con 7 refutados con calle y 8 con el cartográfico y aéreo.
-\\
-
-XGBoost ya pierde F1 macro con un ruido de 0,001 y, entre ciudades, su F1 macro sube con el ruido, lo contrario de lo esperado. No se ha recalculado el resultado sin este modelo, y los niveles de ruido son una decisión del autor. Por tanto, la ventaja de calle con ruido es limitada.
-\\
-
-\textbf{La importancia por perfil.} H6 dice que las dimensiones más importantes cambian según el perfil. Se refuta si cada par de perfiles comparte al menos 2 de sus 3 dimensiones más importantes. Esto ocurre con las 3 medidas de importancia (Gini, permutación y SHAP). Aun así, con Gini y permutación comparten justo 2, que es el mínimo. Además, solo se ha medido con el \textit{random forest} y la partición mezclada (sección~\ref{sec:res-importancia}).
-\\
-
-\textbf{La pendiente del MDT02.} Al usar el MDT02 en lugar de la pendiente original, la F1 macro pierde poco, con cocientes de 0,986 y 0,961 y ningún caso por debajo del 80\,\%. Pero con el conjunto completo la pendiente sugiere pesar poco, y con el cartográfico y aéreo, que no la tiene, la original mejora la F1 macro en los 16 casos y la del MDT02 la empeora en 15. Por ello H7 se marca como no refutada con el criterio fijado al inicio. Sin embargo, la observación posterior indica que el MDT02 no sustituye a la original, por lo que este resultado debe leerse con cautela.
-\\
-
-Esto no quiere decir que el MDT02 no sirva, solo que de momento no sustituye la puntuación de la pendiente original, que incluye también la pendiente transversal. Se podría usar para la pendiente longitudinal, pero para sustituirla haría falta otra fuente para la transversal o refinar el cálculo. Además, solo se ha medido en Albacete (sección~\ref{sec:res-h7}).
-\\
-
-\textbf{La anchura del Catastro.} Se ha podido calcular en 859 de los 916 tramos, y H7 no se refuta con el criterio fijado. Pero añadirla al cartográfico y aéreo no mejora la F1 macro (0,887 frente a 0,892 sin ella), y la correlación con el inventario es baja (de 0,21 a 0,27). Merece la pena mejorar el cálculo, por ejemplo con el mobiliario real (subsección~\ref{subsec:res-h7-anchura}).
-\\
-
-\section{Limitaciones}
+\subsection{Limitaciones}
 \label{sec:res-limitaciones}
 
-Estas son las limitaciones que han condicionado los resultados.
-
 \begin{itemize}
-  \item \textbf{Datos.} Solo hay 2 ciudades y 1\,422 tramos, 916 en Albacete y 506 en Algeciras. Como las 2 ciudades tienen un tamaño distinto, en H4 no se pueden comparar las dos direcciones de transferencia (sección~\ref{sec:res-transferencia-h4}).
-  \item \textbf{Umbral y criterio del 80\,\%.} Ambos son decisiones subjetivas del autor. El umbral determina las dimensiones de los conjuntos de variables, y por tanto afecta a H1, H2, H3 y H5. H4 y H6 no dependen de él porque usan las 7 dimensiones. El criterio del 80\,\% no tiene una referencia que lo fije (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-sensibilidad-umbral}).
-  \item \textbf{H3.} Con el umbral del 50\,\% elegido para el análisis principal, el conjunto combinado tiene las mismas dimensiones que el de calle, así que H3 no se puede contrastar y H5 repite H2. Por eso se hizo un análisis exploratorio con el 40 y el 60\,\%, donde el combinado sí tiene más dimensiones. Este análisis no es un contraste de la hipótesis, y su regla solo mira si la diferencia es positiva o negativa (sección~\ref{sec:res-sensibilidad-umbral}).
-  \item \textbf{Casos que dependen del modelo.} Se usan 4 modelos, y un caso solo se refuta o no se refuta si los 4 coinciden. Cuando no coinciden, el caso se marca como que depende del modelo, así que la conclusión de esos casos depende de los modelos elegidos (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-transferencia-h4}).
-  \item \textbf{H6.} Solo se ha medido con el \textit{random forest} y la partición mezclada. Además, la regla de comparación de perfiles es una decisión del autor (sección~\ref{sec:res-importancia}).
-  \item \textbf{Ruido.} Los niveles (0,001, 0,1, 0,25 y 0,5) son una decisión del autor, y no se ha encontrado ninguna referencia que indique cómo elegirlos. No se ha recalculado el resultado sin XGBoost, por lo que no se puede separar su efecto del de los demás modelos (sección~\ref{sec:res-ruido}).
-  \item \textbf{Viabilidad de obtención.} El grado en que cada dimensión se puede obtener de la cartografía o de las imágenes es una estimación del autor, y no se ha comprobado con modelos de visión por computador. De ella dependen los conjuntos de variables (tabla~\ref{tab:viabilidad}).
-  \item \textbf{Análisis por modelo.} Cada modelo se compara con su propio conjunto completo, así que se mide cuánto pierde y no cuál tiene la mejor F1.
-  \item \textbf{Contraste estadístico.} No se ha hecho ningún contraste estadístico. El criterio del 80\,\% es una regla fijada de antemano y no una prueba estadística de significación, y con solo 5 pliegues agrupados por calle y 2 ciudades hay pocas repeticiones independientes para hacerla.
-  \item \textbf{Análisis de errores.} No se han analizado los tramos mal clasificados ni se ha calculado la matriz de confusión, así que no se sabe qué clases confunden los modelos (sección~\ref{sec:res-resumen}).
-  \item \textbf{H7.} Por falta de tiempo, del objetivo secundario solo se han obtenido la pendiente del MDT02 y la anchura del Catastro, y solo en Albacete. No se calcula la pendiente transversal, y el criterio de añadir la pendiente al conjunto cartográfico y aéreo se añadió tras ver los resultados (sección~\ref{sec:res-h7}).
-  \item \textbf{Datos del Catastro.} La anchura se calcula con una anchura estimada del mobiliario de 0,80~m y un margen del 10\,\%, que son criterios del autor, y el contraste solo se ha hecho con ellos y en Albacete. Tampoco se ha comparado con medidas reales de las aceras (subsección~\ref{subsec:res-h7-anchura}).
-  \item \textbf{Visor GIS.} Por falta de tiempo, tampoco se ha desarrollado el visor de predicciones del objetivo secundario OS1 (subsección~\ref{subsec:objetivos-secundarios}).
+  \item \textbf{Datos.} Solo hay 2 ciudades y 1\,422 tramos, 916 en Albacete y 506 en Algeciras, de tamaño distinto, por lo que en H4 no se comparan las dos direcciones (sección~\ref{sec:res-transferencia-h4}).
+  \item \textbf{Umbral y criterio del 80\,\%.} Ambos son decisión del autor, sin referencia que los fije. El umbral afecta a H1, H2, H3 y H5, pero no a H4 ni H6 (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-sensibilidad-umbral}).
+  \item \textbf{H3.} Con el 50\,\% el combinado coincide con calle, así que H3 no se puede contrastar y H5 repite H2 (sección~\ref{sec:res-sensibilidad-umbral}).
+  \item \textbf{Casos que dependen del mo
+  delo.} Un caso solo se refuta o no si los 4 modelos coinciden (secciones~\ref{sec:res-conjuntos-hipotesis} y~\ref{sec:res-transferencia-h4}). Cada modelo se compara con su propio conjunto completo, así que se mide cuánto pierde y no cuál es mejor.
+  \item \textbf{H6.} Solo se ha medido con el \textit{random forest} y la partición mezclada, y la regla de comparación de perfiles es decisión del autor (sección~\ref{sec:res-importancia}).
+  \item \textbf{Ruido.} Los niveles (0,001, 0,1, 0,25 y 0,5) son decisión del autor, sin referencia, y no se ha recalculado sin XGBoost (sección~\ref{sec:res-ruido}).
+  \item \textbf{Viabilidad de obtención.} Es una estimación del autor, sin comprobar con modelos de visión por computador, y de ella dependen los conjuntos de variables (tabla~\ref{tab:viabilidad}).
+  \item \textbf{Contraste estadístico.} No se ha hecho, y con 5 pliegues agrupados por calle y 2 ciudades hay pocas repeticiones independientes.
+  \item \textbf{Análisis de errores.} No se han analizado los tramos mal clasificados ni la matriz de confusión, así que no se sabe qué clases confunden los modelos (sección~\ref{sec:res-resumen}).
+  \item \textbf{H7.} Del objetivo secundario solo se han obtenido la pendiente del MDT02 y la anchura del Catastro, en Albacete, sin la pendiente transversal (secciones~\ref{sec:res-h7} y~\ref{subsec:res-h7-anchura}). La anchura usa un mobiliario estimado de 0,80~m y un margen del 10\,\%, criterios propios (subsección~\ref{subsec:res-h7-anchura}).
+  \item \textbf{Visor GIS.} Por falta de tiempo no se ha desarrollado el visor OS1 (subsección~\ref{subsec:objetivos-secundarios}).
 \end{itemize}
 
-\interlinepenalty=0

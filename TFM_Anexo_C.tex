@@ -1,22 +1,23 @@
 \documentclass[IB]{TFUOC}
 
 \usepackage[bibliografia,tabla]{tfm-estilo}
-\addbibresource{referencias.bib}
+\input{comun}
 \usepackage{booktabs}
 \usepackage{xcolor}
 \usepackage{tabularx}
+\usepackage{makecell}
+\usepackage{needspace}
 \usepackage{float}
 \usepackage[spanish]{babel}
 \usepackage{xr-hyper}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true, linkcolor=acc-accesible, citecolor=uoc-azul, urlcolor=uoc-azul}
 \externaldocument{build/TFM_Victor_Pariente_Gonzalez}[TFM_Victor_Pariente_Gonzalez.pdf]
-\externaldocument{build/TFM_Anexos}[TFM_Anexos.pdf]
 
-\title{Anexo C. Uso de inteligencia artificial generativa: Modelo de clasificación de la accesibilidad de las vías urbanas a partir de parámetros extraíbles de imágenes}
+\title{Anexo C. Modelo de clasificación de la accesibilidad de las vías urbanas a partir de variables potencialmente extraíbles de imágenes y cartografía pública}
 \titcrt{Anexo C}
 \author{Víctor Pariente González}
-\date{24 de septiembre de 2026}
+\date{\fechaentrega}
 
 \begin{document}
 
@@ -25,7 +26,7 @@
   \vspace*{3cm}
   {\Large\color{uoc-azul}\bfseries Anexo C\par}
   \vspace{1cm}
-  {\large Modelo de clasificación de la accesibilidad de las vías urbanas a partir de parámetros extraíbles de imágenes\par}
+  {\large Modelo de clasificación de la accesibilidad de las vías urbanas a partir de variables potencialmente extraíbles de imágenes y cartografía pública\par}
   \vspace{1.5cm}
   Víctor Pariente González\par
   Máster en Ciencia de Datos, UOC\par
@@ -37,15 +38,19 @@
 
 \appendix
 \setcounter{chapter}{2}
-\chapter{Uso de inteligencia artificial generativa}
-\label{anx:uso-ia}
+\chapter{Material complementario}
+\label{anx:material}
 
-Este anexo recoge el registro de uso de la inteligencia artificial generativa y el \emph{skill} utilizado para auditar la memoria.
+Este anexo recoge el material de apoyo de la memoria, que son los requisitos de accesibilidad, las figuras y tablas del capítulo 6, otras métricas de los modelos, el impacto en sostenibilidad, ética y diversidad, y el detalle de los capítulos 5 y 6 que no cabe en la memoria.
 \\
 
-\input{capitulos/appendix/appendix-generative-ai}
-\input{capitulos/appendix/appendix-skill-format}
+\input{capitulos/appendix/appendix-requisitos}
+\input{capitulos/appendix/appendix-figuras-cap6}
+\input{capitulos/appendix/appendix-metricas}
+\input{capitulos/appendix/appendix-impacto}
+\input{capitulos/appendix/appendix-cap5}
+\input{capitulos/appendix/appendix-cap6}
 
-\printbibliography[heading=bibintoc]
+\printbibliography[heading=bibintoc,title={Bibliografía de los anexos},category=citada,category=soloanexos,prenote=notaanexos]
 
 \end{document}

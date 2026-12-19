@@ -1,3 +1,27 @@
+\section{Declaración sobre el uso de inteligencia artificial generativa}
+\label{anx:declaracion-ia}
+
+A continuación se listan los casos de uso de la inteligencia artificial generativa durante el desarrollo del trabajo:
+
+\begin{itemize}
+    \item \textbf{Facilitación de ingesta de legislación y literatura científica:} se ha usado NotebookLM para poder analizar y comprender mejor textos legales y científicos y generar artefactos como mapas mentales o infografías conceptuales, o para obtener las secciones más interesantes a leer de las fuentes seleccionadas; así como para poder filtrar los artículos de literatura científica con base en los requisitos del autor.
+    \item \textbf{Recursos gráficos para la memoria:} con herramientas de inteligencia artificial generativa para incluir imágenes o esquemas que faciliten la lectura de la memoria y la enriquezcan.
+    \begin{itemize}
+        \item Se ha generado un sistema de diseño utilizando Claude Design, a partir de la plantilla de la memoria de la UOC, que incluye una paleta de colores, tipografías y componentes (gráficos, tablas, diagramas\ldots) que permiten enriquecer visualmente la memoria y mantener un estilo coherente en todo el documento.
+    \end{itemize}
+    \item \textbf{Asistencia en formateo y reformulación de textos en LaTeX:} como apoyo técnico para poder transformar textos escritos en textos formateados para LaTeX, o maquetar tablas o diagramas. También se ha usado para reformular algunos pasajes del texto, que el autor ha revisado y ha decidido si incluir.
+    \item \textbf{Asistencia en programación y refactorización de código:} el autor ha realizado el diseño y ha ido programando diferentes métodos y celdas de los \textit{notebooks}, y ha utilizado la ayuda de asistentes de código, sobre todo Claude en línea de comandos y también Copilot, para generar algunos métodos y celdas de Python, indicando en todo momento qué se requería. También se han usado para refactorizar el código y pasar funciones de los \textit{notebooks} a los archivos Python del repositorio.
+    \item \textbf{Pruebas unitarias:} las pruebas unitarias del repositorio se han hecho con inteligencia artificial generativa, indicando que cubrieran tanto los casos normales como los casos límite de cada archivo.
+    \item \textbf{Diseño UI/UX y estilos del portal web:} con el fin de ofrecer una página web más atractiva, se emplearán herramientas de inteligencia artificial que den soporte con el diseño y estilos de la web.
+    \item \textbf{Apoyo en la búsqueda bibliográfica:} propuesta de palabras clave y cadenas de búsqueda para Web of Science y Google Scholar, que el autor ha ejecutado, ajustado y filtrado según los criterios de selección del estado del arte.
+    \item \textbf{Consulta y contraste de alternativas metodológicas:} como interlocutor para plantear dudas y comparar opciones (como métricas de evaluación o estrategias de validación), siendo el autor el que ha tomado las decisiones necesarias.
+    \item \textbf{Revisión de la redacción:} se ha utilizado una \textit{skill} en Claude a partir de las fuentes de formato de la memoria de la UOC, que se ha aplicado al final de cada capítulo, para corroborar el formato del texto. Se puede encontrar en la sección~\ref{anx:skill-auditor}.
+\end{itemize}
+
+Los \textit{prompts} específicos de cada uso se recogen en la sección~\ref{anx:ia}.
+
+En todos los casos, el planteamiento del problema, el análisis de los datos, la selección y lectura de las fuentes, la verificación de datos y citas, la redacción de la memoria, así como las decisiones de diseño del trabajo han sido realizados por el autor.
+
 \section{Registro de uso de inteligencia artificial generativa}
 
 \label{anx:ia}
@@ -50,7 +74,7 @@ No se incluyen como resultados obtenidos aquellos que ya están incluidos en la 
   \fichadato{Fase}{WP1. Definición y objetivos, WP2.1. Análisis legal}
   \fichadato{Objetivo}{Representar visualmente los requisitos de la normativa de accesibilidad (itinerario peatonal, vados, pasos de peatones, isletas, pavimento táctil, semáforos y obras) y su evolución, para hacer menos densa la sección legal.}
   \fichadato{Material aportado}{Relación de normas redactada por el autor y tablas~\ref{tab:req-vados} y~\ref{tab:req-obras}, con los parámetros, valores y artículos seleccionados por el autor.}
-  \fichadato{Resultado}{Código TikZ de las figuras~\ref{fig:ipa-plano} y~\ref{fig:ipa-seccion} (itinerario peatonal accesible, dividido en dos figuras manualmente), de la línea temporal (figura~\ref{fig:normativa_estatal}), de vados (figura~\ref{fig:vados}) y de obras (figura~\ref{fig:obras}), con cotas y leyendas.}
+  \fichadato{Resultado}{Código TikZ de la figura~\ref{fig:ipa} (itinerario peatonal accesible, con la planta y la sección reunidas manualmente en una sola figura), de la línea temporal (figura~\ref{fig:normativa_estatal}), de vados (figura~\ref{fig:vados}) y de obras (figura~\ref{fig:obras}), con cotas y leyendas.}
   \fichadato{Validación}{Itinerario peatonal: medidas contrastadas con el texto de la Orden TMA/851/2021. Línea temporal: fechas y denominaciones comprobadas en el BOE por el autor, incluidas las añadidas por la herramienta (Orden VIV/561/2010, de 1 de febrero, y publicación de la Convención en el BOE el 21 de abril de 2008). Vados y obras: valores y artículos de las cotas comprobados frente a las tablas~\ref{tab:req-vados} y~\ref{tab:req-obras} y la Orden TMA/851/2021; las dimensiones no acotadas (anchura del cruce y del vado) y la distancia entre luces son ilustrativas. Compilación con la plantilla TFUOC.}
   \fichaprompt{NEcesito que realices un mapa con medidas utilizando el componente de mapas, que defina qué es un itinerario peatona accesible según la Orden TMA/851/2021, incluyendo: ancho libre de paso (mínimo 1,80m de anchura), sin obstáculos. Altura libre de paso, mínimo 2,20m, ubicación de mobiliario en la banda exterior de la acera (con un mínimo de 40 cm de bordillo)}
   \fichaprompt{Necesito una línea temporal de la normativa estatal española:
@@ -70,7 +94,7 @@ No se incluyen como resultados obtenidos aquellos que ya están incluidos en la 
   \fichadato{Fase}{WP2.1. Análisis legal, WP2.2. Estado del arte}
   \fichadato{Objetivo}{Maquetar tablas y gráficos a partir de datos y textos del autor, para ahorrar trabajo de transcripción y facilitar la comparación.}
   \fichadato{Material aportado}{Resultados del cuaderno \texttt{0.03-comparison-algeciras-albacete.ipynb} y de la tabla de distribución de clases del proyecto \texttt{tfm-urban-accessibility-ml}; tablas de requisitos de la sección~\ref{sec:caracteristicas} y porcentajes de viabilidad estimados por el autor; texto del apartado~\ref{sec:ml}.}
-  \fichadato{Resultado}{Código \LaTeX{} de las tablas~\ref{tab:columnas-unificadas} (columnas unificadas de Albacete y Algeciras), \ref{tab:viabilidad} (viabilidad de obtención de cada característica en imágenes aéreas y a pie de calle) y~\ref{tab:ml-revisados} (estudios de aprendizaje automático revisados), y código pgfplots de la figura~\ref{fig:distribucion-clases} (distribución de clases).}
+  \fichadato{Resultado}{Código \LaTeX{} de las tablas~\ref{tab:columnas-unificadas} (columnas unificadas de Albacete y Algeciras), B.6 del anexo~B (viabilidad de obtención de cada característica en imágenes aéreas y a pie de calle) y~B.10 del anexo~B (estudios de aprendizaje automático revisados), y código pgfplots de la figura~\ref{fig:distribucion-clases} (distribución de clases).}
   \fichadato{Validación}{Columnas unificadas: nombres y reglas de unificación comprobados por el autor frente al cuaderno y al conjunto de datos procesado. Viabilidad: características y porcentajes revisados frente a la sección~\ref{sec:caracteristicas}. Distribución de clases: porcentajes comprobados con la tabla obtenida en el análisis exploratorio de Albacete y Algeciras. Estudios revisados: cada celda revisada por el autor frente al texto del apartado~\ref{sec:ml}. Compilación con la plantilla TFUOC.}
   \fichaprompt{A partir del resultado de los notebook del proyecto ../tfm-urban-accessibility-ml, genera la tabla en latex con las columnas del conjunto de datos unificado de Albacete y Algeciras, indicando cómo se llama la columna unificada y cuál era la columna en el dataset original.}
   \fichaprompt{Necesito que crees una tabla para mostrar la viabilidad de las carácterísticas del apartado 2.2, poniendo una fila por cada característica "medible" para imágenes aéreas, a pie de calle. Solo pon las carácterísticas de la sección, y añade un porcentaje para aérea y a pie de calle (haz una estimación, que luego cambiaré a mano), así como una columna con la razón del porcentaje, déjame esta columna sin rellenar.}
@@ -111,8 +135,8 @@ No se incluyen como resultados obtenidos aquellos que ya están incluidos en la 
   \fichadato{Fecha}{Octubre de 2026 (varias sesiones)}
   \fichadato{Herramienta}{Gemini (Google)~\parencite{gemini} y Claude (Anthropic)~\parencite{claude}}
   \fichadato{Fase}{WP2 -- Contexto y estado del arte}
-  \fichadato{Uso}{Propuesta de cadenas de búsqueda para Web of Science y Google Scholar (tabla~\ref{tab:cadenas-busqueda}); análisis de la literatura seleccionada (algoritmos multiobjetivo, métricas y estrategias de partición espacial y transferencia entre ciudades); y resolución de dudas puntuales sobre las fuentes de datos, el preprocesado y la validación.}
-  \fichadato{Revisión}{El autor ejecutó las cadenas en ambas fuentes, descartó las que devolvían resultados poco relevantes y seleccionó los estudios según los criterios de la sección~\ref{subsec:criterios-seleccion}.}
+  \fichadato{Uso}{Propuesta de cadenas de búsqueda para Web of Science y Google Scholar (tabla~B.7 del anexo~B); análisis de la literatura seleccionada (algoritmos multiobjetivo, métricas y estrategias de partición espacial y transferencia entre ciudades); y resolución de dudas puntuales sobre las fuentes de datos, el preprocesado y la validación.}
+  \fichadato{Revisión}{El autor ejecutó las cadenas en ambas fuentes, descartó las que devolvían resultados poco relevantes y seleccionó los estudios según los criterios de la sección~\ref{sec:metodo-revision}.}
   \fichaprompt{Recomiéndame palabras y frases de búsqueda, varias diferentes por cada uno de los análisis a realizar, que sea un listado de cadenas de al menos 5 por cada uno.}
   \fichaprompt{¿Puedes resumir las 3 fases del algoritmo MTBR de Lin et al. (2019) y cómo se compara con MOTC?}
   \fichaprompt{¿Qué métricas se utilizan en las fuentes seleccionadas para evaluar modelos de \emph{machine learning} multiobjetivo y la evaluación de la caminabilidad?}

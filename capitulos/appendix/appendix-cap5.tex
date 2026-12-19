@@ -1,0 +1,277 @@
+\section{Material complementario del capítulo 5}
+\label{anx:material-cap5}
+
+Este apartado recoge, con el mismo texto que tenía el capítulo 5, el detalle del ajuste de hiperparámetros, de las correlaciones y del cálculo de la pendiente y la anchura.
+
+\subsection{Espacios de búsqueda de los hiperparámetros}
+\label{anx:espacios}
+
+El tamaño mínimo de las hojas tiene un tope bajo (10 en el \textit{random forest} y 20 en LightGBM) para que hojas muy grandes no impidan predecir la clase A, que tiene muy pocos tramos.
+
+En la regresión logística, \texttt{C} controla la regularización, es decir, cuánto se deja libre al modelo (con un valor pequeño es más simple, y con uno grande se ajusta más a los datos de entrenamiento), y \texttt{penalty} cómo se frena: \texttt{l2} reduce todos los pesos y \texttt{l1} lleva algunos a cero, es decir, descarta variables.
+
+El \texttt{solver} es el algoritmo que calcula los pesos y debe ser compatible con el \texttt{penalty} (\texttt{lbfgs} va con \texttt{l2} y \texttt{saga} con \texttt{l1}).
+
+En los modelos de árboles, \texttt{max\_depth} es la profundidad máxima de cada árbol, \texttt{min\_samples\_leaf} (\textit{random forest}) y \texttt{min\_child\_samples} (LightGBM) son el mínimo de tramos de cada hoja, y \texttt{max\_features} es la fracción de variables que se consideran en cada división.
+
+\begingroup
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.25\textwidth} >{\raggedright\arraybackslash}p{\dimexpr0.55\textwidth-6\tabcolsep\relax}}
+  \caption{Hiperparámetros ajustados y valores que se prueban.}\label{tab:espacios-busqueda}\\
+  \toprule
+  \cabeceratabla Modelo & Hiperparámetro & Valores \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \cabeceratabla Modelo & Hiperparámetro & Valores \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  Regresión logística (rejilla) & \texttt{C} & $10^{-3}$, $10^{-2}$, $10^{-1}$, 1, 10, 100, $10^{3}$ y $10^{4}$ \\
+   & \texttt{penalty} y \texttt{solver} & \texttt{l2} con \texttt{lbfgs}, y \texttt{l1} con \texttt{saga} \\
+  \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+  \textit{Random forest} (30 candidatas) & \texttt{max\_depth} & Entero entre 3 y 15 \\
+   & \texttt{min\_samples\_leaf} & Entero entre 1 y 10 \\
+   & \texttt{max\_features} & Decimal entre 0,3 y 1 \\
+  \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+  LightGBM (30 candidatas) & \texttt{learning\_rate} & Decimal entre 0,01 y 0,3 (escala logarítmica) \\
+   & \texttt{num\_leaves} & Entero entre 7 y 63 \\
+   & \texttt{n\_estimators} & Entero entre 100 y 500 \\
+   & \texttt{min\_child\_samples} & Entero entre 5 y 20 \\
+   & \texttt{subsample} y \texttt{colsample\_bytree} & Decimal entre 0,6 y 1 \\
+  \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+  XGBoost (30 candidatas) & \texttt{learning\_rate} & Decimal entre 0,01 y 0,3 (escala logarítmica) \\
+   & \texttt{max\_depth} & Entero entre 2 y 6 \\
+   & \texttt{n\_estimators} & Entero entre 100 y 500 \\
+   & \texttt{min\_child\_weight} & Entero entre 1 y 10 \\
+   & \texttt{subsample} y \texttt{colsample\_bytree} & Decimal entre 0,6 y 1 \\
+\end{longtable}
+\endgroup
+\fuentelong{Elaboración propia.}
+
+En los dos de \textit{gradient boosting}, \texttt{n\_estimators} es el número de árboles, \texttt{learning\_rate} es la tasa de aprendizaje, es decir, cuánto corrige cada árbol a los anteriores, y \texttt{subsample} y \texttt{colsample\_bytree} la fracción de tramos y de variables que utiliza cada árbol.
+
+Por último, \texttt{num\_leaves} es el máximo de hojas por árbol en LightGBM, y \texttt{min\_child\_weight} el peso mínimo que debe sumar una hoja en XGBoost, que cuenta más los tramos de clase A.
+
+No se ajustan \texttt{class\_\allowbreak weight=\allowbreak "balanced"}, que se calcula a partir de los datos de las clases, ni \texttt{max\_iter=1000} en la regresión logística ni \texttt{n\_estimators=300} en el \textit{random forest}.
+
+\subsection{Criterio de desempate y ajustes realizados}
+\label{anx:desempate}
+
+El algoritmo de \textbf{desempate} es diferente en cada modelo:
+
+\begin{itemize}
+  \item Regresión logística: menor \texttt{C} y, con el mismo \texttt{C}, \texttt{l1}.
+  \item \textit{Random forest}: menor profundidad, después hojas más grandes y después menos variables por división.
+  \item LightGBM: menos hojas, después menos árboles y después hojas más grandes.
+  \item XGBoost: menor profundidad, después menos árboles y después mayor \texttt{min\_child\_weight}.
+\end{itemize}
+
+Se ha comprobado que se ha utilizado el criterio de desempate en algunos casos. Concretamente, en 237 de los 612 ajustes (17 particiones, 9 conjuntos de variables y 4 modelos), la candidata elegida no es la de mayor nota.
+
+Se ha realizado el ajuste para cada partición y cada conjunto de variables, con el perfil global como referencia, y los valores elegidos se reutilizan en los 4 perfiles.
+
+Los conjuntos de calle y combinado tienen las mismas dimensiones (subsección~\ref{subsec:dis-conjuntos-variables}), así que comparten el ajuste y salen 3 ajustes distintos por partición y modelo con el umbral del 50\,\% (17 particiones $\times$ 3 conjuntos $\times$ 4 modelos, 204 en total).
+
+También se ajustan los 6 conjuntos distintos de la sensibilidad (umbrales 40, 60, 75 y 90\,\%). En total son 9 ajustes distintos por partición y modelo (17 particiones $\times$ 9 conjuntos $\times$ 4 modelos, 612 en total).
+
+\subsection{Resultados del ajuste por conjunto de variables y métrica}
+\label{anx:res-ajuste}
+
+La tabla~\ref{tab:defecto-ajustado-completa} recoge la F1 macro media en test con los hiperparámetros por defecto y con los ajustados, para cada estrategia y modelo, que es la media de todos los conjuntos de variables, perfiles y pliegues.
+
+\begin{table}[htbp]
+  \centering
+  \caption{F1 macro media en test, con los hiperparámetros por defecto y ajustados.}
+  \label{tab:defecto-ajustado-completa}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.12\textwidth} >{\centering\arraybackslash}p{0.12\textwidth} >{\centering\arraybackslash}p{0.12\textwidth}}
+    \toprule
+    \cabeceratabla Estrategia y modelo & Por defecto & Ajustado & Diferencia \\
+    \midrule
+    Dentro de cada ciudad & & & \\
+    \quad Regresión logística & 0,754 & 0,831 & +0,077 \\
+    \quad \textit{Random forest} & 0,891 & 0,881 & $-$0,010 \\
+    \quad XGBoost & 0,888 & 0,877 & $-$0,011 \\
+    \quad LightGBM & 0,890 & 0,887 & $-$0,003 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    Mezclada & & & \\
+    \quad Regresión logística & 0,747 & 0,812 & +0,065 \\
+    \quad \textit{Random forest} & 0,879 & 0,877 & $-$0,002 \\
+    \quad XGBoost & 0,873 & 0,869 & $-$0,004 \\
+    \quad LightGBM & 0,876 & 0,877 & +0,001 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-4}\arrayrulecolor{black}
+    Entre ciudades & & & \\
+    \quad Regresión logística & 0,703 & 0,704 & +0,002 \\
+    \quad \textit{Random forest} & 0,652 & 0,651 & $-$0,001 \\
+    \quad XGBoost & 0,446 & 0,429 & $-$0,018 \\
+    \quad LightGBM & 0,580 & 0,570 & $-$0,010 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+También se ha comparado la diferencia por conjunto de variables (tabla~\ref{tab:defecto-ajustado-conjuntos}), con la media de todas las estrategias, perfiles y pliegues. La mejora de la regresión logística depende del conjunto, ya que es grande en el completo (+0,115), menor en calle y combinado (+0,062) y muy pequeña en el cartográfico y aéreo (+0,019). En los árboles las diferencias son pequeñas, y la mayor caída es la de XGBoost en el cartográfico y aéreo ($-$0,027).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Diferencia de F1 macro en test entre los hiperparámetros ajustados y los de por defecto, por conjunto de variables.}
+  \label{tab:defecto-ajustado-conjuntos}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth} >{\centering\arraybackslash}p{0.14\textwidth}}
+    \toprule
+    \cabeceratabla Conjunto de variables & Regresión logística & \textit{Random forest} & XGBoost & LightGBM \\
+    \midrule
+    Cartográfico y aéreo & +0,019 & $-$0,002 & $-$0,027 & $-$0,003 \\
+    Calle & +0,062 & $-$0,008 & $-$0,004 & $-$0,003 \\
+    Combinado & +0,062 & $-$0,008 & $-$0,004 & $-$0,003 \\
+    Completo & +0,115 & $-$0,010 & $-$0,004 & $-$0,002 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+Los hiperparámetros se han elegido con la F1 macro, por lo que es la métrica en la que el ajuste parte con ventaja. Por eso se han comparado también la exactitud balanceada y la kappa ponderada cuadrática.
+
+En la regresión logística con el conjunto completo, la mejora se mantiene en la kappa (+0,120) y es más modesta en la exactitud balanceada (+0,032). En calle y combinado, la mejora de F1 macro (+0,062) se reduce mucho en las otras dos métricas (+0,005 y +0,023), y en el cartográfico y aéreo la exactitud balanceada incluso baja ($-$0,017).
+
+En los modelos de árboles no hay mejoras apreciables en ninguna de las tres métricas. La mayor subida es de +0,004, y la mayor caída es la de XGBoost en el cartográfico y aéreo ($-$0,027 en F1 macro y $-$0,038 en kappa).
+
+\subsection{Robustez del ajuste en los modelos de árboles}
+\label{anx:robustez}
+
+En los árboles el ajuste no mejora los valores por defecto, y hay dos explicaciones:
+\begin{itemize}
+  \item \textbf{La búsqueda se queda corta:} solo 30 candidatas al azar, quizá ninguna buena.
+  \item \textbf{La validación interna es ruidosa:} la clase A tiene muy pocos tramos (24 en Albacete y 28 en Algeciras), así que cada pliegue interno tiene muy pocos y la F1 macro varía mucho de un pliegue a otro. La candidata ganadora puede ser la que mejor ha salido por casualidad.
+\end{itemize}
+
+Las dos explicaciones llevan a conclusiones distintas. Si la búsqueda se queda corta, probar más candidatas ayudaría, pero si la validación es ruidosa, no.
+
+Para comprobarlo se ha repetido el ajuste de hiperparámetros de los árboles de dos maneras, y se ha comparado con el ajuste principal (\textbf{A}):
+\begin{itemize}
+  \item \textbf{B:} cambia el \textit{seed} (pliegues internos y candidatas). Si el resultado cambia mucho, apunta a la validación ruidosa.
+  \item \textbf{C:} se prueban 100 candidatas en lugar de 30. Si el test no mejora, probar pocas no era el problema.
+\end{itemize}
+
+La regresión logística no se repite, porque su rejilla es siempre la misma.
+
+La tabla~\ref{tab:robustez-ajuste} muestra la F1 macro media en test de cada variante, que es la media de todas las estrategias, conjuntos de variables, perfiles y pliegues.
+
+\begin{table}[htbp]
+  \centering
+  \caption{F1 macro media en test de los modelos de árboles con los valores por defecto y con las variantes de ajuste A, B y C.}
+  \label{tab:robustez-ajuste}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.12\textwidth} >{\centering\arraybackslash}p{0.12\textwidth} >{\centering\arraybackslash}p{0.12\textwidth} >{\centering\arraybackslash}p{0.12\textwidth}}
+    \toprule
+    \cabeceratabla Modelo & Por defecto & A & B & C \\
+    \midrule
+    \textit{Random forest} & 0,860 & 0,853 & 0,856 & 0,848 \\
+    LightGBM & 0,850 & 0,847 & 0,850 & 0,843 \\
+    XGBoost & 0,831 & 0,822 & 0,826 & 0,825 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+El test solo se utiliza para comprobar si el ajuste ayuda, pero no para elegir hiperparámetros ni qué variante se usa. El ajuste principal (A) se mantiene fijado de antemano.
+
+Ninguna variante supera a los valores por defecto. Con 100 candidatas (C) el test no mejora, así que la búsqueda no parece quedarse corta con las 30 iniciales.
+
+Al cambiar solo el \textit{seed} (B), la diferencia absoluta media de F1 macro con A es de entre 0,008 y 0,010 en cada experimento. Es una diferencia similar a la que hay entre el ajuste A y los valores por defecto, que está entre 0,007 y 0,016.
+
+También se ha comparado la F1 macro interna de la candidata elegida con la del conjunto de test. Entre A y B la interna casi no cambia (en LightGBM es 0,897 en las dos), aunque la del test sí. Con 100 candidatas (C) la interna sube a 0,904 y la del test baja (en LightGBM, de 0,847 a 0,843).
+
+Esto es coherente con que la validación interna sea ruidosa, aunque no lo demuestra. En esta variante, buscar más ha dado candidatas que puntúan mejor en la validación interna, pero no en el test.
+
+También se ha repetido la sensibilidad al umbral (subsección 5.3.4 de la memoria) con las variantes B y C. Con respecto a A, el reparto de los 12 casos (combinaciones de estrategia y perfil) de H1, H2 y H5 en cada umbral entre los tres grupos cambia como mucho en uno, y siempre en modelos de árboles (\textit{notebook} 0.13).
+
+Se ha decidido \textbf{no utilizar Optuna}, un optimizador de hiperparámetros. Haría una búsqueda guiada \parencite{radecic_2026} hacia las candidatas con mejor F1 macro interna, pero si esta es ruidosa, como se sospecha, podría no ser útil. No se ha probado que no ayude, pero con los datos obtenidos, no hay motivo para esperar una mejora significativa.
+
+\subsection{Validación interna de los modelos}
+\label{anx:valint}
+
+No se elige ningún modelo según el resultado en el test. Como apoyo, se ha comprobado que la validación interna, que solo usa datos de entrenamiento, no señala un único modelo (\textit{notebook} 0.13).
+
+Con el conjunto completo y el ajuste de hiperparámetros (subsección 5.4.2 de la memoria), la regresión logística tiene la F1 macro interna más alta en 9 de las 17 particiones, LightGBM en 6, \textit{random forest} en 3 y XGBoost en ninguna. Las medias internas de los cuatro modelos están entre 0,964 y 0,980.
+
+\subsection{Correlaciones con la clase por perfil y ciudad}
+\label{anx:corr}
+
+\begin{itemize}
+  \item En el perfil cognitiva, en Algeciras el orden es cruces (0,75), pavimento (0,62) y anchura (0,59), y las más bajas son la pendiente (0,25) y la señalización (0,44). En Albacete la más alta es el pavimento (0,74), seguido de la anchura y los cruces (0,70), y las más bajas son la iluminación (0,37) y la pendiente (0,45).
+  \item En el sensorial los datos son bastante similares entre ciudades; solo es algo más baja la pendiente en Algeciras (0,38 frente a 0,45).
+  \item En el funcional, Albacete tiene más elevadas las correlaciones de señalización (0,55 frente a 0,40 en Algeciras), iluminación (0,54 frente a 0,42) y mobiliario (0,63 frente a 0,49).
+\end{itemize}
+
+\subsection{Orden TMA/851/2021 y medida de la anchura}
+\label{anx:orden-anchura}
+
+La pendiente se calcula a partir de la Orden TMA/851/2021~\parencite{mitma_orden_tma851_2021}, que contiene los siguientes artículos:
+\begin{itemize}
+  \item \textbf{Artículo 5.2.g} (itinerario peatonal accesible): «La pendiente longitudinal máxima será del 6\,\%.»
+  \item \textbf{Artículo 14.1} (rampas): se consideran rampas vinculadas a un itinerario peatonal accesible los planos inclinados con pendiente superior al 6\,\%.
+  \item \textbf{Artículo 14.2.b} (rampas): «La longitud máxima en proyección horizontal será de 9,00 m.»
+  \item \textbf{Artículo 14.2.c} (rampas): la pendiente longitudinal máxima es del 10\,\% para tramos de hasta 3,00 m y del 8\,\% para tramos de hasta 9,00 m, medidos en proyección horizontal.
+\end{itemize}
+
+Para medirla se sigue este proceso:
+\begin{itemize}
+  \item Se pone un punto cada metro sobre el eje del tramo.
+  \item Desde cada punto se busca, a cada lado del eje y en perpendicular a él, la primera línea de acera y la primera manzana, hasta una distancia máxima de 20~m.
+  \item Si hay línea de acera a los dos lados, el ancho es la distancia de cada línea a su manzana.
+  \item Si no la hay, como pasa en las calles peatonales y de plataforma única, se mide de una manzana a otra y se considera que todo el ancho es de paso.
+\end{itemize}
+
+\subsection{Matriz de experimentos y comparaciones de las hipótesis}
+\label{anx:matriz}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dimensiones de la matriz de experimentos.}
+  \label{tab:matriz-experimentos}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.09\textwidth}}
+    \toprule
+    \cabeceratabla Dimensión & Valores & Número \\
+    \midrule
+    Particiones & Dentro de cada ciudad (5 por ciudad), entre ciudades (una por sentido) y mezclada (5). & 17 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Conjuntos de variables & Cartográfico y aéreo, calle, combinado y completo. & 4 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Perfiles & Global, funcional, sensorial y cognitiva. & 4 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Modelos & \textit{Dummy}, regresión logística, \textit{random forest}, XGBoost y LightGBM. & 5 \\
+    \midrule
+    Total de experimentos & $17 \times 4 \times 4 \times 5$ & 1360 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparaciones de la matriz para cada hipótesis.}
+  \label{tab:comparaciones-hipotesis}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.1\textwidth} >{\raggedright\arraybackslash}p{0.33\textwidth} >{\raggedright\arraybackslash}X}
+    \toprule
+    \cabeceratabla Hipótesis & Se evalúa & Se compara con \\
+    \midrule
+    H1 & Conjunto cartográfico y aéreo. & Conjunto completo. \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    H2 & Conjunto de calle. & Conjunto completo. \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    H3 & Conjunto combinado. & El mejor de los conjuntos cartográfico y aéreo, y de calle. No se puede evaluar con el umbral del 50\,\%; sí con el 40\,\% y el 60\,\%. \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    H4 & Entrenamiento en una ciudad y test en la otra. & Validación dentro de la ciudad de destino. \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    H5 & Conjunto combinado, que no incluye ninguna dimensión \textit{in situ}. & Conjunto completo. \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}

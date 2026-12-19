@@ -1,0 +1,16 @@
+% Configuración común a la memoria y a los anexos A-D (se carga con \input tras tfm-estilo).
+% Fecha de portada y de la ficha del trabajo (Fecha de entrega)
+\newcommand{\fechaentrega}{22 de diciembre de 2026}
+\addbibresource{referencias.bib}
+% Todas las obras se declaran con \nocite{*} en los cinco documentos, para que las letras del año
+% (2021a, 2026g...) sean las mismas en todos. Lo que se imprime se filtra con categorías.
+\nocite{*}
+% las obras sin fecha se citan como (Autor, sin fecha), no con el año de consulta
+\DeclareLabeldate{\field{date}\field{eventdate}\field{origdate}\literal{nodate}}
+% 'citada': obras citadas en el documento actual (se rellena al citar)
+\DeclareBibliographyCategory{citada}
+\AtEveryCitekey{\addtocategory{citada}{\thefield{entrykey}}}
+% 'soloanexos': obras que solo se citan en los anexos; salen en la bibliografía de los anexos
+\DeclareBibliographyCategory{soloanexos}
+\addtocategory{soloanexos}{claude,gemini,en_17210_norma,eu_directiva_2019_882,rd_314_2006,radecic_2026}
+\defbibnote{notaanexos}{Las demás obras citadas en este anexo están en la bibliografía de la memoria.}

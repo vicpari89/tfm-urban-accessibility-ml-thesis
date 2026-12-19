@@ -1,46 +1,36 @@
 \section{Conclusiones}
 
+Este trabajo ha diseñado y evaluado un modelo para clasificar la accesibilidad de las calles de Albacete y Algeciras en tres clases (A, B y C), y ha comprobado cuánto de esa clasificación se mantiene sin las medidas que exigen una visita a la calle.
+
+La respuesta \textbf{depende de las dimensiones que se quiten} (tabla~\ref{tab:res-resumen-hipotesis}). Con las variables de calle, la mayoría de los casos no se refutan en ningún modelo, mientras que con las cartográficas y aéreas hay más casos que dependen del modelo y se pierde más rendimiento. Es coherente con que la información a nivel de calle tenga más recorrido que la cartográfica y aérea. \textbf{No refutar una hipótesis no equivale a confirmarla}, porque solo indica que con estos datos y estos modelos no hay evidencia en contra. Además, el modelo aprende la valoración de ACCESIA, no el cumplimiento de la norma (sección~\ref{sec:contribuciones-arte}).
+
+En el resto de hipótesis, la transferencia entre ciudades (H4) es la que más casos refuta, sobre todo al entrenar con Albacete y probar en Algeciras, y con solo dos ciudades no se ha visto que la transferencia funcione. H3 no se puede contrastar con el umbral del 50\,\%, porque el conjunto combinado tiene las mismas dimensiones que el de calle, y H6 se refuta, ya que las dimensiones más importantes se parecen entre perfiles. Por último, H7 no se refuta con el criterio fijado, aunque una observación posterior indica que ni la pendiente ni la anchura mejoran al conjunto cartográfico y aéreo.
+
+La aportación de este proyecto está en que ningún trabajo revisado comprueba si bastarían las variables extraíbles de imágenes (subsección~\ref{subsec:eval-conclusiones}), y en que no se ha encontrado ninguno que obtenga la anchura con la cartografía catastral en España (subsección~\ref{subsec:cartografia-conclusiones}). Con fuentes públicas se han podido calcular la pendiente y la anchura en la mayoría de los tramos de Albacete, pero no en Algeciras (sección~\ref{sec:res-h7}). Que sean públicas es clave para la democratización del dato, pero antes hay que contrastarlas con medidas reales, porque ninguna sustituye todavía a la original. El objetivo secundario OS1, el visor de predicciones, tampoco se ha desarrollado.
+
+El desarrollo ha tenido varias dificultades. La principal ha sido desconocer el algoritmo con el que se calcularon las puntuaciones del conjunto de datos inicial. Esto desorientó incluso en el primer análisis, porque se esperaba que contuviese las medidas necesarias para aplicar la ley. Además, las leyes de accesibilidad son lo bastante ambiguas como para que sea difícil fijar un criterio claro. Los resultados tienen además límites, ya que solo hay dos ciudades, y el umbral de viabilidad del 50\,\% y el criterio del 80\,\% son decisiones subjetivas que otros criterios podrían cambiar (subsección~\ref{sec:res-limitaciones}).
+
+Por otro lado, tras varios años sin cursar el máster, hubo que repasar conceptos básicos y realizar cursos, lo que ha supuesto más horas de las previstas y ha impedido abordar lo planteado.\looseness=-1
+
+Uno de los objetivos del proyecto era contribuir a una temática que ayudase a las personas, y aprender de ella. El trabajo ha servido para ello, aunque queda mucho camino por recorrer hacia una accesibilidad universal real, como se detalla en las líneas de trabajo futuras.
+
+
 
 \section{Líneas futuras de trabajo}
-Durante la fase de análisis de objetivos, se han tenido en cuenta las siguientes líneas de trabajo que pueden dar continuación y mejorar los hitos reflejados en el proyecto:
-\\
+Se proponen las siguientes líneas, que pueden dar continuación y mejorar los hitos del proyecto. Las cinco primeras salen de los resultados, y el resto, del análisis de objetivos.
 
-\textbf{Línea 1. Construir un portal web informativo y de participación ciudadana}
-
-Diseñar un portal web con orientación pública para divulgar los planes y políticas de accesibilidad universal, habilitando un canal interactivo de consulta y participación ciudadana.
-\\
-
-\textbf{Línea 2. Incluir un catálogo de cumplimiento de accesibilidad por municipio}
-
-Integrar en el portal ciudadano un catálogo de accesibilidad municipal que muestre información detallada de los planes de accesibilidad en marcha, así como el visor interactivo de cada localidad.
-\\
-
-\textbf{Línea 3. Habilitar la integración con estándares cartográficos de geoportales}
-
-Estructurar los datos obtenidos tras la predicción como servicios web de mapas, permitiendo una integración directa con \gls{SIG} o geoportales.
-\\
-
-\textbf{Línea 4. Implementar un algoritmo de recomendación de plataformas únicas}
-
-Diseñar un modelo prescriptivo que, a partir de las métricas extraídas, permita identificar vías inaccesibles que, según los criterios de la normativa legal vigente, sean candidatas para su transformación en plataformas únicas con prioridad peatonal.
-\\
-
-\textbf{Línea 5. Desarrollar un módulo abierto para la ingesta y procesamiento de imágenes}
-
-Facilitar en el portal público un flujo para el proceso de imágenes aéreas o satelitales, habilitando a municipios pequeños y a la ciudadanía la visualización y análisis de datos de sus localidades.
-\\
-
-\textbf{Línea 6. Incorporar en el modelo de accesibilidad factores temporales o dinámicos}
-
-Existen factores temporales que, para acotar el alcance del proyecto no se han incorporado, relacionadas con el la característica dinámica de las ciudades. Entre otros factores encontrados se han encontrado: barreras y obstáculos en determinadas franjas horarias, como carga y descarga, aglomeración de personas en eventos, mercadillos, horario de depósito de cubos de basura en la calle, entrada y salida de colegios y trabajos, o la ocupación de aceras de los talleres mecánicos cuando están abiertos.
-\\
-
-\textbf{Línea 7. Mapa de rutas accesibles en las ciudades}
-
-Modelar una red de caminos accesibles de un punto a otro de la ciudad, que permitan realizar un trayecto con un mínimo nivel de accesibilidad, permitiendo visualizar en un mapa la ruta, y la comparación con la ruta más corta que no cumple con los criterios, permitiendo medir la diferencia y sobreesfuerzo que se necesita para completar la misma ruta.
-\\
-
-\textbf{Línea 8. Sistema híbrido con imágenes a nivel de calle}
-
-Realizar un sistema que contenga tanto modelos que analicen las imágenes aéreas, con imágenes a nivel de calle obtenidas a partir de softwares como Google Street View, o imágenes particulares, que permitan realizar incluir factores no visibles desde imágenes en dos dimensiones aéreas, como la altura de las aceras, la estructura de semáforos, o la calidad del pavimento.
-\\
+\begin{enumerate}[label=\textbf{Línea \arabic*.}, ref=\arabic*, leftmargin=*, labelsep=1ex]
+  \item Contrastar con medidas reales la pendiente y la anchura calculadas con fuentes públicas.
+  \item Completar el objetivo secundario OS2 con el mobiliario de la Base Topográfica Urbana (BTU) del Ayuntamiento de Albacete, los cruces y la ciudad de Algeciras.
+  \item Ampliar el estudio a más ciudades, para contrastar mejor la transferencia (H4) y la mejora del conjunto combinado (H3).
+  \item Validar con imágenes la estimación de viabilidad de la tabla~\ref{tab:viabilidad}, lo que enlaza con la línea~\ref{lin:hibrido}.
+  \item Desarrollar el visor de predicciones del objetivo secundario OS1.
+  \item Construir un portal web informativo y de participación ciudadana, para divulgar los planes y políticas de accesibilidad universal.
+  \item Incluir en el portal un catálogo de accesibilidad por municipio, con los planes en marcha y el visor interactivo de cada localidad.
+  \item Publicar las predicciones como servicios web de mapas, para integrarlas con \gls{SIG} o geoportales.
+  \item Implementar un modelo prescriptivo que identifique las vías inaccesibles candidatas a plataformas únicas con prioridad peatonal, según la normativa vigente.
+  \item Desarrollar un módulo abierto para procesar imágenes aéreas o satelitales, que permita a los municipios pequeños y a la ciudadanía analizar sus localidades.
+  \item Incorporar factores temporales que no se han tenido en cuenta para acotar el alcance, como la carga y descarga, los eventos y mercadillos, los cubos de basura, la entrada y salida de colegios o la ocupación de aceras por talleres.
+  \item Modelar una red de rutas accesibles y compararla con la ruta más corta que no cumple los criterios, para medir el sobreesfuerzo necesario.
+  \item\label{lin:hibrido} Crear un sistema híbrido que combine imágenes aéreas con imágenes a nivel de calle, como las de Google Street View, para incluir factores no visibles desde el aire, como la altura de las aceras, la estructura de los semáforos o la calidad del pavimento.
+\end{enumerate}
