@@ -3,6 +3,7 @@
 % Pesos relativos: inversamente proporcionales al número de tramos de cada clase.
 \begin{figure}[htbp]
   \centering
+  \resizebox{0.7\textwidth}{!}{%
   \begin{tikzpicture}[
       font=\sffamily\scriptsize,
       x=0.0045cm, % 716 tramos ≈ 3,2 cm
@@ -41,7 +42,7 @@
       \node[anchor=west, text=tinta-suave] at (0,-2.05) {\muestracolor{rejilla}\ tramos descartados};
     \end{scope}
 
-  \end{tikzpicture}
+  \end{tikzpicture}}
   \caption{Ponderación de clases frente a submuestreo con los tramos de Albacete.}
   \label{fig:ponderacion-submuestreo}
   \fuente{elaboración propia a partir de la distribución de la figura~\ref{fig:distribucion-clases}, con ayuda de Claude. El peso de cada clase es inversamente proporcional a su número de tramos.}
