@@ -202,3 +202,52 @@ Para medirla se sigue este proceso:
   \item Si hay línea de acera a los dos lados, el ancho es la distancia de cada línea a su manzana.
   \item Si no la hay, como pasa en las calles peatonales y de plataforma única, se mide de una manzana a otra y se considera que todo el ancho es de paso.
 \end{itemize}
+
+\subsection{Matriz de experimentos y comparaciones de las hipótesis}
+\label{anx:matriz}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Dimensiones de la matriz de experimentos.}
+  \label{tab:matriz-experimentos}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.09\textwidth}}
+    \toprule
+    \cabeceratabla Dimensión & Valores & Número \\
+    \midrule
+    Particiones & Dentro de cada ciudad (5 por ciudad), entre ciudades (una por sentido) y mezclada (5). & 17 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Conjuntos de variables & Cartográfico y aéreo, calle, combinado y completo. & 4 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Perfiles & Global, funcional, sensorial y cognitiva. & 4 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    Modelos & \textit{Dummy}, regresión logística, \textit{random forest}, XGBoost y LightGBM. & 5 \\
+    \midrule
+    Total de experimentos & $17 \times 4 \times 4 \times 5$ & 1360 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparaciones de la matriz para cada hipótesis.}
+  \label{tab:comparaciones-hipotesis}
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.1\textwidth} >{\raggedright\arraybackslash}p{0.33\textwidth} >{\raggedright\arraybackslash}X}
+    \toprule
+    \cabeceratabla Hipótesis & Se evalúa & Se compara con \\
+    \midrule
+    H1 & Conjunto cartográfico y aéreo. & Conjunto completo. \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    H2 & Conjunto de calle. & Conjunto completo. \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    H3 & Conjunto combinado. & El mejor de los conjuntos cartográfico y aéreo, y de calle. No se puede evaluar con el umbral del 50\,\%; sí con el 40\,\% y el 60\,\%. \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    H4 & Entrenamiento en una ciudad y test en la otra. & Validación dentro de la ciudad de destino. \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
+    H5 & Conjunto combinado, que no incluye ninguna dimensión \textit{in situ}. & Conjunto completo. \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia.}
+\end{table}

@@ -203,30 +203,7 @@ Los modelos son los base descritos antes, con los valores por defecto. En la sec
 
 En cada experimento se entrena el modelo en los tramos de la partición de entrenamiento, se predice en los de test y se calculan las tres métricas seleccionadas (subsección~\ref{subsec:dis-metricas}).
 
-Una vez se terminan todos los experimentos con todas las combinaciones posibles, se genera la \textbf{matriz de experimentos}, descrita en la tabla~\ref{tab:matriz-experimentos}.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Dimensiones de la matriz de experimentos.}
-  \label{tab:matriz-experimentos}
-  \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.27\textwidth} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.09\textwidth}}
-    \toprule
-    \cabeceratabla Dimensión & Valores & Número \\
-    \midrule
-    Particiones & Dentro de cada ciudad (5 por ciudad), entre ciudades (una por sentido) y mezclada (5). & 17 \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
-    Conjuntos de variables & Cartográfico y aéreo, calle, combinado y completo. & 4 \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
-    Perfiles & Global, funcional, sensorial y cognitiva. & 4 \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
-    Modelos & \textit{Dummy}, regresión logística, \textit{random forest}, XGBoost y LightGBM. & 5 \\
-    \midrule
-    Total de experimentos & $17 \times 4 \times 4 \times 5$ & 1360 \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia.}
-\end{table}
+Una vez se terminan todos los experimentos con todas las combinaciones posibles, se genera la \textbf{matriz de experimentos}, descrita en la tabla~B.16 del anexo~B.
 
 Se calcula, para cada estrategia de división, la media y la desviación típica de las métricas entre pliegues en las estrategias dentro de cada ciudad y mezclada, pero no en la transferencia entre ciudades, que no tiene pliegues (subsección~\ref{subsec:dis-division}).
 
@@ -234,9 +211,9 @@ Con el umbral del 50\,\%, el conjunto combinado tiene las mismas dimensiones que
 
 Para poder realizar el contraste de hipótesis, cada hipótesis se evalúa por separado con cada uno de los cuatro modelos (regresión logística, \textit{random forest}, XGBoost y LightGBM), usando su F1 macro. El modelo \textit{dummy} es solo línea base.
 
-Siguiendo los criterios de refutación de la subsección~\ref{subsec:ml-conclusiones} (hipótesis en la tabla~\ref{tab:hipotesis}), se refutan las hipótesis cuando el valor de F1 macro es inferior al \textbf{80\,\%} del modelo de comparación, es decir, cuando el conjunto es claramente inferior.
+Siguiendo los criterios de refutación de la subsección~\ref{subsec:ml-conclusiones} (hipótesis en la tabla~\ref{tab:hipotesis}, y comparaciones en la tabla~B.17 del anexo~B), se refutan las hipótesis cuando el valor de F1 macro es inferior al \textbf{80\,\%} del modelo de comparación, es decir, cuando el conjunto es claramente inferior.
 
-La comparación se hace con el mismo modelo, la misma estrategia y el mismo perfil. El modelo de comparación en H1, H2 y H5 es el del conjunto completo y en H3 y H4 el de la tabla~\ref{tab:comparaciones-hipotesis}.
+La comparación se hace con el mismo modelo, la misma estrategia y el mismo perfil. El modelo de comparación en H1, H2 y H5 es el del conjunto completo, en H3 el mejor de los conjuntos cartográfico y aéreo, y de calle, y en H4 la validación dentro de la ciudad de destino.
 
 Una conclusión se considera \textbf{robusta} si coincide en los cuatro modelos. Si cambia según el modelo, se indica que depende del modelo.
 
@@ -244,32 +221,9 @@ Las conclusiones se basan en la matriz con los hiperparámetros ajustados (secci
 
 No se elige ningún modelo según el resultado en el test. Se ha comprobado que la validación interna no señala un único modelo (anexo~B, apartado B.5.5; \textit{notebook} 0.13).
 
-Las hipótesis H6 y H7 no se contrastan con la matriz y no aparecen en la tabla~\ref{tab:comparaciones-hipotesis}.
+Las hipótesis H6 y H7 no se contrastan con la matriz y no aparecen en la tabla~B.17 del anexo~B.
 
 La regla de H6 se fija antes de calcular la importancia. Se comparan por pares los perfiles funcional, sensorial y cognitiva (3 pares), contando las dimensiones que tienen en común entre las 3 más importantes de cada uno. H6 se refuta si en los 3 pares comparten 2 o más dimensiones, no se refuta si comparten 1 o menos y depende en el resto (subsección~\ref{subsec:res-h6-contraste}).
-
-\begin{table}[htbp]
-  \centering
-  \caption{Comparaciones de la matriz para cada hipótesis.}
-  \label{tab:comparaciones-hipotesis}
-  \small
-  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.1\textwidth} >{\raggedright\arraybackslash}p{0.33\textwidth} >{\raggedright\arraybackslash}X}
-    \toprule
-    \cabeceratabla Hipótesis & Se evalúa & Se compara con \\
-    \midrule
-    H1 & Conjunto cartográfico y aéreo. & Conjunto completo. \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
-    H2 & Conjunto de calle. & Conjunto completo. \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
-    H3 & Conjunto combinado. & El mejor de los conjuntos cartográfico y aéreo, y de calle. No se puede evaluar con el umbral del 50\,\%; sí con el 40\,\% y el 60\,\%. \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
-    H4 & Entrenamiento en una ciudad y test en la otra. & Validación dentro de la ciudad de destino. \\
-    \arrayrulecolor{black!25}\cmidrule(lr){1-3}\arrayrulecolor{black}
-    H5 & Conjunto combinado, que no incluye ninguna dimensión \textit{in situ}. & Conjunto completo. \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia.}
-\end{table}
 
 \sintesisdecision{
   \item \sintesisclave{Modelos de referencia} \textit{dummy} (clase más frecuente) y regresión logística balanceada.
@@ -299,7 +253,7 @@ Por ello el orden es este, y el test de una partición \textbf{nunca se utiliza}
   \item \textbf{Evaluar:} se puntúa ese modelo una sola vez con el test.
 \end{enumerate}
 
-El ajuste es independiente en cada una de las 17 particiones (tabla~\ref{tab:matriz-experimentos}) y conjunto.
+El ajuste es independiente en cada una de las 17 particiones (tabla~B.16 del anexo~B) y conjunto.
 
 Se ajustan los cuatro modelos del estado del arte (subsección~\ref{subsec:ml-conclusiones}): regresión logística, \textit{random forest}, XGBoost y LightGBM.
 

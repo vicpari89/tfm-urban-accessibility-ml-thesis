@@ -167,3 +167,58 @@ La tabla~\ref{tab:res-h6-estabilidad} contiene la estabilidad entre pliegues. Pa
   \end{tabularx}
   \fuente{Elaboración propia a partir de \texttt{ruido-perdida.csv}.}
 \end{table}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{capitulos/06-resultados-evaluacion/figuras/ruido_perdida_f1_calle.png}
+  \caption{Pérdida relativa de la F1 macro con ruido en el test con el conjunto de calle, por nivel de ruido, estrategia y modelo.}
+  \label{fig:res-ruido-perdida-calle}
+  \fuente{Elaboración propia.}
+\end{figure}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Pérdida relativa de la F1 macro de XGBoost, en porcentaje, con ruido en el test: valor menor y mayor según el perfil y el conjunto.}
+  \label{tab:res-ruido-xgboost}
+  \footnotesize
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.30\textwidth} *{2}{>{\centering\arraybackslash}X}}
+    \toprule
+    \cabeceratabla Estrategia & 0,001 & 0,1 \\
+    \midrule
+    Dentro de la ciudad & 11,8 a 20,9 & 16,5 a 25,1 \\
+    Mezclada & 3,7 a 17,9 & 6,9 a 18,6 \\
+    Entre ciudades & $-$0,5 a 3,3 & $-$39,3 a 1,8 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{ruido-nivel-minimo.csv}. Los valores con el nivel 0,001 por perfil están en la tabla~B.10 del anexo~B.}
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Reparto de los 12 casos por estado y cambios de estado, por nivel de ruido (umbral 50\,\%).}
+  \label{tab:res-ruido-estados}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.17\textwidth} *{3}{>{\centering\arraybackslash}X} *{3}{>{\centering\arraybackslash}X}}
+    \toprule
+    \cabeceratabla & \multicolumn{3}{c}{Casos por estado} & \multicolumn{3}{c}{Casos que cambian} \\
+    \cmidrule(lr){2-4}\cmidrule(lr){5-7}
+    \cabeceratabla Nivel & No refutada & Depende del modelo & Refutada & De no refutada a depende & De no refutada a refutada & De depende a refutada \\
+    \midrule
+    \filagrupo{7}{Cartográfico y aéreo}
+    \quad 0 (sin ruido) & 3 & 8 & 1 & --- & --- & --- \\
+    \quad 0,001 & 2 & 9 & 1 & 1 & 0 & 0 \\
+    \quad 0,1 & 2 & 5 & 5 & 1 & 0 & 4 \\
+    \quad 0,25 & 1 & 4 & 7 & 2 & 0 & 6 \\
+    \quad 0,5 & 0 & 4 & 8 & 2 & 1 & 6 \\
+    \arrayrulecolor{black!25}\cmidrule(lr){1-7}\arrayrulecolor{black}
+    \filagrupo{7}{Calle}
+    \quad 0 (sin ruido) & 8 & 4 & 0 & --- & --- & --- \\
+    \quad 0,001 & 3 & 9 & 0 & 5 & 0 & 0 \\
+    \quad 0,1 & 1 & 11 & 0 & 7 & 0 & 0 \\
+    \quad 0,25 & 1 & 7 & 4 & 4 & 3 & 1 \\
+    \quad 0,5 & 0 & 5 & 7 & 2 & 6 & 1 \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de \texttt{ruido-reparto-casos.csv} y \texttt{ruido-cambios.csv}. Los valores con el nivel 0,001 y el detalle por modelo salen de los ficheros de la carpeta \texttt{nivel-minimo}.}
+\end{table}
