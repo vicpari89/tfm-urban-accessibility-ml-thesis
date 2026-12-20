@@ -1,0 +1,63 @@
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}
+  
+  \begin{axis}[tfmbarras, name=a, 
+      width=\textwidth, height=3.6cm, xmin=-1, xmax=88, ymin=0, ymax=20,
+      bar width=1.6pt, enlarge x limits=false, xtick={7,38,68},
+      xticklabels={1 oct.,1 nov.,1 dic.}, xticklabel style={font=\sffamily\scriptsize}, title={Repositorio de la memoria (LaTeX)}, title style={font=\sffamily\footnotesize\bfseries, text=tinta, yshift=9pt}, ylabel={Commits},
+      ytick distance=5, title style={font=\sffamily\footnotesize\bfseries, text=tinta, yshift=-2pt}, , 
+      extra x ticks={},
+      clip=false]
+    \fill[uoc-azul-suave] (axis cs:-0.5,0) rectangle (axis cs:10,20);
+    \fill[uoc-azul-suave] (axis cs:31,0) rectangle (axis cs:82,20);
+    \fill[acc-deficiente!22] (axis cs:49,0) rectangle (axis cs:65,20);
+    \fill[uoc-gris, opacity=0.9] (axis cs:70,0) rectangle (axis cs:75,20);
+        \node[font=\sffamily\scriptsize\bfseries, text=uoc-azul, anchor=south] at (axis cs:4.75,20) {PEC1};
+    \node[font=\sffamily\scriptsize\bfseries, text=uoc-azul, anchor=south] at (axis cs:20.5,20) {PEC2};
+    \node[font=\sffamily\scriptsize\bfseries, text=uoc-azul, anchor=south] at (axis cs:56.5,20) {PEC3};
+    \node[font=\sffamily\scriptsize\bfseries, text=uoc-azul, anchor=south] at (axis cs:84.5,20) {PEC4};
+\addplot[fill=serie-1, draw=serie-1] coordinates {(6,8) (7,2) (9,7) (10,3) (11,1) (13,1) (14,1) (15,1) (17,4) (20,3) (23,6) (24,14) (25,2) (26,3) (27,3) (28,5) (29,6) (31,4) (32,1) (37,6) (38,4) (39,7) (41,2) (45,4) (46,6) (48,5) (65,2) (67,3) (68,2) (69,3) (75,18) (76,1) (78,1) (80,13) (81,3) (82,3) (83,8) (85,5) (86,11)};
+    \draw[uoc-azul, line width=0.5pt] (axis cs:10,0) -- (axis cs:10,20);
+    \draw[uoc-azul, line width=0.5pt] (axis cs:31,0) -- (axis cs:31,20);
+    \draw[uoc-azul, line width=0.5pt] (axis cs:82,0) -- (axis cs:82,20);
+    \draw[uoc-azul, line width=0.5pt] (axis cs:87,0) -- (axis cs:87,20);
+    \draw[tinta-suave, dashed, line width=0.3pt] (axis cs:40,0) -- (axis cs:40,20);
+    \draw[tinta-suave, dashed, line width=0.3pt] (axis cs:54,0) -- (axis cs:54,20);
+    \draw[tinta-suave, dashed, line width=0.3pt] (axis cs:68,0) -- (axis cs:68,20);
+  \end{axis}
+  \begin{scope}[yshift=-4.6cm]
+  \begin{axis}[tfmbarras, name=b, 
+      width=\textwidth, height=3.6cm, xmin=-1, xmax=88, ymin=0, ymax=30,
+      bar width=1.6pt, enlarge x limits=false, xtick={7,38,68},
+      xticklabels={1 oct.,1 nov.,1 dic.}, title={Repositorio del código y los experimentos}, ylabel={Commits},
+      ytick distance=10, title style={font=\sffamily\footnotesize\bfseries, text=tinta, yshift=-2pt}, xticklabel style={font=\sffamily\scriptsize}, 
+      extra x ticks={},
+      clip=false]
+    \fill[uoc-azul-suave] (axis cs:-0.5,0) rectangle (axis cs:10,30);
+    \fill[uoc-azul-suave] (axis cs:31,0) rectangle (axis cs:82,30);
+    \fill[acc-deficiente!22] (axis cs:49,0) rectangle (axis cs:65,30);
+    \fill[uoc-gris, opacity=0.9] (axis cs:70,0) rectangle (axis cs:75,30);
+    \addplot[fill=serie-2, draw=serie-2] coordinates {(11,1) (12,1) (13,2) (14,2) (15,2) (29,1) (30,1) (31,1) (37,3) (38,6) (39,22) (42,2) (44,15) (45,14) (46,3) (47,6) (48,9) (55,5) (61,1) (65,7) (66,26) (67,9) (68,24) (69,17) (75,7) (76,5) (77,16) (78,1) (79,3) (80,5) (81,18)};
+    \draw[uoc-azul, line width=0.5pt] (axis cs:10,0) -- (axis cs:10,30);
+    \draw[uoc-azul, line width=0.5pt] (axis cs:31,0) -- (axis cs:31,30);
+    \draw[uoc-azul, line width=0.5pt] (axis cs:82,0) -- (axis cs:82,30);
+    \draw[uoc-azul, line width=0.5pt] (axis cs:87,0) -- (axis cs:87,30);
+    \draw[tinta-suave, dashed, line width=0.3pt] (axis cs:40,0) -- (axis cs:40,30);
+    \draw[tinta-suave, dashed, line width=0.3pt] (axis cs:54,0) -- (axis cs:54,30);
+    \draw[tinta-suave, dashed, line width=0.3pt] (axis cs:68,0) -- (axis cs:68,30);
+  \end{axis}
+  \end{scope}
+  \fill[acc-deficiente!22] (0,-6.1) rectangle (0.5,-5.8);
+  \node[font=\sffamily\scriptsize, text=tinta-suave, anchor=west] at (0.65,-5.95) {Parón laboral (12 a 27 de noviembre)};
+  \fill[uoc-gris] (6.6,-6.1) rectangle (7.1,-5.8);
+  \node[font=\sffamily\scriptsize, text=tinta-suave, anchor=west] at (7.25,-5.95) {Descanso planificado (3 a 7 de diciembre)};
+  \draw[uoc-azul, line width=0.5pt] (0,-6.75) -- (0.5,-6.75);
+  \node[font=\sffamily\scriptsize, text=tinta-suave, anchor=west] at (0.65,-6.75) {Entregas (4 oct., 25 oct., 15 dic. y 20 dic.)};
+  \draw[tinta-suave, dashed, line width=0.3pt] (6.6,-6.75) -- (7.1,-6.75);
+  \node[font=\sffamily\scriptsize, text=tinta-suave, anchor=west] at (7.25,-6.75) {Revisiones con el tutor (3 nov., 17 nov. y 1 dic.)};
+  \end{tikzpicture}
+  \caption{Commits por día entre el 24 de septiembre y el 20 de diciembre de 2026, en el repositorio de la memoria y en el del código, con las fases de cada PEC y sus fechas de entrega.}
+  \label{fig:commits-diarios}
+  \fuente{elaboración propia a partir de \texttt{git log} de ambos repositorios, sin contar los commits de fusión de las ramas.}
+\end{figure}

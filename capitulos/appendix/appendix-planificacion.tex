@@ -123,6 +123,85 @@ Los principales riesgos identificados han estado centrados en la incertidumbre d
 \end{longtable}
 \endgroup
 
+\subsection{Planificación real y desviaciones}\label{anx:planificacion-real}
+
+Las fechas reales se han obtenido del tablero de gestión del proyecto (sección~\ref{anx:repositorios}), que registra la fecha de inicio y de cierre de cada tarea. Cada paquete de trabajo abarca desde el inicio de su primera tarea hasta el cierre de la última, y la asignación de tareas a paquetes es propia, ya que el tablero no las etiqueta por paquete. No se registraron horas, por lo que la comparación se hace solo en fechas. La situación corresponde al 20 de diciembre de 2026.\\
+
+La tabla~\ref{tab:planificacion_real} compara cada paquete con la planificación inicial de la tabla~\ref{tab:planificacion_tfm}, y la figura~\ref{fig:gantt_tfm_real} muestra el cronograma real.
+
+\begingroup
+\scriptsize
+\setlength{\extrarowheight}{1pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{\dimexpr\textwidth-6.2cm-8\tabcolsep\relax}}
+\caption{Comparación entre la planificación inicial y la real}\label{tab:planificacion_real}\\
+\toprule
+\cabeceratabla
+\textbf{WP} & \textbf{Inicial} & \textbf{Real} & \textbf{Desviación} \\
+\midrule
+\endfirsthead
+\toprule
+\cabeceratabla
+\textbf{WP} & \textbf{Inicial} & \textbf{Real} & \textbf{Desviación} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\bottomrule
+\endlastfoot
+    WP1 & 24 sep - 04 oct & 24 sep - 04 oct & Sin desviación. El reencuadre de la pregunta de investigación se cerró el 1 de octubre, ya dentro de la PEC2. \\
+    WP2.1 & 05 oct - 12 oct & 03 oct - 11 oct & Adelanto de dos días. \\
+    WP2.2 & 13 oct - 25 oct & 11 oct - 23 oct & Adelanto de dos días. La PEC2 se cerró el 23 de octubre y se entregó el 25. \\
+    WP3.1 & 19 oct - 03 nov & 04 oct - 31 oct & Adelanto. El análisis exploratorio de los datos se hizo en octubre, junto a la revisión normativa. \\
+    WP3.2 & 26 oct - 10 nov & 30 oct - 02 nov & Adelanto de ocho días en el cierre. \\
+    WP3.3 & 03 nov - 24 nov & 31 oct - 02 nov & Adelanto de tres semanas. Se construyeron antes la división de los datos y el proceso de entrenamiento y la matriz de experimentos, y el análisis se hizo después. \\
+    WP3.4 & 11 nov - 24 nov & 04 nov - 12 dic & Retraso de dieciocho días en el cierre. La selección del modelo dentro del entrenamiento y el ajuste de hiperparámetros de los conjuntos de variables se prolongaron. \\
+    WP3.5 & 13 nov - 05 dic & 09 nov - 13 dic & Retraso de ocho días en el cierre, por la sensibilidad a errores de extracción y el contraste de la hipótesis H7. \\
+    WP3.6 & 25 nov - 05 dic & 28 nov - 14 dic & Retraso de nueve días en el cierre. La discusión del capítulo~\ref{cap:resultados-evaluacion} se terminó el 14 de diciembre. \\
+\rowcolor{gray!15}
+    --- (parón laboral) & No previsto & 12 nov - 27 nov & Parón de unas dos semanas por un desplazamiento laboral fuera de la ciudad de residencia. No se cerró ninguna tarea entre el 12 y el 27 de noviembre. \\
+\rowcolor{gray!15}
+    --- (descanso) & 02 dic - 07 dic & 03 dic - 07 dic & Respetado. No se cerró ninguna tarea entre el 3 y el 7 de diciembre. \\
+\rowcolor{gray!6}
+    WP3.7 y WP3.8 (OS1) & 08 dic - 14 dic & 08 dic - 12 dic & Completados, con adelanto de dos días. \\
+\rowcolor{gray!6}
+    WP3.9 (OS2) & 08 dic - 15 dic & 08 dic - 12 dic & Completado, con adelanto de tres días. \\
+    PEC3 & 15 dic & 14 dic & Entregada con un día de adelanto. \\
+    WP4 & 16 dic - 27 dic & 14 dic - 27 dic (prevista) & Comenzó dos días antes. La entrega preliminar de la memoria se cerró el 19 de diciembre y la memoria final está prevista para el 27. \\
+    WP5 & 28 dic - 05 ene & 28 dic - 05 ene (prevista) & Sin iniciar. Guion del 28 al 30 de diciembre, diapositivas del 31 de diciembre al 2 de enero y grabación del 3 al 5 de enero. \\
+    Entrega al tribunal & --- & 06 ene - 08 ene (prevista) & No figuraba como tarea en la planificación inicial. Es la entrega de la documentación al tribunal. \\
+    WP6 & 06 ene - 21 ene & 06 ene - 21 ene (prevista) & Preparación de la defensa. La defensa pública tendrá lugar en una fecha por fijar, posterior al 8 de enero. \\
+\end{longtable}
+\endgroup
+
+\input{capitulos/01-introduccion/figuras/gantt_tfm_real}
+
+En noviembre hubo un parón de unas dos semanas, no previsto, porque tuve que desplazarme de mi ciudad por trabajo. Es el principal motivo de los retrasos de WP3.4, WP3.5 y WP3.6, y fue un riesgo que la matriz de la tabla~\ref{tab:identificacion_riesgos} no recogía, ya que solo contemplaba el descanso de diciembre.\\
+
+Las entregas de la PEC2 y la PEC3 se cerraron en fecha o con adelanto. Dentro de la fase de desarrollo, el trabajo se adelantó al inicio y se retrasó al final, y el adelanto permitió respetar el descanso de diciembre, tal como preveía el plan de contingencia de la tabla~\ref{tab:identificacion_riesgos}. Los objetivos secundarios se completaron.\\
+
+El tiempo que no se había previsto se dedicó a las tareas de la tabla~\ref{tab:trabajo_no_previsto}. Ninguna de ellas puso en riesgo una entrega.
+
+\begingroup
+\small
+\begin{table}[H]
+\centering
+\caption{Trabajo no incluido en la planificación inicial}\label{tab:trabajo_no_previsto}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X}
+\toprule
+\cabeceratabla
+\textbf{Fechas} & \textbf{Tarea} \\
+\midrule
+01 oct - 14 oct & Ajuste de la pregunta de investigación y los objetivos, y correo al profesor confirmando el reencuadre. \\
+01 nov - 02 nov & Ajustes de la memoria tras la nota y el \emph{feedback} de la PEC2. \\
+05 nov, 02 dic y 02 dic & Tres actualizaciones quincenales al tutor. \\
+10 dic - 13 dic & Contraste de la hipótesis H7. \\
+13 dic - 14 dic & Exploración inicial de las variables del catastro y desglose de los casos «depende del modelo» por tipo de requisito. \\
+14 dic - 19 dic & Reducción de la memoria a 60 páginas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\endgroup
+
 \subsection{Objetivos principales (MVP)}\label{anx:objetivos-mvp}
 
 \input{capitulos/01-introduccion/figuras/objetivos_mvp}
