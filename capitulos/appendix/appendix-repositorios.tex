@@ -43,6 +43,16 @@ Se plantea la ejecución del diseño e implementación de código como un proyec
     \item Utilización de la inteligencia artificial: véase la sección~\ref{sec:declaracion-ia}.
 \end{enumerate}
 
+\subsection{Desarrollo incremental}\label{anx:desarrollo-incremental}
+
+Las tareas se han abordado de forma incremental, con cambios pequeños y commits frecuentes, intentando no acumular entregas demasiado grandes al final de cada fase. La memoria y el código se han desarrollado a la vez, cada uno en su repositorio, de modo que los resultados de los experimentos se han ido incorporando a los capítulos conforme se obtenían.\\
+
+La figura~\ref{fig:commits-diarios} muestra los commits por día, sin contar los de fusión de ramas, sobre las fases de cada prueba de evaluación continua. Las líneas continuas marcan las fechas de entrega de los hitos del tablero y las discontinuas, las revisiones con el tutor. Hay 182 en el repositorio de la memoria y 235 en el del código. La actividad es continua desde el inicio, y el repositorio del código concentra los picos de principios de noviembre y del tramo que va del 28 de noviembre a comienzos de diciembre, que coinciden con los periodos de experimentación.\\
+
+Entre el 12 y el 27 de noviembre se aprecia el parón laboral descrito en la sección~\ref{anx:planificacion-real}. En la memoria no hay ningún commit en ese tramo, y en el repositorio del código solo hay seis, de los días 18 y 24 de noviembre, hechos durante el desplazamiento para poder seguir avanzando. El descanso planificado de diciembre también se aprecia en la figura.
+
+\input{capitulos/appendix/figura-commits}
+
 \section{Estructura del repositorio}
 
 La estructura del repositorio de código de los modelos se muestra en la figura~\ref{fig:anexo-estructura-repositorio}. Las carpetas de datos y los \textit{notebooks} de limpieza se describen en la subsección~\ref{subsec:arq-limpieza-transformacion} de la memoria. No debe confundirse la carpeta \texttt{data/} de la raíz, que contiene los ficheros de datos (sin versionar), con \texttt{urban\_accessibility\_ml/data/}, que contiene el código del flujo de datos.
